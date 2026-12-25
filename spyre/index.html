@@ -1,0 +1,53 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="robots" content="noindex"><title>SPYRE residence reveal | concept by Tosco</title><meta name="description" content="A scroll-driven 3D building reveal concept for Spyre Group.">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link href="https://fonts.googleapis.com/css2?family=Cormorant:ital,wght@0,400;0,500;1,400&family=Montserrat:wght@400;500&display=swap" rel="stylesheet"><link rel="stylesheet" href="../lib/base.css">
+<style>
+html,body{background:#eeece8;color:#23211f}body{font:400 16px/1.75 Montserrat,sans-serif}
+h1,h2,.n{font-family:Cormorant,serif;font-weight:400;line-height:1.02;letter-spacing:-.01em;text-wrap:balance}i{font-style:italic}
+header{position:absolute;z-index:3;inset:0 0 auto;display:flex;justify-content:space-between;align-items:center;padding:28px 5vw}header b{font:500 30px Cormorant,serif;letter-spacing:.14em}header a{font-size:14px;text-underline-offset:6px}
+.track{height:480vh;position:relative}.stick{position:sticky;top:0;height:100vh;height:100svh;overflow:hidden}
+.sky{position:absolute;inset:0;background:linear-gradient(#b9c0c6,#e9d9c8 62%,#eeece8)}.sky.two{background:linear-gradient(#41495f,#c98f74 58%,#eac3a0);opacity:0}
+canvas{position:absolute;inset:0;width:100%;height:100%}
+.c{position:absolute;left:5vw;top:34%;width:min(430px,40vw);opacity:0;transform:translateY(-50%);z-index:2}.c h1{font-size:clamp(52px,6.4vw,104px)}.c h2{font-size:clamp(40px,4.6vw,74px)}.c p{margin-top:22px;max-width:36ch}.dark{color:#fff}
+.stats{display:grid;grid-template-columns:repeat(3,auto);gap:34px;margin-top:26px;justify-content:start}.n{font-size:50px;display:block}.stats span{font-size:14px}
+section{padding:15vh 5vw}.in2{display:grid;grid-template-columns:1fr 1fr;gap:6vw;align-items:end}.in2 h2{font-size:clamp(42px,5.6vw,88px)}
+.col{display:grid;grid-template-columns:1.6fr 1fr;gap:2vw;margin-top:9vh}.col figure{overflow:hidden}.col img{width:100%;height:68vh;object-fit:cover;transition:transform 1.6s cubic-bezier(.2,.7,.2,1)}.col figure:hover img{transform:scale(1.04)}figcaption{padding-top:14px;font:400 24px Cormorant,serif}
+.cta{display:inline-block;margin-top:30px;padding:16px 30px;background:#23211f;color:#fff;text-decoration:none}
+@media(max-width:760px){.c{top:auto;bottom:4vh;transform:none;width:90vw}.c h1{font-size:46px}.c h2{font-size:38px}.c p{margin-top:10px;font-size:15px;line-height:1.55}.stats{gap:22px;margin-top:12px}.n{font-size:36px}.c{color:#fff}.in2,.col{grid-template-columns:1fr}.col img{height:52vh}}
+</style></head><body data-co="Spyre Group">
+<header><b>SPYRE</b><a href="#reg">Register interest</a></header>
+<div class="track"><div class="stick"><div class="sky"></div><div class="sky two"></div><canvas aria-label="3D building assembling floor by floor"></canvas>
+<div class="c"><h1>Absolute mastery, <i>above all else.</i></h1><p>Scroll to raise the building.</p></div>
+<div class="c"><h2>Grounded <i>by the river.</i></h2><p>Every SPYRE project begins with an understanding of place. The landscape, the light, the character and the opportunity.</p></div>
+<div class="c"><h2>Floor <i>by floor.</i></h2><p>The scale, sophistication and permanence of a private residence.</p></div>
+<div class="c dark"><h2>Home, <i>at last light.</i></h2><div class="stats"><div><b class="n">18</b><span>projects</span></div><div><b class="n">500+</b><span>residences</span></div><div><b class="n">$850m</b><span>development value</span></div></div></div>
+</div></div>
+<section><div class="in2"><h2 class="rv">A record of <i>distinction.</i></h2><p class="rv">For nearly two decades, SPYRE has redefined premium residential living, creating some of South East Queensland's most distinguished addresses.</p></div>
+<div class="col"><figure class="rv"><img src="a.jpg" alt="SPYRE residence at dusk beside the river" loading="lazy"><figcaption>By the river</figcaption></figure><figure class="rv"><img src="d.jpg" alt="Arc penthouse living room" loading="lazy"><figcaption>Arc penthouse</figcaption></figure></div></section>
+<section id="reg" style="padding-top:0"><h2 class="rv" style="font-size:clamp(42px,5.6vw,88px)">Be the first <i>to know.</i></h2><a class="cta rv" href="https://spyregroup.com.au/">Get in touch</a></section>
+<script type="module">
+import {THREE,stage,sun,mat,box,tree,rng,scrollP,loop,seg,out,mix,cl} from '../lib/kit.js';
+const cv=document.querySelector('canvas'),{r,scene,cam,narrow}=stage(cv,{fov:28});
+const s=sun(scene,{size:24}),amb=new THREE.HemisphereLight(0xe6edf5,0xb6a58d,1.5);scene.add(amb);scene.fog=new THREE.Fog(0xe4d6c8,55,120);
+const stone=mat(0xe9e1d3),glass=mat(0x4b5a60,{roughness:.18,metalness:.55}),bronze=mat(0x8a6a4a,{roughness:.5,metalness:.4}),lit=new THREE.MeshStandardMaterial({color:0x5b4a3a,emissive:0xffb765,emissiveIntensity:0});
+const land=box(60,1.2,18,mat(0x93966f),0,-1.2,-4.5);scene.add(land);scene.add(box(60,.9,.5,stone,0,-.95,4.6));
+const water=new THREE.Mesh(new THREE.PlaneGeometry(140,60,90,40),mat(0x64818c,{roughness:.35,metalness:.15}));water.rotation.x=-Math.PI/2;water.position.set(0,-1.25,34);water.receiveShadow=true;scene.add(water);const wp=water.geometry.attributes.position;
+const B=new THREE.Group();scene.add(B);const W=12,D=7;
+const sh=new THREE.Shape();sh.moveTo(-W/2-.6,0);sh.lineTo(W/2+.6,0);sh.lineTo(W/2+.6,3.3);sh.lineTo(-W/2-.6,3.3);for(let i=0;i<5;i++){const x=-W/2+1.2+i*2.4,h=new THREE.Path();h.moveTo(x-.92,0);h.lineTo(x-.92,1.7);h.absarc(x,1.7,.92,Math.PI,0,true);h.lineTo(x+.92,0);h.closePath();sh.holes.push(h)}
+const base=new THREE.Group();const arch=new THREE.Mesh(new THREE.ExtrudeGeometry(sh,{depth:.7,bevelEnabled:false,curveSegments:24}),stone);arch.position.z=D/2;arch.castShadow=arch.receiveShadow=true;base.add(arch,box(W,3.2,D-.2,glass),box(W+1.6,.28,D+2.2,stone,0,3.2,.2));B.add(base);
+const floors=[];const N=10,H=1.32;const R=rng(11);
+for(let i=0;i<N;i++){const f=new THREE.Group(),top=i==N-1,w=top?W-2.6:W,d=top?D-1.6:D;f.add(box(w-.5,H-.16,d-.7,glass));f.add(box(w+.9,.17,d+1.1,stone,0,H-.17,.1));
+for(let k=0;k<7;k++){const x=-w/2+.2+k*(w-.4)/6;f.add(box(.2,H-.17,.42,stone,x,0,d/2+.1));if(k<6&&R()>.28)f.add(box((w-.4)/6-.5,H-.55,.05,lit,x+(w-.4)/12,.1,d/2-.36))}
+for(const x of[-1,1])for(let k=0;k<3;k++)if(R()>.35)f.add(box(.05,H-.55,d/4,lit,x*(w/2-.24),.1,-d/3+k*d/3.2));
+f.add(box(w+.7,.05,.05,bronze,0,.5,d/2+.55));for(let k=0;k<33;k++)f.add(box(.028,.5,.028,bronze,-w/2-.3+k*(w+.6)/32,0,d/2+.55));f.userData.y=3.48+i*H;B.add(f);floors.push(f)}
+const lm=new THREE.LineBasicMaterial({color:0x8a6a4a,transparent:true,opacity:.75}),ghost=[];const gh=(w,h,d,y)=>{const l=new THREE.LineSegments(new THREE.EdgesGeometry(new THREE.BoxGeometry(w,h,d)),lm);l.position.y=y+h/2;B.add(l);ghost.push(l)};gh(W+1.6,3.4,D+2,0);for(let i=0;i<N;i++)gh(i==N-1?W-2.6:W+.9,H,i==N-1?D-1.6:D+1.1,3.48+i*H);
+const roof=new THREE.Group();roof.add(box(W-4,.16,D-2,bronze,0,.8,0));for(const x of[-3.6,-1.2,1.2,3.6])roof.add(box(.12,.8,.12,bronze,x,0,2.1),box(.12,.8,.12,bronze,x,0,-2.1));B.add(roof);
+const T=[];for(let i=0;i<34;i++){const x=(R()-.5)*52,z=-9+R()*12;if(Math.abs(x)<9&&z>-6)continue;const t=tree(2.2+R()*2.6,[0x5f7550,0x728457,0x4f6748][i%3]);t.position.set(x,0,z);T.push(t);scene.add(t)}for(const x of[-8.8,-7.9,8,9])for(const z of[3.2]){const t=tree(1.9,0x728457);t.position.set(x,0,z);T.push(t);scene.add(t)}
+const P=scrollP(document.querySelector('.track')),C=[...document.querySelectorAll('.c')],W2=[[-.1,.14],[.18,.36],[.42,.68],[.8,1.2]],sky=document.querySelector('.two'),c1=new THREE.Color(0xfff0dc),c2=new THREE.Color(0xff9a58),f1=new THREE.Color(0xe4d6c8),f2=new THREE.Color(0xc79a83);
+loop(document.querySelector('.stick'),t=>{const p=P(),n=narrow();
+base.position.y=mix(-3.6,0,out(seg(p,.03,.2)));T.forEach((g,i)=>g.scale.setScalar(Math.max(.001,out(seg(p,.08+i*.004,.24+i*.004)))));
+ghost[0].visible=p<.17;floors.forEach((f,i)=>{ghost[i+1].visible=p<.33+i*.043;const a=seg(p,.22+i*.043,.34+i*.043),e=out(a);f.visible=a>0;f.position.y=f.userData.y+(1-e)*9;f.rotation.y=(1-e)*.22});const a=seg(p,.66,.76);roof.visible=a>0;roof.position.y=3.48+N*H+(1-out(a))*6;
+const d=seg(p,.68,.92);sky.style.opacity=d;s.color.lerpColors(c1,c2,d);s.intensity=mix(3.1,2.1,d);s.position.set(mix(16,-26,p),mix(30,11,p),mix(20,18,p));amb.intensity=mix(1.5,.75,d);lit.emissiveIntensity=d*2.6;scene.fog.color.lerpColors(f1,f2,d);
+for(let i=0;i<wp.count;i++)wp.setZ(i,Math.sin(wp.getX(i)*.5+t*.9)*.06+Math.cos(wp.getY(i)*.8+t*.7)*.05);wp.needsUpdate=true;water.geometry.computeVertexNormals();
+const an=mix(.62,-.42,p),ra=n?mix(84,88,p):mix(38,44,p);cam.position.set(Math.sin(an)*ra,mix(5,12,p),Math.cos(an)*ra);const off=n?0:-7.2;cam.lookAt(Math.cos(an)*off,n?mix(3,4,p):mix(4.5,7.6,p),-Math.sin(an)*off);
+C.forEach((c,i)=>{const [x,y]=W2[i];c.style.opacity=Math.min(seg(p,x,x+.04),1-seg(p,y-.03,y+.02));c.style.pointerEvents='none'});r.render(scene,cam)});
+</script><script type="module" src="../lib/base.js"></script></body></html>
