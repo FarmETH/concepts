@@ -47,4 +47,4 @@ const ra=seg(p,.52,.63);roof.visible=ra>0;roof.position.y=y0+H+(1-out(ra))*8;fit
 const n=seg(p,.93,1);nt.style.opacity=n;tt.style.color=n>.5?'#fff':'';s.intensity=mix(3.2,.9,n);s.color.set(n>.5?0xffb48a:0xfff3dd);amb.intensity=mix(1.7,.95,n);glass.emissiveIntensity=n*2.2;
 if(drag==null){rot+=still?0:dt*.06*(play?1:.6);}const nn=narrow(),ra2=nn?78:41;cam.position.set(Math.sin(rot)*ra2,nn?24:17,Math.cos(rot)*ra2);cam.lookAt(Math.cos(rot)*(nn?0:-3.4),nn?1.8:1.7,-Math.sin(rot)*(nn?0:-3.4));
 let k=0;steps.forEach((x,i)=>{if(p>=x[0])k=i});if(stepE.textContent!=steps[k][1])stepE.textContent=steps[k][1];r.render(scene,cam)});
-</script><script type="module" src="../lib/base.js"></script></body></html>
+</script><script type="module" src="../lib/film.js"></script><script type="module" src="../lib/base.js"></script></body></html>
