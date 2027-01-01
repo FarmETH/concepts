@@ -1,0 +1,320 @@
+<!doctype html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex">
+<title>Футбол с трёх лет: концепт сайта для академии DOLPHINS</title>
+<meta name="description" content="Концепт сайта детской футбольной академии: филиалы, расписание по возрасту, запись на пробную тренировку.">
+<meta name="theme-color" content="#0057A4">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Ccircle cx='16' cy='16' r='15' fill='%23fff' stroke='%23061F42' stroke-width='2'/%3E%3Cpath d='M16 9l6.6 4.8-2.5 7.8h-8.2l-2.5-7.8z' fill='%23061F42'/%3E%3C/svg%3E">
+<link rel="preload" href="fonts/sofia-cyr.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="fonts/onest-cyr.woff2" as="font" type="font/woff2" crossorigin>
+<!--
+  КАК ЭТО СОБИРАЕТСЯ В TILDA (проверено по справке Tilda 1 января 2027)
+  1. Первый экран: один Zero Block. Буквы, мяч, ворота, газон: отдельные векторные элементы.
+     Полёт мяча: пошаговая анимация, событие «Блок на экране». Дуга собрана из коротких прямых шагов
+     (сдвиг X/Y, масштаб X и Y, поворот, у каждого шага своё время). Буквы Ф и Т: 2-3 шага по Y.
+     Газон лежит слоем выше букв, поэтому при ударе они «вдавливаются» в траву.
+     Для телефона шаги задаются отдельно, в мобильной версии Zero Block.
+  2. Филиалы: Zero Block с тремя карточками, базовая анимация появления снизу, задержка 0,1 с.
+  3. Возраст: блок вкладок ME602 (до 8 вкладок, здесь 5). У каждой вкладки свой блок с маршрутами.
+     Мяч на линии: два шага (сдвиг X и поворот).
+  4. Запись: форма внутри Zero Block. Мяч и сетка: пошаговая анимация по клику.
+  5. Шрифты Sofia Sans Extra Condensed и Onest бесплатные, подключаются в настройках сайта.
+     Язык сайта должен быть «русский», иначе Sofia Sans покажет болгарские формы букв.
+-->
+<style>
+@font-face{font-family:Sofia;src:url(fonts/sofia-cyr.woff2) format('woff2');font-weight:900;font-display:swap;unicode-range:U+0301,U+0400-045F,U+2116}
+@font-face{font-family:Sofia;src:url(fonts/sofia-lat.woff2) format('woff2');font-weight:900;font-display:swap;unicode-range:U+0000-00FF,U+2000-206F}
+@font-face{font-family:Onest;src:url(fonts/onest-cyr.woff2) format('woff2');font-weight:400 700;font-display:swap;unicode-range:U+0301,U+0400-045F,U+2116}
+@font-face{font-family:Onest;src:url(fonts/onest-lat.woff2) format('woff2');font-weight:400 700;font-display:swap;unicode-range:U+0000-00FF,U+2000-206F}
+:root{--blue:#0057A4;--sky:#3AA8E3;--navy:#061F42;--pale:#E8F4FC;--g1:#17733F;--g2:#1C7E47;--coral:#FF7F50;--pad:20px;--max:1160px}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth;-webkit-text-size-adjust:100%}
+body{font:400 17px/1.5 Onest,system-ui,sans-serif;color:var(--navy);background:#fff;overflow-x:hidden}
+svg{display:block}.nb{white-space:nowrap}
+h2,h3,.big{font-family:Sofia,'Arial Narrow',sans-serif;font-weight:900;line-height:.94;text-wrap:balance}
+h2{font-size:clamp(50px,7vw,92px)}
+.wrap{max-width:calc(var(--max) + 2*var(--pad));margin:0 auto;padding-inline:var(--pad)}
+.vh{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap}
+.btn{display:inline-flex;align-items:center;justify-content:center;min-height:52px;padding:0 24px;border:0;border-radius:12px;background:var(--coral);color:var(--navy);font:700 17px/1.2 Onest,sans-serif;text-decoration:none;cursor:pointer;transition:transform .12s,background .15s;-webkit-tap-highlight-color:transparent;text-align:center}
+.btn:hover{background:#FF956D}.btn:active{transform:translateY(2px) scale(.985)}
+.btn.line{background:none;color:#fff;box-shadow:inset 0 0 0 2px #fff}.btn.line:hover{background:#ffffff24}
+.btn.dark{background:var(--navy);color:#fff}.btn.dark:hover{background:#0F3468}
+:focus-visible{outline:3px solid var(--navy);outline-offset:3px}
+.hero :focus-visible,.sign :focus-visible,footer :focus-visible{outline-color:#fff}
+
+/* первый экран */
+.hero{position:relative;min-height:100svh;display:flex;flex-direction:column;background:var(--blue);color:#fff;overflow:hidden;isolation:isolate}
+.nav{position:relative;z-index:5;display:flex;align-items:center;gap:28px;width:100%;padding-block:14px}
+.nav b{font:900 30px/1 Sofia,sans-serif;letter-spacing:.02em;}.nav .nm{display:none;font-size:16px;line-height:1.25;margin-right:auto}
+.nav a:not(.btn){color:#fff;text-decoration:none;padding:12px 0;display:none}
+.nav a:not(.btn):hover{text-decoration:underline;text-underline-offset:5px}
+.nav .btn{margin-left:auto;min-height:46px;padding:0 18px;font-size:16px}
+.sky{position:relative;flex:1;display:flex;flex-direction:column;justify-content:space-between;align-items:center;min-height:380px}
+.who{position:relative;z-index:3;width:100%;padding-top:10px;font-size:18px;line-height:1.35}
+.who span{display:block;max-width:19em}
+.stand{position:absolute;left:0;right:0;bottom:0;height:34%;width:100%;z-index:-2}
+.lamp{position:absolute;bottom:0;height:74%;z-index:-1;overflow:visible}
+.lamp.l{left:max(-20px,calc(50% - 700px))}.lamp.r{right:max(-34px,calc(50% - 700px))}
+.stage{position:relative;z-index:4;--w:min(calc(100vw - 2*var(--pad) - 14px),1000px,112svh);width:var(--w)}
+.goal{position:absolute;left:-3.6%;right:-3.6%;bottom:0;height:max(168%,220px);border:clamp(6px,.75vw,11px) solid #fff;border-bottom:0;border-radius:5px 5px 0 0;z-index:-1;
+ background:repeating-linear-gradient(45deg,#ffffff26 0 1.5px,#0000 1.5px 20px),repeating-linear-gradient(-45deg,#ffffff26 0 1.5px,#0000 1.5px 20px),#004C92}
+.word{width:100%;overflow:visible;margin-bottom:-.35%}
+.word .lt{fill:#fff}
+.word .lt,.ball{transform-box:fill-box;transform-origin:center}
+.ball{cursor:pointer}
+.turf{position:relative;z-index:5;padding-block:22px 30px;border-top:6px solid #fff;
+ background:linear-gradient(var(--g1) 0 12%,var(--g2) 12% 30%,var(--g1) 30% 56%,var(--g2) 56%)}
+.turf .wrap{display:grid;gap:16px}
+.turf .big{font-size:clamp(70px,21vw,150px);line-height:.86}
+.turf p{font-size:18px;max-width:33em}
+.acts{display:grid;gap:10px}
+
+/* филиалы */
+.places{background:var(--pale);padding-block:72px 80px}
+.places header{margin-bottom:30px}
+.lead{font-size:18px;max-width:34em;margin-top:14px;text-wrap:pretty}
+.cards{display:grid;gap:18px;list-style:none}
+.card{background:#fff;border-radius:18px;overflow:hidden;display:flex;flex-direction:column}
+.card .pic{width:100%;height:auto}
+.card .in{padding:20px 20px 22px;display:flex;flex-direction:column;gap:14px;flex:1}
+.card h3{font-size:42px}
+.card address{font-style:normal;margin-top:-6px}
+.week{display:grid;grid-template-columns:repeat(7,1fr);gap:4px;list-style:none;font-size:14px;text-align:center}
+.week li{display:grid;gap:4px;justify-items:center;color:#4A5F7D}
+.week i{width:32px;height:32px;border-radius:50%;border:2px dashed #A9C3DA}
+.week svg{width:32px;height:32px}
+.week .on{color:var(--navy);font-weight:700}
+.card .btn{margin-top:auto}
+
+.more{font:900 clamp(32px,3.6vw,48px)/1.02 Sofia,sans-serif;color:var(--blue);margin-top:36px;max-width:20em;text-wrap:balance}
+
+/* возраст */
+.age{background:var(--sky);padding-block:72px 80px}
+.shirts{display:grid;grid-template-columns:repeat(5,1fr);gap:6px;margin:28px 0 24px;max-width:640px}
+.shirt{position:relative;background:none;border:0;cursor:pointer;color:var(--navy);padding:0;border-radius:12px;-webkit-tap-highlight-color:transparent;transition:transform .18s cubic-bezier(.3,1.6,.5,1)}
+.shirt svg{width:100%;height:auto}.shirt path{fill:#fff;transition:fill .15s}
+.shirt span{position:absolute;inset:14% 0 0;display:grid;place-items:center;font:900 clamp(28px,8.8vw,62px)/1 Sofia,sans-serif}.shirt .rg{font-size:clamp(17px,5.2vw,38px)}
+.shirt:hover path{fill:var(--pale)}
+.shirt[aria-pressed=true] path{fill:var(--coral)}.shirt[aria-pressed=true]{transform:translateY(-6px)}
+.lanes{display:grid;gap:14px}
+.lane{background:#fff;border-radius:18px;padding:20px;display:grid;gap:18px}
+.lane h3{font-size:36px}
+.lane .meta{margin-top:6px}.lane .meta b{font-weight:700}
+.route{position:relative;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));list-style:none;gap:8px;padding-top:34px}
+.route::before{content:"";position:absolute;top:12px;left:12px;right:calc(33.33% - 24px);border-top:3px dashed #7FB4DA}
+.route li:not(:nth-child(3))::before{content:"";box-sizing:border-box;position:absolute;top:3px;width:22px;height:22px;border-radius:50%;background:#fff;border:4px solid var(--blue)}
+.route .roll{position:absolute;top:-1px;left:0;width:calc(66.67% + 34px);height:30px;pointer-events:none}
+.route .roll svg{width:30px;height:30px;position:absolute;right:0}
+.route b{display:block;font:900 clamp(32px,8.4vw,46px)/1 Sofia,sans-serif;white-space:nowrap}
+.route span{display:block;font-size:16px;line-height:1.35;margin-top:5px}
+
+/* запись */
+.sign{position:relative;background:var(--blue);color:#fff;overflow:hidden}
+.sign .wrap{position:relative;display:grid;gap:26px;padding-top:72px}
+.sign form{display:grid;gap:14px}.sign h2{max-width:11em}
+.sign label{display:grid;gap:6px;font-weight:600}
+.sign select{appearance:none;width:100%;min-height:54px;border:0;border-radius:12px;padding:0 46px 0 16px;color:var(--navy);font:500 17px/1.2 Onest,sans-serif;background:#fff url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='16' height='10'%3E%3Cpath d='M1 1l7 7 7-7' fill='none' stroke='%23061F42' stroke-width='2.5'/%3E%3C/svg%3E") no-repeat right 16px center}
+.sign .btn{min-height:58px;font-size:18px}
+.res{min-height:6.6em;font-size:17px;max-width:30em;display:flex;flex-direction:column;justify-content:flex-end;padding-bottom:16px}
+.res b{font:900 44px/1 Sofia,sans-serif;display:block;margin-bottom:4px}
+.net{width:100%;height:auto;overflow:visible;position:relative;z-index:1}
+.net .nt,.net .kick{transform-box:fill-box;transform-origin:center}
+.sign .ground{position:absolute;left:0;right:0;bottom:0;height:0;background:var(--g1);border-top:5px solid #fff}
+
+footer{background:var(--navy);color:#DCEBF7;padding-block:28px 34px;font-size:16px}
+footer a{color:#fff;text-underline-offset:4px}
+footer .wrap{display:grid;gap:12px}
+footer summary{cursor:pointer;padding:10px 0;color:#fff;font-weight:600}
+footer details ul{padding-left:20px;display:grid;gap:8px;max-width:46em;padding-bottom:8px}
+
+@media(min-width:800px){
+ :root{--pad:40px}
+ .nav a:not(.btn){display:block}
+ .who{visibility:hidden}.nav .nm{display:block}.nav .btn{margin-left:0}
+ .lamp{height:88%}
+ .goal{height:150%}
+ .turf{padding-block:30px 40px}
+ .turf .wrap{grid-template-columns:auto 1fr;column-gap:64px;align-items:end}
+ .turf .big{grid-row:span 2}
+ .acts{display:flex;flex-wrap:wrap}.acts .btn{white-space:nowrap}
+ .places,.age{padding-block:110px 116px}
+ .cards{grid-template-columns:repeat(3,1fr);gap:22px}
+ .shirts{gap:16px;margin:36px 0 32px}
+ .sign .wrap{grid-template-columns:1fr 1.1fr;gap:30px 64px;padding-top:110px;align-items:end}.sign h2{font-size:clamp(50px,5.4vw,76px)}.sign .kickbox{grid-column:2;grid-row:1/3}
+ .sign .copy{padding-bottom:170px}
+}
+@media(min-width:960px){.lane{grid-template-columns:300px 1fr auto;align-items:center;gap:36px;padding:28px 32px}.lane h3{font-size:40px}}
+@media(max-width:379px){.card h3{font-size:36px}.shirts{gap:2px}.route{gap:4px}.route span{font-size:14px}.lane{padding-inline:16px}}
+@media(max-width:339px){.route span{font-size:13px}}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}*{transition:none!important}}
+</style>
+</head>
+<body>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true"><defs>
+<symbol id="b" viewBox="-104 -104 208 208"><circle r="100" fill="#fff"/><path d="M-47.2 3.7L-50.4 0.7L-53.6 -2.3L-56.6 -5.2L-59.5 -8.2L-62.2 -11.1L-64.9 -14.0L-67.3 -16.9L-69.7 -19.7M-45.2 44.1L-48.2 46.2L-51.1 48.1L-53.9 49.9L-56.6 51.6L-59.1 53.1L-61.5 54.6L-63.8 55.9L-65.9 57.1M-5.6 56.8L-3.7 60.4L-1.8 63.8L0.1 67.1L1.9 70.3L3.8 73.2L5.7 76.1L7.5 78.7L9.4 81.2M17.0 24.2L21.6 23.7L26.2 23.2L30.7 22.7L35.2 22.1L39.6 21.4L43.9 20.7L48.1 20.0L52.2 19.2M-8.7 -8.7L-7.3 -13.2L-5.8 -17.6L-4.3 -22.0L-2.8 -26.4L-1.2 -30.7L0.3 -34.9L1.8 -39.1L3.3 -43.1M-21.7 -69.2L-26.3 -68.3L-30.8 -67.3L-35.3 -66.1L-39.7 -64.8L-44.0 -63.3L-48.2 -61.7L-52.3 -59.9L-56.2 -58.1M42.5 -48.7L45.8 -45.3L49.0 -41.8L52.1 -38.2L55.0 -34.5L57.9 -30.8L60.6 -27.0L63.2 -23.1L65.6 -19.2M41.7 -78.1L44.9 -78.3L48.0 -78.4L50.9 -78.2L53.8 -77.9L56.6 -77.5L59.2 -76.8L61.7 -76.0L64.0 -75.0M2.0 -90.8L0.3 -92.5L-1.4 -94.1L-3.0 -95.5L-4.7 -96.6L-6.4 -97.6L-8.0 -98.3L-9.6 -98.8L-11.2 -99.1M90.5 -15.7L91.1 -19.2L91.5 -22.7L91.8 -26.1L91.8 -29.5L91.6 -32.8L91.2 -36.0L90.6 -39.1L89.8 -42.2M68.8 46.3L66.7 50.5L64.5 54.5L62.2 58.4L59.7 62.1L57.1 65.7L54.4 69.2L51.5 72.5L48.5 75.7M92.5 24.7L93.3 26.2L94.0 27.6L94.4 29.0L94.7 30.2L94.7 31.5L94.5 32.6M-52.8 -84.9L-55.8 -82.9L-58.7 -80.8L-61.4 -78.4L-64.0 -75.9L-66.5 -73.2L-68.8 -70.3L-71.0 -67.3M52.8 84.9L49.7 86.7M-49.3 84.3L-45.1 86.4L-40.9 88.3L-36.5 90.1L-32.1 91.6L-27.5 92.9L-23.0 94.0L-18.3 94.9L-13.7 95.6M-90.9 31.1L-91.9 26.7L-92.6 22.2L-93.2 17.7L-93.5 13.2L-93.6 8.6L-93.5 4.0L-93.2 -0.6L-92.7 -5.2M-93.5 -34.7L-94.1 -33.7L-94.5 -32.6" fill="none" stroke="#0A2A55" stroke-width="4" stroke-linecap="round"/><path d="M-47.2 3.7L-47.4 10.7L-47.5 17.6L-47.2 24.4L-46.8 31.2L-46.1 37.8L-45.2 44.1L-39.0 46.9L-32.5 49.4L-26.0 51.6L-19.2 53.6L-12.4 55.4L-5.6 56.8L-1.8 51.9L2.0 46.8L5.8 41.4L9.6 35.8L13.3 30.1L17.0 24.2L12.8 18.8L8.5 13.4L4.2 7.9L-0.1 2.4L-4.4 -3.2L-8.7 -8.7L-15.4 -6.7L-22.1 -4.6L-28.6 -2.6L-35.0 -0.5L-41.2 1.6ZM-21.7 -69.2L-17.7 -65.6L-13.6 -61.7L-9.4 -57.4L-5.2 -52.9L-0.9 -48.2L3.3 -43.1L10.1 -44.6L16.8 -45.9L23.4 -46.9L29.9 -47.8L36.3 -48.3L42.5 -48.7L42.9 -54.3L43.1 -59.7L43.0 -64.8L42.8 -69.6L42.3 -74.0L41.7 -78.1L35.4 -81.2L28.9 -84.0L22.3 -86.3L15.6 -88.2L8.8 -89.7L2.0 -90.8L-2.0 -88.2L-6.1 -85.2L-10.1 -81.8L-14.0 -77.9L-17.9 -73.7ZM90.5 -15.7L87.4 -16.5L83.8 -17.2L79.8 -17.8L75.4 -18.4L70.7 -18.8L65.6 -19.2L64.1 -12.8L62.3 -6.4L60.2 0.0L57.8 6.5L55.1 12.9L52.2 19.2L55.7 24.1L58.9 28.9L61.8 33.5L64.5 38.0L66.8 42.3L68.8 46.3L73.7 43.2L78.3 39.9L82.5 36.3L86.2 32.6L89.6 28.8L92.5 24.7L93.3 18.1L93.7 11.4L93.6 4.6L93.0 -2.2L92.0 -9.0ZM-49.7 -86.8L-43.7 -89.9L-37.5 -92.7L-31.2 -95.0L-24.6 -96.8L-18.0 -98.2L-11.2 -99.1L-7.1 -99.7L-2.9 -100.0L1.2 -100.0L5.5 -99.8L9.8 -99.5L14.1 -99.0L10.4 -99.5L6.5 -99.8L2.4 -100.0L-1.9 -100.0L-6.5 -99.8L-11.5 -99.3L-19.6 -98.1L-27.3 -96.2L-34.6 -93.8L-41.5 -91.0L-48.0 -87.7L-54.0 -84.2L-53.2 -84.7L-52.5 -85.1L-51.7 -85.6L-51.1 -86.0L-50.4 -86.4ZM-90.5 42.5L-87.3 48.8L-83.6 54.8L-79.5 60.6L-75.1 66.1L-70.2 71.2L-64.9 76.1L-62.6 77.9L-60.3 79.7L-58.0 81.4L-55.3 82.8L-52.5 83.7L-49.3 84.3L-52.8 80.7L-56.0 76.7L-58.9 72.3L-61.6 67.6L-63.9 62.5L-65.9 57.1L-71.0 53.4L-75.8 49.4L-80.2 45.1L-84.2 40.7L-87.8 36.0L-90.9 31.1L-91.9 33.4L-92.4 35.5L-92.4 37.5L-92.0 39.2L-91.3 40.9ZM49.7 86.7L50.1 85.9L50.3 84.7L50.2 83.0L49.9 81.0L49.3 78.5L48.5 75.7L42.4 77.6L36.1 79.1L29.6 80.2L23.0 80.9L16.2 81.3L9.4 81.2L5.5 84.7L1.7 87.8L-2.2 90.4L-6.1 92.6L-9.9 94.4L-13.7 95.6L-9.6 97.4L-5.4 98.7L-1.2 99.6L2.9 99.9L7.1 99.7L11.3 99.4L18.0 98.4L24.6 96.9L31.2 95.0L37.5 92.7L43.7 89.9ZM-71.0 -67.3L-75.7 -62.6L-80.1 -57.5L-84.1 -52.1L-87.7 -46.5L-90.8 -40.7L-93.5 -34.7L-94.5 -30.1L-95.1 -25.3L-95.2 -20.4L-94.8 -15.4L-94.0 -10.4L-92.7 -5.2L-89.9 -7.8L-86.7 -10.3L-83.0 -12.8L-78.9 -15.2L-74.5 -17.5L-69.7 -19.7L-68.2 -26.5L-66.5 -33.2L-64.4 -39.8L-62.0 -46.1L-59.2 -52.2L-56.2 -58.1L-59.5 -60.4L-62.4 -62.4L-65.0 -64.1L-67.4 -65.5L-69.3 -66.6ZM94.6 -32.4L92.5 -37.9L90.1 -43.5L87.1 -49.0L83.8 -54.6L79.9 -60.1L75.6 -65.5L71.5 -69.9L67.3 -73.9L63.2 -77.5L59.0 -80.8L54.7 -83.7L50.5 -86.3L53.1 -84.7L55.6 -83.1L58.0 -81.5L60.3 -79.7L62.3 -77.5L64.0 -75.0L69.3 -70.3L74.1 -65.3L78.7 -59.9L82.8 -54.3L86.5 -48.3L89.8 -42.2L91.1 -40.8L92.0 -39.2L92.7 -37.6L93.3 -35.9L94.0 -34.2Z" fill="#0A2A55" stroke="#0A2A55" stroke-width="3" stroke-linejoin="round"/><path d="M-71 71A100 100 0 0 0 100 0A112 112 0 0 1-71 71Z" fill="#3AA8E3" opacity=".38"/><circle r="100" fill="none" stroke="#0A2A55" stroke-width="5"/></symbol>
+</defs></svg>
+
+<!-- БЛОК 1. Первый экран: Zero Block + пошаговая анимация -->
+<section class="hero" id="top">
+ <nav class="nav wrap" aria-label="Главное меню"><b>DOLPHINS</b><span class="nm" aria-hidden="true">Детская международная<br>футбольная академия</span><a href="#places">Филиалы</a><a href="#age">Возраст и время</a><a class="btn" href="#sign">Записаться</a></nav>
+ <h1 class="vh">Футбол с трёх лет. Детская международная футбольная академия DOLPHINS</h1>
+ <div class="sky">
+  <svg class="stand" viewBox="0 0 1440 300" preserveAspectRatio="none" aria-hidden="true"><path fill="#004C92" d="M0 300V120q60-50 130-20q50-70 130-30q60-50 120 0q70-30 120 30h440q50-60 120-30q60-50 120 0q80-40 130 30q70-30 130 20v180z"/></svg>
+  <svg class="lamp l" viewBox="0 0 120 520" aria-hidden="true"><use href="#lampp"/></svg>
+  <svg class="lamp r" viewBox="0 0 120 520" aria-hidden="true"><defs><radialGradient id="gl"><stop stop-color="#fff" stop-opacity=".42"/><stop offset="1" stop-color="#fff" stop-opacity="0"/></radialGradient><g id="lampp"><circle cx="60" cy="40" r="150" fill="url(#gl)"/><path d="M56 70h8v450h-8z" fill="#8DB9DC"/><rect x="18" y="8" width="84" height="62" rx="6" fill="#C9E2F4"/><g fill="#fff"><circle cx="36" cy="25" r="9"/><circle cx="60" cy="25" r="9"/><circle cx="84" cy="25" r="9"/><circle cx="36" cy="52" r="9"/><circle cx="60" cy="52" r="9"/><circle cx="84" cy="52" r="9"/></g></g></defs><use href="#lampp"/></svg>
+  <div class="who wrap"><span>Детская международная футбольная академия</span></div>
+  <div class="stage" aria-hidden="true">
+   <div class="goal"></div>
+   <svg class="word" viewBox="0 -745 2999 745">
+    <path class="lt" data-c="Ф" d="M238 -31Q161 -31 108 -56Q54 -82 27 -130Q0 -179 0 -250V-414Q0 -484 27 -533Q54 -582 108 -607Q161 -632 238 -632H326Q404 -632 457 -607Q510 -582 538 -534Q565 -485 565 -414V-250Q565 -179 538 -130Q510 -82 457 -56Q404 -31 326 -31ZM226 -160H338Q369 -160 388 -170Q406 -179 414 -200Q422 -220 422 -254V-410Q422 -444 414 -464Q406 -485 388 -494Q369 -504 338 -504H226Q196 -504 177 -494Q158 -485 150 -464Q142 -444 142 -410V-254Q142 -220 150 -200Q158 -179 177 -170Q196 -160 226 -160ZM220 39Q208 39 208 26V-88L216 -105V-558L208 -566V-690Q208 -702 220 -702H344Q356 -702 356 -690V-566L348 -556V-107L356 -88V26Q356 39 344 39Z"/><path class="lt" data-c="У" d="M661 0Q655 0 652 -4Q649 -9 652 -16L725 -216L584 -639Q579 -655 593 -655H738Q748 -655 749 -646L784 -482Q791 -454 796 -428Q800 -403 804 -374H806Q812 -403 816 -428Q820 -454 827 -482L863 -646Q864 -655 874 -655H1020Q1034 -655 1029 -640L815 -9Q813 0 802 0Z"/><path class="lt" data-c="Т" d="M1175 0Q1164 0 1164 -13V-524H1060Q1049 -524 1049 -537V-642Q1049 -655 1060 -655H1416Q1427 -655 1427 -642V-537Q1427 -524 1416 -524H1312V-13Q1312 0 1301 0Z"/><path class="lt" data-c="Б" d="M1456 0Q1445 0 1445 -13V-642Q1445 -655 1457 -655H1768Q1778 -655 1778 -642V-537Q1778 -524 1768 -524H1593V-415H1618Q1731 -415 1778 -365Q1826 -315 1826 -219Q1826 -147 1805 -98Q1784 -50 1737 -25Q1690 0 1609 0ZM1593 -120H1616Q1649 -120 1663 -142Q1678 -164 1678 -215Q1678 -264 1663 -284Q1649 -303 1616 -303H1593Z"/><path class="lt" data-c="Л" d="M2639 6Q2623 6 2606 4Q2590 1 2577 -2Q2570 -4 2570 -15V-115Q2570 -127 2578 -126Q2583 -125 2587 -124Q2591 -124 2595 -124Q2611 -124 2618 -144Q2626 -164 2628 -213L2648 -643Q2648 -655 2660 -655H2986Q2999 -655 2999 -642V-14Q2999 0 2986 0H2863Q2851 0 2851 -13V-524H2786L2771 -201Q2767 -124 2753 -78Q2740 -33 2712 -14Q2685 6 2639 6Z"/>
+    <g id="specks" fill="#fff"></g>
+    <g class="ball" id="ball"><use href="#b" x="1848" y="-696" width="718" height="718"/></g>
+   </svg>
+  </div>
+ </div>
+ <div class="turf"><div class="wrap">
+  <div class="big" aria-hidden="true">с трёх лет</div>
+  <p>Группы от 3 до 10 лет. Тренировки по вечерам, с сентября по май, в филиалах «Славянский бульвар» и «Водный стадион».</p>
+  <div class="acts"><a class="btn" href="#sign">Записаться на пробную</a><a class="btn line" href="#age">Найти время по возрасту</a></div>
+ </div></div>
+</section>
+
+<main>
+<!-- БЛОК 2. Филиалы: Zero Block, базовая анимация появления снизу -->
+<section class="places" id="places"><div class="wrap">
+ <header><h2>Где тренируемся</h2><p class="lead">Два филиала в Москве уже с расписанием, третий стартует по набору.</p></header>
+ <ul class="cards">
+  <li class="card"><svg class="pic" viewBox="0 0 360 150" aria-hidden="true"><path fill="#BFE3F7" d="M0 0h360v150H0z"/><path fill="#17733F" d="M0 112h360v38H0z"/><path fill="#F4E3CF" d="M0 126h360v14H0z"/><g fill="#7A4B2E"><path d="M46 70h8v46h-8zM136 70h8v46h-8zM226 70h8v46h-8zM316 70h8v46h-8z"/></g><g fill="#1C7E47"><circle cx="50" cy="58" r="33"/><circle cx="230" cy="58" r="33"/></g><g fill="#2E9A5B"><circle cx="140" cy="50" r="38"/><circle cx="320" cy="50" r="38"/></g><path fill="#061F42" d="M168 104h40v5h-40zM168 92h40v5h-40zM172 109h4v12h-4zM200 109h4v12h-4z"/><use href="#b" x="268" y="112" width="26" height="26"/></svg>
+   <div class="in"><h3>Славянский бульвар</h3><address>Москва, ул. Давыдковская, 3с2</address>
+   <ul class="week" aria-label="Дни тренировок: понедельник и среда"><li class="on"><svg aria-hidden="true"><use href="#b"/></svg>Пн</li><li><i></i>Вт</li><li class="on"><svg aria-hidden="true"><use href="#b"/></svg>Ср</li><li><i></i>Чт</li><li><i></i>Пт</li><li><i></i>Сб</li><li><i></i>Вс</li></ul>
+   <p>Группы <span class="nb">3–4 года</span>, <span class="nb">5–6</span> и <span class="nb">7–10 лет</span>. Начало в 19:00.</p><a class="btn dark" href="#sign" data-b="0">Записаться</a></div></li>
+  <li class="card"><svg class="pic" viewBox="0 0 360 150" aria-hidden="true"><path fill="#FFD9C7" d="M0 0h360v150H0z"/><circle cx="270" cy="78" r="34" fill="#FF7F50"/><path fill="#3AA8E3" d="M0 78h360v72H0z"/><path fill="#fff" d="M120 20v62H78zM128 34l34 48h-34z"/><path fill="#061F42" d="M66 86h108l-16 18H84z"/><path fill="#1E86C6" d="M0 104q15-10 30 0t30 0 30 0 30 0 30 0 30 0 30 0 30 0 30 0 30 0 30 0 30 0v46H0z"/><path fill="#0057A4" d="M0 126q15-10 30 0t30 0 30 0 30 0 30 0 30 0 30 0 30 0 30 0 30 0 30 0 30 0v24H0z"/><use href="#b" x="226" y="96" width="30" height="30"/></svg>
+   <div class="in"><h3>Водный стадион</h3><address>Москва, ул. Смольная, 10</address>
+   <ul class="week" aria-label="Дни тренировок: вторник и четверг"><li><i></i>Пн</li><li class="on"><svg aria-hidden="true"><use href="#b"/></svg>Вт</li><li><i></i>Ср</li><li class="on"><svg aria-hidden="true"><use href="#b"/></svg>Чт</li><li><i></i>Пт</li><li><i></i>Сб</li><li><i></i>Вс</li></ul>
+   <p>Группы <span class="nb">3–5</span>, <span class="nb">5–7</span> и <span class="nb">7–10 лет</span>. Начало в 17:00, 18:00 или 19:00.</p><a class="btn dark" href="#sign" data-b="1">Записаться</a></div></li>
+  <li class="card"><svg class="pic" viewBox="0 0 360 150" aria-hidden="true"><path fill="#0057A4" d="M0 0h360v150H0z"/><path fill="#17733F" d="M0 88h360v62H0z"/><path fill="#1C7E47" d="M0 108h360v20H0z"/><path fill="none" stroke="#fff" stroke-width="5" d="M0 88h360M92 88q-4 46-92 46"/><path fill="#fff" d="M30 20h5v72h-5z"/><path fill="#FF7F50" d="M35 20l46 16-46 16z"/><circle cx="250" cy="112" r="17" fill="none" stroke="#fff" stroke-width="3" stroke-dasharray="6 6"/></svg>
+   <div class="in"><h3>Шелепиха</h3><address>Москва, 2-я Магистральная ул., 16с1</address>
+   <ul class="week" aria-label="Дни тренировок пока не указаны"><li><i></i>Пн</li><li><i></i>Вт</li><li><i></i>Ср</li><li><i></i>Чт</li><li><i></i>Пт</li><li><i></i>Сб</li><li><i></i>Вс</li></ul>
+   <p>Старт по набору. Группы <span class="nb">3–4 года</span>, <span class="nb">5–6</span> и <span class="nb">7–10 лет</span>.</p><a class="btn dark" href="#sign" data-b="2">Записаться</a></div></li>
+ </ul>
+ <p class="more">А ещё персональные занятия с тренером, турниры и товарищеские матчи.</p>
+</div></section>
+
+<!-- БЛОК 3. Возраст: вкладки ME602, под каждой свой блок с маршрутами -->
+<section class="age" id="age"><div class="wrap">
+ <h2>Сколько лет ребёнку?</h2>
+ <p class="lead">Нажмите на футболку. Покажем вечер по шагам: когда привести, сколько длится тренировка и когда забрать.</p>
+ <div class="shirts" role="group" aria-label="Возраст ребёнка"><button class="shirt" type="button" aria-pressed="true" aria-label="3–4 года"><svg viewBox="0 0 100 96" aria-hidden="true"><path d="M34 5Q50 18 66 5L82 9 99 30 86 43 81 38V88Q81 92 77 92H23Q19 92 19 88V38L14 43 1 30 18 9Z"/></svg><span class="rg">3–4</span></button><button class="shirt" type="button" aria-pressed="false" aria-label="5 лет"><svg viewBox="0 0 100 96" aria-hidden="true"><path d="M34 5Q50 18 66 5L82 9 99 30 86 43 81 38V88Q81 92 77 92H23Q19 92 19 88V38L14 43 1 30 18 9Z"/></svg><span>5</span></button><button class="shirt" type="button" aria-pressed="false" aria-label="6 лет"><svg viewBox="0 0 100 96" aria-hidden="true"><path d="M34 5Q50 18 66 5L82 9 99 30 86 43 81 38V88Q81 92 77 92H23Q19 92 19 88V38L14 43 1 30 18 9Z"/></svg><span>6</span></button><button class="shirt" type="button" aria-pressed="false" aria-label="7 лет"><svg viewBox="0 0 100 96" aria-hidden="true"><path d="M34 5Q50 18 66 5L82 9 99 30 86 43 81 38V88Q81 92 77 92H23Q19 92 19 88V38L14 43 1 30 18 9Z"/></svg><span>7</span></button><button class="shirt" type="button" aria-pressed="false" aria-label="8–10 лет"><svg viewBox="0 0 100 96" aria-hidden="true"><path d="M34 5Q50 18 66 5L82 9 99 30 86 43 81 38V88Q81 92 77 92H23Q19 92 19 88V38L14 43 1 30 18 9Z"/></svg><span class="rg">8–10</span></button></div>
+ <div class="lanes" id="lanes" aria-live="polite"><article class="lane"><div><h3>Славянский бульвар</h3><p class="meta"><b>Группа 3–4 года</b><br>Понедельник и среда<br>ул. Давыдковская, 3с2</p></div><ol class="route"><li><b>19:00</b><span>Приводите</span></li><li><b>45 мин</b><span>Тренировка</span></li><li><b>19:45</b><span>Забираете</span></li><div class="roll" aria-hidden="true"><svg aria-hidden="true"><use href="#b"/></svg></div></ol><a class="btn dark" href="#sign" data-b="0" data-g="0">Записаться</a></article><article class="lane"><div><h3>Водный стадион</h3><p class="meta"><b>Группа 3–5 лет</b><br>Вторник и четверг<br>ул. Смольная, 10</p></div><ol class="route"><li><b>18:00</b><span>Приводите</span></li><li><b>45 мин</b><span>Тренировка</span></li><li><b>18:45</b><span>Забираете</span></li><div class="roll" aria-hidden="true"><svg aria-hidden="true"><use href="#b"/></svg></div></ol><a class="btn dark" href="#sign" data-b="1" data-g="0">Записаться</a></article></div>
+</div></section>
+
+<!-- БЛОК 4. Запись: форма в Zero Block, мяч и сетка по клику -->
+<section class="sign" id="sign"><div class="ground" id="ground"></div><div class="wrap">
+ <h2>Запишитесь на первую пробную тренировку</h2>
+ <div class="copy"> <form id="form">
+  <label>Филиал<select id="fb"><option value="0">Славянский бульвар</option><option value="1">Водный стадион</option><option value="2">Шелепиха, старт по набору</option></select></label>
+  <label>Группа<select id="fg"></select></label>
+  <button class="btn" type="submit">Записаться</button>
+ </form></div>
+ <div class="kickbox"><div class="res" id="res" role="status">Выберите филиал и группу. Кнопка «Записаться» бьёт по воротам.</div>
+ <svg class="net" id="net" viewBox="0 0 600 440" aria-hidden="true">
+  <g class="nt" id="nt"><path id="mesh" fill="#004C92" stroke="#ffffff55" stroke-width="2"/></g>
+  <path fill="none" stroke="#fff" stroke-width="13" stroke-linejoin="round" d="M30 330V46H570V330"/>
+  <g class="kick" id="kick"><use href="#b" x="250" y="318" width="100" height="100"/></g>
+ </svg></div>
+</div></section>
+</main>
+
+<footer><div class="wrap">
+ <p>Концепт от Tosco. Это не официальный сайт академии.</p>
+ <p>Адреса и расписание взяты с сайта dolphinsmoscow.football 1 января 2027 года. Все рисунки сделаны в коде. <a href="https://farmeth.github.io/">farmeth.github.io</a></p>
+ <details><summary>Как это собрать в Tilda</summary><ul>
+  <li>Первый экран: один Zero Block. Буквы и мяч лежат отдельными элементами, полёт задан пошаговой анимацией: сдвиг, масштаб, поворот.</li>
+  <li>Филиалы: Zero Block с тремя карточками и обычным появлением снизу.</li>
+  <li>Возраст: блок вкладок ME602, под каждой вкладкой свой блок с временем.</li>
+  <li>Запись: форма внутри Zero Block, удар по мячу запускается кликом.</li>
+  <li>Расписание и адреса потом меняются в редакторе, без программиста.</li></ul></details>
+</div></footer>
+
+<script>
+(function(){
+var $=function(s){return document.querySelector(s)},still=matchMedia('(prefers-reduced-motion:reduce)').matches;
+/* данные: dolphinsmoscow.football, 1.01.2027 */
+var D={"b":[{"n":"Славянский бульвар","d":"Понедельник и среда","to":"ул. Давыдковская, 3с2","g":[{"a":"3–4 года","f":"19:00","t":"19:45","l":"45 мин"},{"a":"5–6 лет","f":"19:00","t":"20:00","l":"1 час"},{"a":"7–10 лет","f":"19:00","t":"20:00","l":"1 час"}]},{"n":"Водный стадион","d":"Вторник и четверг","to":"ул. Смольная, 10","g":[{"a":"3–5 лет","f":"18:00","t":"18:45","l":"45 мин"},{"a":"5–7 лет","f":"19:00","t":"20:00","l":"1 час"},{"a":"7–10 лет","f":"17:00","t":"18:00","l":"1 час"}]},{"n":"Шелепиха","d":"","to":"","g":[{"a":"3–4 года","f":null,"t":null,"l":null},{"a":"5–6 лет","f":null,"t":null,"l":null},{"a":"7–10 лет","f":null,"t":null,"l":null}]}],"ages":[[[0,0],[1,0]],[[0,1],[1,0],[1,1]],[[0,1],[1,1]],[[0,2],[1,2],[1,1]],[[0,2],[1,2]]]};
+var run=function(el,k,o){return el.animate(k,Object.assign({fill:'both'},o))};
+
+/* ---- 1. мяч: шаги как в пошаговой анимации Zero Block ---- */
+var ball=$('#ball'),L={};document.querySelectorAll('.word .lt').forEach(function(e){L[e.dataset.c]=e});
+function fly(){
+ var svg=$('.word'),u=svg.getBoundingClientRect().width/2999,room=(svg.getBoundingClientRect().bottom-$('.hero').getBoundingClientRect().top)/u;
+ var H=Math.max(.4,Math.min(1.9,(room-1500)/750)),z=Math.min(1,H*.8),K=[],t=0,cues={};
+ function push(x,y,sx,sy,r){K.push({t:t,transform:'translate('+x.toFixed(0)+'px,'+y.toFixed(0)+'px) rotate('+r.toFixed(0)+'deg) scale('+sx.toFixed(3)+','+sy.toFixed(3)+')'})}
+ function arc(a,b,h,d,n){for(var i=1;i<=n;i++){var q=i/n,e=b.ex?1-Math.pow(1-q,b.ex):q;t+=d/n;
+   push(a.x+(b.x-a.x)*e,a.y+(b.y-a.y)*q-4*h*q*(1-q),a.s+(b.s-a.s)*q,a.s+(b.s-a.s)*q,a.r+(b.r-a.r)*q)}}
+ function hit(p,k,d){t+=d;K.push({t:t,transform:'translate('+p.x+'px,'+(p.y+345*p.s*k)+'px) rotate(0deg) scale('+(p.s*(1+k)).toFixed(3)+','+(p.s*(1-k)).toFixed(3)+')'});t+=d;push(p.x,p.y,p.s,p.s,0)}
+ var F={x:-1923,y:-404-345*(1+.3*z),s:1+.3*z,r:0},T={x:-968,y:-318-345*(1+.15*z),s:1+.15*z,r:0},O={x:0,y:0,s:1,r:0,ex:1.7};
+ var st={x:-2330,y:F.y-620*H*Math.min(1,z+.1),s:F.s+.2*z,r:-200};
+ push(st.x,st.y,st.s,st.s,st.r);t=220;push(st.x+30,st.y+12,st.s,st.s,-190);
+ arc({x:st.x+30,y:st.y+12,s:st.s,r:-190},F,60,360,6);cues.F=t;hit(F,.13,45);
+ arc({x:F.x,y:F.y,s:F.s,r:0},Object.assign({},T,{r:360}),560*H,540,8);cues.T=t;hit(T,.12,45);
+ arc({x:T.x,y:T.y,s:T.s,r:0},Object.assign({},O,{r:360}),640*H,640,9);cues.O=t;hit(O,.1,40);
+ arc(O,O,230,300,6);hit(O,.05,30);arc(O,O,60,160,4);
+ var total=t;K.forEach(function(k){k.offset=k.t/total;delete k.t});
+ run(ball,K,{duration:total});
+ var dip=function(e,at,px){e&&run(e,[{transform:'translateY(0)'},{transform:'translateY('+px+'px)',offset:.22,easing:'ease-out'},{transform:'translateY('+(-px*.28)+'px)',offset:.6},{transform:'translateY(0)'}],{duration:420,delay:at,fill:'none'})};
+ dip(L['Ф'],cues.F,70);dip(L['Т'],cues.T,70);
+ [['Б',0],['Л',0],['Т',60],['У',110],['Ф',160]].forEach(function(a){dip(L[a[0]],cues.O+a[1],-52)});
+ puff(cues.O);
+}
+function puff(at){var g=$('#specks');g.innerHTML='';[-420,-300,-150,160,310,430].forEach(function(dx,i){
+  var c=document.createElementNS('http://www.w3.org/2000/svg','circle');c.setAttribute('cx',2207);c.setAttribute('cy',-20);c.setAttribute('r',22+i%3*9);g.appendChild(c);
+  run(c,[{transform:'translate(0,0)',opacity:0},{transform:'translate('+dx*.6+'px,-'+(170+i%2*90)+'px)',opacity:1,offset:.45,easing:'ease-out'},{transform:'translate('+dx+'px,20px)',opacity:0}],{duration:560,delay:at})})}
+function hop(){if(still)return;run(ball,[0,1,2,3,4,5,6,7,8].map(function(i){var q=i/8;return{transform:'translateY('+(-4*620*q*(1-q))+'px) rotate('+360*q+'deg)'}}),{duration:620});puff(600)}
+ball.addEventListener('click',hop);
+if(!still&&ball.animate)fly();
+
+/* ---- 2. карточки филиалов ---- */
+if(!still&&'IntersectionObserver'in window){
+ var cards=[].slice.call(document.querySelectorAll('.card')),seen=new IntersectionObserver(function(es){es.forEach(function(e){if(e.isIntersecting){seen.unobserve(e.target);
+  run(e.target,[{transform:'translateY(46px)'},{transform:'none'}],{duration:620,easing:'cubic-bezier(.2,.9,.25,1)',fill:'none',delay:innerWidth>799?cards.indexOf(e.target)*90:0})}})},{threshold:.08});
+ cards.forEach(function(c){seen.observe(c)});
+}
+
+/* ---- 3. возраст ---- */
+var shirts=[].slice.call(document.querySelectorAll('.shirt')),lanes=$('#lanes');
+var use=function(){return '<svg aria-hidden="true"><use href="#b"/></svg>'};
+function laneHTML(b,g){var B=D.b[b],G=B.g[g];return '<article class="lane"><div><h3>'+B.n+'</h3><p class="meta"><b>Группа '+G.a+'</b><br>'+B.d+'<br>'+B.to+'</p></div><ol class="route"><li><b>'+G.f+'</b><span>Приводите</span></li><li><b>'+G.l+'</b><span>Тренировка</span></li><li><b>'+G.t+'</b><span>Забираете</span></li><div class="roll" aria-hidden="true">'+use()+'</div></ol><a class="btn dark" href="#sign" data-b="'+b+'" data-g="'+g+'">Записаться</a></article>'}
+function roll(){if(still)return;document.querySelectorAll('.roll').forEach(function(r,i){var w=r.clientWidth-30,o={duration:1100,delay:120+i*120,easing:'cubic-bezier(.45,.05,.25,1)'};
+ run(r.firstElementChild,[{transform:'translateX('+-w+'px) rotate('+-Math.round(w/47*180)+'deg)'},{transform:'none'}],o)})}
+function pick(i){shirts.forEach(function(s,j){s.setAttribute('aria-pressed',i===j)});lanes.innerHTML=D.ages[i].map(function(p){return laneHTML(p[0],p[1])}).join('');roll()}
+shirts.forEach(function(s,i){s.addEventListener('click',function(){pick(i)})});
+if('IntersectionObserver'in window){var ro=new IntersectionObserver(function(e){if(e[0].isIntersecting){ro.disconnect();roll()}},{threshold:.15});ro.observe(lanes)}
+
+/* ---- 4. запись и гол ---- */
+var fb=$('#fb'),fg=$('#fg'),res=$('#res'),kick=$('#kick'),nt=$('#nt'),scored=false,hint=res.textContent;
+var m='M30 330V46H570V330Z';for(var x=66;x<570;x+=36)m+='M'+x+' 46V330';for(var y=78;y<330;y+=32)m+='M30 '+y+'H570';$('#mesh').setAttribute('d',m);
+function groups(sel){fg.innerHTML=D.b[+fb.value].g.map(function(g,i){return '<option value="'+i+'">'+g.a+(g.f?', '+g.f+'–'+g.t:'')+'</option>'}).join('');fg.value=sel||0}
+function reset(){if(scored){scored=false;kick.getAnimations().forEach(function(a){a.cancel()});kick.style.transform='';res.textContent=hint}}
+fb.addEventListener('change',function(){groups();reset()});fg.addEventListener('change',reset);groups();
+document.addEventListener('click',function(e){var a=e.target.closest('a[data-b]');if(a){fb.value=a.dataset.b;groups(a.dataset.g);reset()}});
+function shoot(){
+ var end='translate(150px,-69px) rotate(720deg) scale(.62)';
+ if(still){kick.style.transform=end;return 0}
+ var k=[{transform:'none',offset:0},{transform:'translate(0,6px) rotate(-14deg) scale(1.06,.94)',offset:.1}],n=6;
+ for(var i=1;i<=n;i++){var q=i/n;k.push({transform:'translate('+(150*q).toFixed(0)+'px,'+(-250*q-4*34*q*(1-q)).toFixed(0)+'px) rotate('+(540*q).toFixed(0)+'deg) scale('+(1-.38*q).toFixed(3)+')',offset:.1+.36*q})}
+ [[.6,-196],[.72,-69],[.8,-110],[.9,-69],[.95,-82],[1,-69]].forEach(function(s,i){k.push({transform:'translate(150px,'+s[1]+'px) rotate('+(560+i*32)+'deg) scale(.62)',offset:s[0],easing:i%2?'ease-out':'ease-in'})});
+ run(kick,k,{duration:1250});
+ run(nt,[{transform:'none'},{transform:'translate(5px,-5px) scale(1.035,1.05)',offset:.25,easing:'ease-out'},{transform:'scale(.992,.99)',offset:.6},{transform:'none'}],{duration:520,delay:560,fill:'none'});
+ return 600}
+$('#form').addEventListener('submit',function(e){e.preventDefault();var B=D.b[+fb.value],G=B.g[+fg.value];scored=true;
+ var w=shoot();$('#net').scrollIntoView({block:'nearest',behavior:still?'auto':'smooth'});setTimeout(function(){if(!scored)return;res.innerHTML='<b>Гол!</b>'+B.n+', группа '+G.a+(G.f?'. '+B.d+', '+G.f+'–'+G.t:'. Старт по набору')+'. Это концепт: заявка никуда не отправлена.'},w)});
+/* линия газона во всю ширину */
+function ground(){var n=$('#net').getBoundingClientRect(),s=$('#sign').getBoundingClientRect();$('#ground').style.height=(s.bottom-(n.top+n.height*330/440))+'px'}
+ground();addEventListener('resize',ground);if(document.fonts)document.fonts.ready.then(ground);
+})();
+</script>
+</body>
+</html>
