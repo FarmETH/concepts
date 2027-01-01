@@ -50,4 +50,4 @@ const d=seg(p,.68,.92);sky.style.opacity=d;s.color.lerpColors(c1,c2,d);s.intensi
 for(let i=0;i<wp.count;i++)wp.setZ(i,Math.sin(wp.getX(i)*.5+t*.9)*.06+Math.cos(wp.getY(i)*.8+t*.7)*.05);wp.needsUpdate=true;water.geometry.computeVertexNormals();
 const an=mix(.62,-.42,p),ra=n?mix(84,88,p):mix(38,44,p);cam.position.set(Math.sin(an)*ra,mix(5,12,p),Math.cos(an)*ra);const off=n?0:-7.2;cam.lookAt(Math.cos(an)*off,n?mix(3,4,p):mix(4.5,7.6,p),-Math.sin(an)*off);
 C.forEach((c,i)=>{const [x,y]=W2[i];c.style.opacity=Math.min(seg(p,x,x+.04),1-seg(p,y-.03,y+.02));c.style.pointerEvents='none'});r.render(scene,cam)});
-</script><script type="module" src="../lib/base.js"></script></body></html>
+</script><script type="module" src="../lib/base.js"></script><section id="ask" class="ask-auto" data-page="spyre" data-name="SPYRE residence reveal" data-options="Show the inside|Show the sea view|Add prices|Add an enquiry form"></section><script src="../kit/ask.js"></script></body></html>
