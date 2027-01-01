@@ -1,0 +1,272 @@
+[
+ {
+  "t": 0.0,
+  "beat": 0,
+  "what": "Film starts, jeans already falling (top view)",
+  "kind": "scene"
+ },
+ {
+  "t": 0.484,
+  "beat": 1,
+  "what": "Jeans slap onto the table, lint flies",
+  "kind": "landing"
+ },
+ {
+  "t": 0.968,
+  "beat": 2,
+  "what": "Word \"Old\"",
+  "kind": "word"
+ },
+ {
+  "t": 1.113,
+  "beat": 2.3,
+  "what": "Scissors slide in, dashed line appears",
+  "kind": "whoosh"
+ },
+ {
+  "t": 1.452,
+  "beat": 3,
+  "what": "Word \"jeans.\"",
+  "kind": "word"
+ },
+ {
+  "t": 1.694,
+  "beat": 3.5,
+  "what": "Scissors snip",
+  "kind": "hit"
+ },
+ {
+  "t": 1.935,
+  "beat": 4,
+  "what": "Cut to close view of the leg",
+  "kind": "scene"
+ },
+ {
+  "t": 1.935,
+  "beat": 4,
+  "what": "Scissors snip",
+  "kind": "hit"
+ },
+ {
+  "t": 2.177,
+  "beat": 4.5,
+  "what": "Scissors snip",
+  "kind": "hit"
+ },
+ {
+  "t": 2.419,
+  "beat": 5,
+  "what": "Scissors snip",
+  "kind": "hit"
+ },
+ {
+  "t": 2.661,
+  "beat": 5.5,
+  "what": "Scissors snip",
+  "kind": "hit"
+ },
+ {
+  "t": 2.903,
+  "beat": 6,
+  "what": "Last snip, denim piece comes free",
+  "kind": "hit"
+ },
+ {
+  "t": 2.927,
+  "beat": 6.05,
+  "what": "Piece lifts off, camera swings up after it",
+  "kind": "whoosh"
+ },
+ {
+  "t": 3.435,
+  "beat": 7.1,
+  "what": "Piece is folded into a triangle in the air",
+  "kind": "fold"
+ },
+ {
+  "t": 3.871,
+  "beat": 8,
+  "what": "STRONGEST MOMENT: bandana snaps round the dog's neck, ears fly up",
+  "kind": "hit"
+ },
+ {
+  "t": 3.871,
+  "beat": 8,
+  "what": "Dog scene begins (camera arrives)",
+  "kind": "scene"
+ },
+ {
+  "t": 3.871,
+  "beat": 8,
+  "what": "Word \"New\"",
+  "kind": "word"
+ },
+ {
+  "t": 4.355,
+  "beat": 9,
+  "what": "Word \"bandana.\"",
+  "kind": "word"
+ },
+ {
+  "t": 4.355,
+  "beat": 9,
+  "what": "Dog opens eyes",
+  "kind": "character"
+ },
+ {
+  "t": 4.355,
+  "beat": 9,
+  "what": "Orange topstitch starts running along the edge (ends at beat 11)",
+  "kind": "stitch"
+ },
+ {
+  "t": 5.323,
+  "beat": 11,
+  "what": "Embroidered paw and first copper rivet pop on",
+  "kind": "hit"
+ },
+ {
+  "t": 5.565,
+  "beat": 11.5,
+  "what": "Second copper rivet pops on",
+  "kind": "hit"
+ },
+ {
+  "t": 5.806,
+  "beat": 12,
+  "what": "Cut to close view of the face",
+  "kind": "scene"
+ },
+ {
+  "t": 5.806,
+  "beat": 12,
+  "what": "Dog tilts its head, ears swing",
+  "kind": "character"
+ },
+ {
+  "t": 6.774,
+  "beat": 14,
+  "what": "Carrot drops in, dog looks up",
+  "kind": "whoosh"
+ },
+ {
+  "t": 7.258,
+  "beat": 15,
+  "what": "Carrot thuds on the table",
+  "kind": "landing"
+ },
+ {
+  "t": 7.742,
+  "beat": 16,
+  "what": "Cut to carrot view",
+  "kind": "scene"
+ },
+ {
+  "t": 7.742,
+  "beat": 16,
+  "what": "Slice 1, leafy top flies off",
+  "kind": "hit"
+ },
+ {
+  "t": 7.742,
+  "beat": 16,
+  "what": "Word \"Carrot\"",
+  "kind": "word"
+ },
+ {
+  "t": 7.984,
+  "beat": 16.5,
+  "what": "Slice 2",
+  "kind": "hit"
+ },
+ {
+  "t": 8.226,
+  "beat": 17,
+  "what": "Slice 3",
+  "kind": "hit"
+ },
+ {
+  "t": 8.226,
+  "beat": 17,
+  "what": "Word \"jerky.\"",
+  "kind": "word"
+ },
+ {
+  "t": 8.468,
+  "beat": 17.5,
+  "what": "Slice 4",
+  "kind": "hit"
+ },
+ {
+  "t": 8.71,
+  "beat": 18,
+  "what": "Strips toss up into the air",
+  "kind": "whoosh"
+ },
+ {
+  "t": 9.194,
+  "beat": 19,
+  "what": "Dog catches one strip (crunch), the rest land",
+  "kind": "hit"
+ },
+ {
+  "t": 9.677,
+  "beat": 20,
+  "what": "Cut to end scene, strip in mouth, tail wagging",
+  "kind": "scene"
+ },
+ {
+  "t": 9.677,
+  "beat": 20,
+  "what": "Words \"Good Things\"",
+  "kind": "word"
+ },
+ {
+  "t": 9.919,
+  "beat": 20.5,
+  "what": "Word \"for\"",
+  "kind": "word"
+ },
+ {
+  "t": 10.161,
+  "beat": 21,
+  "what": "Words \"Very Good\"",
+  "kind": "word"
+ },
+ {
+  "t": 10.403,
+  "beat": 21.5,
+  "what": "Word \"Dogs\"",
+  "kind": "word"
+ },
+ {
+  "t": 10.645,
+  "beat": 22,
+  "what": "Denim label \"Oat & Paw\" stamps in",
+  "kind": "hit"
+ },
+ {
+  "t": 10.887,
+  "beat": 22.5,
+  "what": "Top rivets pop on the label; small concept line fades in (full at beat 23)",
+  "kind": "hit"
+ },
+ {
+  "t": 11.129,
+  "beat": 23,
+  "what": "Bottom rivets pop on the label",
+  "kind": "hit"
+ },
+ {
+  "t": 11.613,
+  "beat": 24,
+  "what": "Dog blinks",
+  "kind": "character"
+ },
+ {
+  "t": 12.6,
+  "beat": 26.04,
+  "what": "Film ends on held end card",
+  "kind": "end"
+ }
+]
