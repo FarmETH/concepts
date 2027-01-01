@@ -1,0 +1,102 @@
+[
+ {
+  "t": 0,
+  "what": "Relief map drifts, warm pin already falling",
+  "kind": "move"
+ },
+ {
+  "t": 0.968,
+  "what": "Pin lands on the granite dome, contours ripple",
+  "kind": "landing"
+ },
+ {
+  "t": 1.452,
+  "what": "Word: Olmsted Point",
+  "kind": "word"
+ },
+ {
+  "t": 1.935,
+  "what": "Second ripple, pin pops, camera pushes in",
+  "kind": "hit"
+ },
+ {
+  "t": 2.52,
+  "what": "Camera tips over, fall begins (whoosh start)",
+  "kind": "move"
+ },
+ {
+  "t": 2.95,
+  "what": "Word leaves: Olmsted Point",
+  "kind": "word-out"
+ },
+ {
+  "t": 3.2,
+  "what": "Trees grow, pin shrinks away, map turns to rock",
+  "kind": "move"
+ },
+ {
+  "t": 3.871,
+  "what": "STRONGEST: camera hits the ground, sky opens in long star trails",
+  "kind": "scene"
+ },
+ {
+  "t": 4.839,
+  "what": "Star trails pull into points, camera settles",
+  "kind": "landing"
+ },
+ {
+  "t": 5.806,
+  "what": "Ring lands on the Milky Way",
+  "kind": "hit"
+ },
+ {
+  "t": 5.906,
+  "what": "Word: Find in sky",
+  "kind": "word"
+ },
+ {
+  "t": 7.742,
+  "what": "Milky Way reaches full glow, ring pulses",
+  "kind": "hit"
+ },
+ {
+  "t": 8.26,
+  "what": "Word leaves: Find in sky",
+  "kind": "word-out"
+ },
+ {
+  "t": 8.71,
+  "what": "Camera corners arrive",
+  "kind": "landing"
+ },
+ {
+  "t": 9.194,
+  "what": "Corners lock on the shot and turn warm",
+  "kind": "landing"
+ },
+ {
+  "t": 9.677,
+  "what": "Camera click: flash, world goes dark, photo is left",
+  "kind": "scene"
+ },
+ {
+  "t": 10.161,
+  "what": "Photo lands on the right",
+  "kind": "landing"
+ },
+ {
+  "t": 10.645,
+  "what": "Word: Starposure",
+  "kind": "word"
+ },
+ {
+  "t": 11.129,
+  "what": "Words: Night Sky Explorer, and the small concept line",
+  "kind": "word"
+ },
+ {
+  "t": 12.8,
+  "what": "End of film",
+  "kind": "end"
+ }
+]
