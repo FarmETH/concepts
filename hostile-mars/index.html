@@ -1,0 +1,99 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' fill='%23c9211e'/%3E%3Ccircle cx='16' cy='16' r='8' fill='%23fbeccd'/%3E%3C/svg%3E"><meta name="robots" content="noindex"><title>Hostile Mars: a 13.5 second launch-date teaser | concept by Tosco</title>
+<meta name="description" content="A vertical launch-date teaser idea for Hostile Mars, out in Early Access on 19 January.">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo:wght@400;600&family=Big+Shoulders:wght@800&display=swap">
+<style>
+@font-face{font-family:Caveat;src:url(../kit/caveat.ttf)}
+:root{--ink:#2a0e12;--sky:#f0955a;--sand:#d9602f;--rock:#8e2f22;--deep:#3b1216;--teal:#0c7462;--cream:#fbeccd;--red:#c9211e}
+*{box-sizing:border-box}html{background:var(--deep)}body{margin:0;color:var(--ink);font:400 18px/1.55 Archivo,sans-serif;overflow-x:hidden}
+h1,h2,.sign{font-family:'Big Shoulders',Impact,sans-serif;font-weight:800;line-height:.92;letter-spacing:-.005em;margin:0;text-wrap:balance}
+a,.crate{font:inherit;color:inherit}button{font:inherit}:focus-visible{outline:4px solid var(--cream);outline-offset:3px}
+.pen{font-family:Caveat,cursive;line-height:1.1;color:var(--ink);font-size:32px}
+/* the surface */
+.top{position:relative;min-height:max(100svh,760px);background:linear-gradient(#c94f3b,#f0955a 62%,#f7b57a 78%);overflow:hidden}
+#mars{position:absolute;inset:0;width:100%;height:100%;display:block;touch-action:manipulation}
+.say{position:absolute;left:clamp(20px,6vw,104px);top:clamp(28px,9vh,96px);width:min(620px,48vw);pointer-events:none}
+.say h1 span{display:block;text-wrap:balance}.say h1{font-size:clamp(54px,7.4vw,118px)}.say p{max-width:33em;margin:20px 0 0}
+.drop{position:absolute;left:clamp(20px,6vw,104px);bottom:26px;display:flex;align-items:center;gap:20px;z-index:2}
+.drop button{border:0;background:var(--ink);color:var(--cream);font-weight:600;padding:14px 24px;min-height:52px;cursor:pointer;border-radius:4px}
+.drop button:active{transform:translateY(3px)}.drop .pen{color:var(--cream)}
+.film{position:absolute;right:clamp(24px,9vw,170px);bottom:calc(17% - 2px);height:min(74%,720px);aspect-ratio:9/16;background:var(--ink);padding:10px;border-radius:6px 6px 0 0;z-index:1}
+.film video{width:100%;height:100%;display:block;object-fit:cover;border-radius:2px;background:var(--ink)}
+/* the belt */
+.belt{background:var(--rock);color:var(--cream);padding:88px 0 0}.belt header{padding:0 clamp(20px,6vw,104px);display:flex;flex-wrap:wrap;gap:10px 48px;align-items:end;justify-content:space-between}
+.belt h2,.get h2,.ask-h{font-size:clamp(40px,5vw,72px)}.belt header p{max-width:30em;margin:0}
+.run{display:flex;gap:clamp(18px,2.4vw,38px);overflow-x:auto;padding:46px clamp(20px,6vw,104px) 0;scrollbar-width:none;align-items:end}.run::-webkit-scrollbar{display:none}
+.crate{flex:0 0 clamp(190px,16.4vw,250px);border:0;padding:10px 10px 0;background:var(--cream);color:var(--ink);cursor:pointer;text-align:left;border-radius:4px 4px 0 0;transition:transform .25s cubic-bezier(.2,.9,.3,1.3)}
+.crate img{display:block;width:100%;height:auto;border-radius:2px}.crate span{display:block;padding:12px 4px 16px;font-size:16px;line-height:1.35;min-height:96px}.crate b{display:block;font-weight:600}
+.crate:hover{transform:translateY(-10px)}
+.track{height:54px;background:repeating-linear-gradient(115deg,#f2b632 0 26px,var(--ink) 26px 52px);background-position-x:var(--x,0px);border-top:10px solid var(--ink)}
+/* what you get */
+.get{background:var(--deep);color:var(--cream);padding:96px clamp(20px,6vw,104px);display:grid;grid-template-columns:5fr 6fr;gap:40px 8vw}
+.get p{margin:0 0 1.1em;max-width:36em}.get .pen{color:#ffc46b;font-size:36px;margin-top:22px}
+/* ask */
+#ask{--ask-hot:#fbeccd;--ask-on:#2a0e12;--ask-ink:#fff4dc;background:var(--teal);padding:96px clamp(20px,6vw,104px) 104px}
+#ask>*{max-width:760px}.ask-p{font-size:20px;max-width:34em}.ask-o,.ask-send,.ask-next a{border-radius:4px!important}#ask .ask-send{color:var(--ask-on)}#ask{position:relative;overflow:hidden}.guard{position:absolute;right:5vw;bottom:0;width:min(32vw,460px);pointer-events:none}.guard g{transition:transform .5s cubic-bezier(.3,1.5,.5,1);transform-origin:250px 170px}@media(max-width:1180px){.guard{display:none}}
+footer{background:var(--deep);color:#f0c9a5;padding:34px clamp(20px,6vw,104px);display:flex;flex-wrap:wrap;gap:8px 40px;justify-content:space-between;font-size:16px}
+@media(max-width:820px){body{font-size:17px}.top{min-height:0;padding:34px 20px 0;display:flex;flex-direction:column}.say{position:relative;left:0;top:0;width:auto}.say h1{font-size:clamp(50px,15.4vw,74px)}
+#mars{position:relative;inset:auto;order:2;width:calc(100% + 40px);margin:0 -20px;height:400px;flex:none}.drop{position:relative;left:0;bottom:0;order:3;background:#c55227;margin:0 -20px;padding:0 20px 30px;gap:14px}.drop .pen{font-size:27px}
+.film{position:relative;right:0;bottom:0;order:4;height:auto;width:calc(100% + 40px);margin:0 -20px;border-radius:0;padding:0 34px;background:#c55227}.film video{border:8px solid var(--ink);border-radius:6px;height:auto;aspect-ratio:9/16;margin-bottom:44px}.film{aspect-ratio:auto}
+.get{grid-template-columns:1fr;padding:72px 20px}.belt{padding-top:64px}#ask{padding:72px 20px 80px}.crate{flex-basis:210px}}
+@media(prefers-reduced-motion:reduce){.crate{transition:none}}
+</style></head><body>
+<section class="top"><canvas id="mars" aria-hidden="true"></canvas>
+<div class="say"><h1><span>Scrap the attackers.</span> <span>Build the turret.</span></h1><p>A vertical launch-date teaser idea for Hostile Mars, 13.5 seconds long. It acts out one line from your Steam page and ends on 19 January.</p></div>
+<div class="film"><video controls playsinline preload="metadata" poster="film.jpg" src="film.mp4" aria-label="Hostile Mars teaser idea, 13.5 seconds, with sound"></video></div>
+<div class="drop"><button type="button" id="press">Drop the press</button><div class="pen" data-say="or tap a robot" aria-hidden="true"></div></div></section>
+<section class="belt"><header><h2>Your line, built in five steps</h2><p>Every word in the film is from your Steam page or your launch news. Pick a step to play the film from there.</p></header>
+<div class="run" tabindex="0" aria-label="Steps of the film">
+<button class="crate" data-t="0"><img src="m1.jpg" alt="Red robots run at the camera" width="420" height="747"><span><b>The machines</b>trying to tear your base apart</span></button>
+<button class="crate" data-t="3.95"><img src="m2.jpg" alt="A press crushes a robot into parts" width="420" height="747"><span><b>The press</b>lands on the song’s drop</span></button>
+<button class="crate" data-t="5.59"><img src="m3.jpg" alt="A turret is assembled on a belt" width="420" height="747"><span><b>The raw materials</b>become a turret, one beat per part</span></button>
+<button class="crate" data-t="8.14"><img src="m4.jpg" alt="The turret shoots robots from a wall" width="420" height="747"><span><b>Working for you</b>the same metal, now on your wall</span></button>
+<button class="crate" data-t="10.17"><img src="m5.jpg" alt="A large red 19 with a turret on top" width="420" height="747"><span><b>19 January</b>stays on screen for three seconds</span></button></div><div class="track" aria-hidden="true"></div></section>
+<section class="get"><div><h2>Made for the last two weeks before launch</h2><div class="pen" data-say="your 65 second teaser stays the main one" aria-hidden="true"></div></div>
+<div><p>You already have a wide gameplay teaser that explains the loop. This one is for phones: tall picture, big words that read with the sound off, and one date to remember.</p><p>I drew the robots, the press and the turret myself, so nothing here is your game art. In a real version I would use your own models or your captures.</p><p>Work is done in 24 hours, and changes within an hour.</p></div></section>
+<div id="ask" data-page="hostile-mars" data-name="Hostile Mars" data-options="Use our real robots and turrets|Show the factory first|Make a 6 second cut|Count down to 19 January|Make it wide for Steam"></div>
+<svg hidden class="guard" viewBox="0 0 460 420" aria-hidden="true"><path d="M150 300h200l50 120H100z" fill="#2a0e12"/><path d="M185 240h130l35 60H150z" fill="#34384a"/><g><path d="M20 128h150v34H20zM20 182h150v34H20z" fill="#3fc9ae"/><path d="M8 122h34v46H8zM8 176h34v46H8z" fill="#2a0e12"/><path d="M150 100l60-32h120l40 50v90l-40 44H180l-30-36z" fill="#fbeccd"/><path d="M150 172h220v36l-40 44H180l-30-36z" fill="#dcc7a2"/><path d="M210 68l20-30h90l10 30z" fill="#2a0e12"/><circle cx="212" cy="150" r="34" fill="#2a0e12"/><circle cx="212" cy="150" r="21" fill="#35e0e6"/></g></svg>
+<footer><span>Concept sample by Tosco. Not an official Hostile Mars page.</span><a href="https://farmeth.github.io/">More of my work</a></footer>
+<script src="../kit/tegaki.js"></script><script src="../kit/ask.js"></script>
+<script>
+(()=>{const $=q=>document.querySelector(q),still=matchMedia('(prefers-reduced-motion:reduce)').matches;
+const v=$('video');document.querySelectorAll('.crate').forEach(c=>c.onclick=()=>{v.currentTime=+c.dataset.t;v.scrollIntoView({behavior:still?'auto':'smooth',block:'center'});v.play().catch(()=>{})});
+const run=$('.run'),tr=$('.track');const mv=()=>tr.style.setProperty('--x',(-run.scrollLeft-scrollY*.5)+'px');run.onscroll=mv;addEventListener('scroll',mv,{passive:true});
+const io=new IntersectionObserver(es=>es.forEach(e=>{if(!e.isIntersecting)return;io.unobserve(e.target);try{new Tg.TegakiEngine(e.target,{text:e.target.dataset.say,font:Tg.font,time:still?{mode:'controlled',value:1,unit:'progress'}:{mode:'uncontrolled',speed:2.2,loop:false}})}catch(x){e.target.textContent=e.target.dataset.say}}),{threshold:.4});document.querySelectorAll('.pen').forEach(p=>io.observe(p));
+const gd=$('.guard'),ak=$('#ask');gd.removeAttribute('hidden');ak.append(gd);ak.addEventListener('ask:pick',e=>{const b=[...ak.querySelectorAll('.ask-o')].find(o=>o.textContent===e.detail.option),r=b.getBoundingClientRect(),q=gd.getBoundingClientRect(),a=Math.atan2(q.top+q.height*.4-r.top-24,q.left+q.width*.54-r.right)*57.3;gd.querySelector('g').style.transform=`rotate(${Math.max(-30,Math.min(40,a))}deg)`});
+/* the little scrap yard */
+const c=$('#mars'),x=c.getContext('2d');let W,H,D,G,wallX,S;const size=()=>{const r=c.getBoundingClientRect();D=Math.min(2,devicePixelRatio||1);W=r.width;H=r.height;c.width=W*D;c.height=H*D;const wide=innerWidth>820;G=H*(wide?.83:.8);S=wide?Math.min(1.25,H/760):.82;wallX=wide?$('.film').offsetLeft-96*S:W-96*S};size();addEventListener('resize',size);
+const P=(pts,f)=>{x.fillStyle=f;x.beginPath();pts.forEach((p,i)=>i?x.lineTo(p[0],p[1]):x.moveTo(p[0],p[1]));x.closePath();x.fill()},rnd=(a,b)=>a+Math.random()*(b-a);
+const mesa=(X,w,h,a,b)=>{P([[X,G],[X+w*.06,G-h*.8],[X+w*.2,G-h*.84],[X+w*.24,G-h],[X+w*.68,G-h],[X+w*.72,G-h*.7],[X+w*.92,G-h*.66],[X+w,G]],a);P([[X+w*.48,G],[X+w*.5,G-h],[X+w*.68,G-h],[X+w*.72,G-h*.7],[X+w*.92,G-h*.66],[X+w,G]],b)};
+const bot=(b,t)=>{x.save();x.translate(b.x,G);const s=S*b.s;x.scale(s,s);const k=t*9+b.p,by=Math.abs(Math.sin(k))*4;x.lineWidth=7;x.lineCap='round';x.lineJoin='round';for(const[i,o]of[[-26,0],[-10,2.1],[12,.9],[28,3.1]]){const q=Math.sin(k+o),l=Math.max(0,Math.cos(k+o))*9;x.strokeStyle='#2a1a22';x.beginPath();x.moveTo(i*.7,-32-by);x.lineTo(i*1.25+4,-26-by-l*.4);x.lineTo(i*1.1+q*9,-3-l);x.stroke();P([[i*1.1+q*9-6,-l],[i*1.1+q*9+7,-l],[i*1.1+q*9+4,-7-l],[i*1.1+q*9-4,-7-l]],'#e9dcc4')}
+x.translate(0,-by);P([[-38,-34],[-28,-56],[4,-64],[30,-56],[42,-38],[30,-26],[-30,-26]],'#a8192c');P([[-38,-34],[-28,-56],[4,-64],[0,-44]],'#c9263a');P([[-38,-34],[0,-44],[42,-38],[30,-26],[-30,-26]],'#7c1022');x.fillStyle='#1d1016';x.beginPath();x.arc(28,-42,13,0,7);x.fill();x.fillStyle=b.hit?'#fff':'#ff3b2f';x.beginPath();x.arc(30,-42,7.5,0,7);x.fill();x.strokeStyle='#2a1a22';x.lineWidth=3;x.beginPath();x.moveTo(-18,-58);x.lineTo(-25,-78);x.stroke();x.fillStyle='#ff3b2f';x.fillRect(-28,-83,7,7);x.restore()};
+const gear=(r,f)=>{x.fillStyle=f;x.beginPath();for(let i=0;i<16;i++){const a=i/16*6.283,q=i%4<2?r:r*.72;x.lineTo(Math.cos(a)*q,Math.sin(a)*q)}x.fill();x.fillStyle='#d9602f';x.beginPath();x.arc(0,0,r*.28,0,7);x.fill()};
+const slots=()=>[[wallX+30*S,0],[wallX+62*S,1],[wallX+30*S,2],[wallX+62*S,3]];const turret=(T,t)=>{x.save();x.translate(T.x,T.y);x.scale(-S*.8,S*.8);P([[-20,0],[20,0],[12,-16],[-12,-16]],'#34384a');x.translate(0,-28);x.rotate(T.a||0);const r=T.re*7;for(const y of[-7,5]){x.fillStyle='#0c7462';x.fillRect(12-r,y-4,30,8);x.fillStyle='#14a88c';x.fillRect(12-r,y-4,30,3)}P([[-22,-15],[10,-18],[20,-8],[20,8],[10,15],[-22,13]],'#fbeccd');P([[-22,0],[20,0],[20,8],[10,15],[-22,13]],'#dcc7a2');x.fillStyle='#35e0e6';x.beginPath();x.arc(6,-3,5,0,7);x.fill();x.restore()};
+let bots=[],bits=[],tur=[],presses=[],shots=[],dust=[],scrap=0,next=0,shake=0,done=0;
+const burst=(X,Y,n,fly)=>{for(let i=0;i<n;i++)bits.push({x:X,y:Y,vx:rnd(-260,260),vy:rnd(-480,-120),a:rnd(0,6),w:rnd(-9,9),r:rnd(5,13)*S,k:i%3,t:0,fly:fly&&i<5});for(let i=0;i<10;i++)dust.push({x:X+rnd(-40,40),y:G-4,vx:rnd(-160,160),vy:rnd(-60,-10),r:rnd(8,24)*S,t:0})};
+const crush=b=>{if(!b||b.gone)return;b.gone=1;presses.push({x:b.x,t:0,b})};
+const near=(X,R=1e9)=>bots.filter(b=>!b.gone&&b.x>10&&b.x<wallX+30&&Math.abs(b.x-X)<R).sort((a,b)=>Math.abs(a.x-X)-Math.abs(b.x-X))[0];
+$('#press').onclick=()=>crush(near(wallX));c.onpointerdown=e=>{const r=c.getBoundingClientRect();if(e.clientY-r.top>G-130*S)crush(near(e.clientX-r.left,75*S))};
+const seed=()=>{const n=Math.max(3,Math.round(wallX/190));for(let i=0;i<n;i++)bots.push({x:wallX-90-i*rnd(120,190),p:rnd(0,6),s:rnd(.82,1.08),v:rnd(34,52)})};seed();
+let last=0,vis=true;new IntersectionObserver(e=>vis=e[0].isIntersecting).observe(c);
+const frame=ms=>{const t=ms/1000,dt=Math.min(.04,t-last||.016);last=t;if(vis)draw(t,dt);if(!still)requestAnimationFrame(frame)};
+function draw(t,dt){next-=dt;if(next<0&&bots.length<Math.max(4,wallX/120)){bots.push({x:-60,p:rnd(0,6),s:rnd(.82,1.08),v:rnd(38,62)});next=rnd(1.1,2.2)/(1+tur.length*.35)}
+shake*=Math.exp(-dt*9);x.setTransform(D,0,0,D,0,0);x.clearRect(0,0,W,H);x.translate(rnd(-shake,shake),rnd(-shake,shake));
+mesa(-W*.05,W*.34,H*.3,'#dd7548','#c9603c');mesa(W*.34,W*.24,H*.2,'#e08350','#d06f45');mesa(W*.66,W*.42,H*.4,'#d8693f','#bf5535');P([[-20,G-10],[W*.3,G-24],[W*.62,G-8],[W+20,G-20],[W+20,H+20],[-20,H+20]],'#d9602f');P([[-20,G+26*S],[W*.4,G+14*S],[W+20,G+34*S],[W+20,H+20],[-20,H+20]],'#c55227');
+// wall
+const w=wallX;for(let r=0;r<4;r++)for(let i=0;i<2;i++){x.fillStyle=(r+i)%2?'#fbeccd':'#ead6b0';x.fillRect(w+i*46*S+(r%2?6*S:0),G-(r+1)*27*S,44*S,25*S)}x.fillStyle='#0c7462';x.fillRect(w-6*S,G-4*27*S-12*S,112*S,11*S);const top=G-4*27*S-12*S;
+for(const b of bots){if(b.gone)continue;b.hit=0;b.x+=b.v*dt;if(b.x>w-34*S){b.x=w-34*S;b.v=-90;shake=Math.max(shake,1.6);b.back=.5}if(b.back){b.back-=dt;if(b.back<=0){b.back=0;b.v=rnd(38,58)}}x.fillStyle='rgba(70,16,16,.28)';x.beginPath();x.ellipse(b.x,G+2,46*S*b.s,7*S,0,0,7);x.fill();bot(b,t)}
+for(const p of presses){p.t+=dt;const hit=.11,y=p.t<hit?(p.t/hit)**2:p.t<.5?1:Math.max(0,1-(p.t-.5)/.35),Y=mixY(y),h=40*S;if(p.t<hit)bot(p.b,t);if(p.t>=hit&&!p.d){p.d=1;shake=9;burst(p.x,G-20,16,1);add()}x.fillStyle='#34384a';x.fillRect(p.x-11*S,-20,22*S,Y-h+20);x.fillStyle='#14a88c';x.fillRect(p.x-62*S,Y-h,124*S,h);x.fillStyle='#0c7462';x.fillRect(p.x-62*S,Y-h,124*S,10*S);for(let i=0;i<8;i++){x.fillStyle=i%2?'#2a0e12':'#f2b632';x.fillRect(p.x-62*S+i*15.5*S,Y-9*S,15.5*S,9*S)}}
+function mixY(k){return -40+(G-2+40)*k}
+presses=presses.filter(p=>p.t<.85);
+for(const q of bits){q.t+=dt;if(q.fly&&q.t>.45){const k=Math.min(1,dt*7);q.x+=(w+46*S-q.x)*k;q.y+=(G-60*S-q.y)*k;if(q.t>1.2)q.dead=1}else{q.vy+=1300*dt;q.x+=q.vx*dt;q.y+=q.vy*dt;if(q.y>G+4){q.y=G+4;q.vy*=-.35;q.vx*=.6;q.w*=.5}}q.a+=q.w*dt;if(q.t>3)q.dead=1;x.save();x.translate(q.x,q.y);x.rotate(q.a);const z=Math.min(1,(3-q.t)*2);x.scale(z,z);if(q.k===0)gear(q.r,'#2a1a22');else{x.fillStyle=q.k===1?'#a8192c':'#e9dcc4';x.fillRect(-q.r,-q.r*.5,q.r*2,q.r)}x.restore()}bits=bits.filter(q=>!q.dead);
+for(const q of dust){q.t+=dt;q.x+=q.vx*dt;q.vx*=.95;q.y+=q.vy*dt;const a=Math.max(0,1-q.t/.7);x.fillStyle=`rgba(255,226,190,${a*.7})`;x.beginPath();x.arc(q.x,q.y,q.r*(1+q.t),0,7);x.fill()}dust=dust.filter(q=>q.t<.7);
+tur.forEach((T,i)=>{T.t+=dt;const X=w+(T.i%2?74:24)*S+(T.i>1?0:0),fin=top-(T.i>1?58*S:0);T.x=X;T.y=T.t<.28?-40+(fin+40)*(T.t/.28)**2:fin;if(T.t>=.28&&!T.d){T.d=1;shake=6;dust.push(...[...Array(7)].map(()=>({x:X+rnd(-20,20),y:fin,vx:rnd(-120,120),vy:-20,r:rnd(6,14)*S,t:0})))}T.re=Math.max(0,(T.re||0)-dt*6);T.cd-=dt;const g=T.d&&near(w,Math.min(620,w*.8));if(g){const a=Math.atan2(G-44*S-(T.y-26*S),T.x-g.x);T.a=(T.a||0)+(a-(T.a||0))*Math.min(1,dt*9);if(T.cd<0){T.cd=1.5+T.i*.35;T.re=1;shots.push({a:[T.x-30*S,T.y-24*S],b:[g.x,G-44*S],t:0});g.gone=1;burst(g.x,G-36*S,9,0)}}turret(T,t)});
+for(const s of shots){s.t+=dt;x.strokeStyle=`rgba(255,246,214,${1-s.t/.14})`;x.lineWidth=7*S;x.beginPath();x.moveTo(...s.a);x.lineTo(...s.b);x.stroke()}shots=shots.filter(s=>s.t<.14);bots=bots.filter(b=>!b.gone);
+// tally on the wall
+x.fillStyle='#2a0e12';x.fillRect(w+2*S,G-74*S,92*S,46*S);for(let i=0;i<3;i++){x.save();x.translate(w+(22+i*26)*S,G-51*S);x.globalAlpha=i<scrap%3||tur.length>3?1:.3;gear(11*S,'#f2b632');x.restore()}}
+function add(){scrap++;if(scrap%3===0&&tur.length<4)tur.push({i:tur.length,t:0,cd:.6})}
+window.__mars={crush:()=>crush(near(wallX)),st:()=>({bots:bots.length,tur:tur.length,scrap})};
+if(still)draw(0,.016);else requestAnimationFrame(frame)})();
+</script></body></html>
