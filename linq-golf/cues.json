@@ -1,0 +1,217 @@
+[
+ {
+  "t": 0.0,
+  "what": "Ball drops out of the Q, end card falls away (loop start)",
+  "kind": "whoosh"
+ },
+ {
+  "t": 0.484,
+  "what": "Ball lands on the tee peg",
+  "kind": "landing"
+ },
+ {
+  "t": 0.968,
+  "what": "One",
+  "kind": "word"
+ },
+ {
+  "t": 0.968,
+  "what": "First empty place stamps on the grass",
+  "kind": "landing"
+ },
+ {
+  "t": 1.452,
+  "what": "spot",
+  "kind": "word"
+ },
+ {
+  "t": 1.452,
+  "what": "Second empty place stamps on the grass",
+  "kind": "landing"
+ },
+ {
+  "t": 1.935,
+  "what": "left?",
+  "kind": "word"
+ },
+ {
+  "t": 1.935,
+  "what": "Third empty place stamps on the grass",
+  "kind": "landing"
+ },
+ {
+  "t": 2.419,
+  "what": "Golfer looks at place one, ring hops",
+  "kind": "hit"
+ },
+ {
+  "t": 2.903,
+  "what": "Golfer looks at place two, ring hops",
+  "kind": "hit"
+ },
+ {
+  "t": 3.387,
+  "what": "Golfer looks at place three, ring hops",
+  "kind": "hit"
+ },
+ {
+  "t": 3.629,
+  "what": "Lime wipe opens, tags fly in from both sides",
+  "kind": "whoosh"
+ },
+ {
+  "t": 3.871,
+  "what": "Scene change to lime",
+  "kind": "scene"
+ },
+ {
+  "t": 3.871,
+  "what": "STRONGEST HIT: three pairs of tags clap together",
+  "kind": "hit"
+ },
+ {
+  "t": 3.871,
+  "what": "Chatty",
+  "kind": "word"
+ },
+ {
+  "t": 3.871,
+  "what": "Prefer Cart",
+  "kind": "word"
+ },
+ {
+  "t": 3.871,
+  "what": "Always Mulligans",
+  "kind": "word"
+ },
+ {
+  "t": 4.234,
+  "what": "Tags lift up",
+  "kind": "whoosh"
+ },
+ {
+  "t": 4.355,
+  "what": "Chatty player pops up under the tag",
+  "kind": "landing"
+ },
+ {
+  "t": 4.839,
+  "what": "Prefer Cart player drives up under the tag",
+  "kind": "landing"
+ },
+ {
+  "t": 5.323,
+  "what": "Always Mulligans player pops up under the tag",
+  "kind": "landing"
+ },
+ {
+  "t": 5.806,
+  "what": "Ball bonks the tam hat",
+  "kind": "hit"
+ },
+ {
+  "t": 6.29,
+  "what": "Ball bonks the tam hat again",
+  "kind": "hit"
+ },
+ {
+  "t": 6.774,
+  "what": "Ball bonks the tam hat a third time",
+  "kind": "hit"
+ },
+ {
+  "t": 7.258,
+  "what": "All three hop",
+  "kind": "hit"
+ },
+ {
+  "t": 7.5,
+  "what": "Grey wipe, four players fall",
+  "kind": "whoosh"
+ },
+ {
+  "t": 7.742,
+  "what": "Scene change to the tee",
+  "kind": "scene"
+ },
+ {
+  "t": 7.742,
+  "what": "Four players land on the tee",
+  "kind": "landing"
+ },
+ {
+  "t": 8.226,
+  "what": "Small waggle with the club",
+  "kind": "hit"
+ },
+ {
+  "t": 8.71,
+  "what": "Top of the backswing, neighbour leans away",
+  "kind": "hit"
+ },
+ {
+  "t": 9.073,
+  "what": "Downswing",
+  "kind": "whoosh"
+ },
+ {
+  "t": 9.194,
+  "what": "Club hits the ball",
+  "kind": "hit"
+ },
+ {
+  "t": 9.315,
+  "what": "Camera chases the ball up",
+  "kind": "whoosh"
+ },
+ {
+  "t": 9.435,
+  "what": "Golf is better",
+  "kind": "word"
+ },
+ {
+  "t": 9.677,
+  "what": "Scene change to the sky, ball hangs",
+  "kind": "scene"
+ },
+ {
+  "t": 9.677,
+  "what": "with the right people.",
+  "kind": "word"
+ },
+ {
+  "t": 9.992,
+  "what": "Line moves up, ball flips over the top",
+  "kind": "whoosh"
+ },
+ {
+  "t": 10.161,
+  "what": "LINQ",
+  "kind": "word"
+ },
+ {
+  "t": 10.161,
+  "what": "Letters land and the ball drops into the Q",
+  "kind": "landing"
+ },
+ {
+  "t": 10.161,
+  "what": "Two players pop up on the left",
+  "kind": "landing"
+ },
+ {
+  "t": 10.403,
+  "what": "Two players pop up on the right",
+  "kind": "landing"
+ },
+ {
+  "t": 10.645,
+  "what": "Booth 4019",
+  "kind": "word"
+ },
+ {
+  "t": 10.645,
+  "what": "Small line: Concept sample by Tosco. Not an official LINQ Golf video.",
+  "kind": "word"
+ }
+]
