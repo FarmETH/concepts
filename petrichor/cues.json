@@ -1,0 +1,177 @@
+[
+ {
+  "t": 0,
+  "what": "three columns start rising",
+  "kind": "scene"
+ },
+ {
+  "t": 0.484,
+  "what": "Marketing column lands",
+  "kind": "landing"
+ },
+ {
+  "t": 0.968,
+  "what": "Sales column lands",
+  "kind": "landing"
+ },
+ {
+  "t": 1.016,
+  "what": "customer note flies in",
+  "kind": "whoosh"
+ },
+ {
+  "t": 1.452,
+  "what": "Customer Success column lands",
+  "kind": "landing"
+ },
+ {
+  "t": 1.5,
+  "what": "camera dives into the gap",
+  "kind": "whoosh"
+ },
+ {
+  "t": 1.933,
+  "what": "scene change: note jams between Marketing and Sales",
+  "kind": "scene"
+ },
+ {
+  "t": 2.177,
+  "what": "Nobody",
+  "kind": "word"
+ },
+ {
+  "t": 2.419,
+  "what": "forwarded",
+  "kind": "word"
+ },
+ {
+  "t": 2.903,
+  "what": "anything.",
+  "kind": "word"
+ },
+ {
+  "t": 3.194,
+  "what": "columns pull back before the slam",
+  "kind": "riser"
+ },
+ {
+  "t": 3.867,
+  "what": "columns slam together, strongest moment",
+  "kind": "hit"
+ },
+ {
+  "t": 4.376,
+  "what": "note starts its run",
+  "kind": "whoosh"
+ },
+ {
+  "t": 4.524,
+  "what": "note crosses Marketing, name lights up",
+  "kind": "hit"
+ },
+ {
+  "t": 4.785,
+  "what": "note crosses Sales, name lights up",
+  "kind": "hit"
+ },
+ {
+  "t": 4.923,
+  "what": "first divider closes",
+  "kind": "tick"
+ },
+ {
+  "t": 5.047,
+  "what": "note crosses Customer Success, name lights up",
+  "kind": "hit"
+ },
+ {
+  "t": 5.185,
+  "what": "second divider closes",
+  "kind": "tick"
+ },
+ {
+  "t": 5.589,
+  "what": "camera pans to the line",
+  "kind": "whoosh"
+ },
+ {
+  "t": 5.806,
+  "what": "scene change: Your",
+  "kind": "scene"
+ },
+ {
+  "t": 5.806,
+  "what": "Your",
+  "kind": "word"
+ },
+ {
+  "t": 6.048,
+  "what": "growth",
+  "kind": "word"
+ },
+ {
+  "t": 6.29,
+  "what": "departments,",
+  "kind": "word"
+ },
+ {
+  "t": 7.524,
+  "what": "camera pans on",
+  "kind": "whoosh"
+ },
+ {
+  "t": 7.742,
+  "what": "scene change: working",
+  "kind": "scene"
+ },
+ {
+  "t": 7.742,
+  "what": "working",
+  "kind": "word"
+ },
+ {
+  "t": 8.226,
+  "what": "as",
+  "kind": "word"
+ },
+ {
+  "t": 8.71,
+  "what": "one.",
+  "kind": "word"
+ },
+ {
+  "t": 9.218,
+  "what": "lime field collapses",
+  "kind": "whoosh"
+ },
+ {
+  "t": 9.667,
+  "what": "scene change: lime drop lands as the dot of the i, Petrichor",
+  "kind": "scene"
+ },
+ {
+  "t": 9.667,
+  "what": "Petrichor",
+  "kind": "word"
+ },
+ {
+  "t": 9.667,
+  "what": "drop lands, first ripple",
+  "kind": "landing"
+ },
+ {
+  "t": 9.908,
+  "what": "second ripple",
+  "kind": "tick"
+ },
+ {
+  "t": 9.919,
+  "what": "small disclaimer line fades in",
+  "kind": "text"
+ },
+ {
+  "t": 12.1,
+  "what": "end",
+  "kind": "end"
+ }
+]
