@@ -2,7 +2,7 @@
 body{background:var(--bg);color:var(--ink);font:400 18px/1.55 var(--f),sans-serif;min-height:100svh;overflow-x:hidden}
 main{width:min(1500px,92vw);margin:0 auto}
 .stage{display:grid;grid-template-columns:minmax(0,1.9fr) minmax(270px,1fr);gap:clamp(28px,4vw,72px);align-items:center;padding:4svh 0 2svh}
-.tall .stage{grid-template-columns:auto minmax(300px,1fr);justify-content:center;gap:clamp(32px,7vw,120px)}
+.tall .stage{grid-template-columns:auto minmax(300px,600px);justify-content:center;gap:clamp(32px,7vw,120px)}
 .film{position:relative}
 .film video{display:block;width:100%;height:auto;max-width:calc(74svh*1.7778);margin:0 auto;border-radius:8px;cursor:pointer;background:#000}
 .tall .film video{width:auto;height:min(76svh,800px);max-width:88vw}
