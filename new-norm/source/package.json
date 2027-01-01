@@ -1,0 +1,17 @@
+{
+  "name": "new-norm-film",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "build": "mkdir -p comp/fonts && cp node_modules/gsap/dist/gsap.min.js node_modules/tegaki/dist/fonts/caveat/caveat-29340492.ttf node_modules/tegaki/dist/fonts/caveat/caveat.woff2 comp/ && cp node_modules/@fontsource-variable/figtree/files/figtree-latin-wght-normal.woff2 comp/fonts/figtree.woff2 && esbuild src/hand.js --bundle --format=iife --define:import.meta.url=location.href --outfile=comp/hand.js && node src/build.mjs",
+    "render": "hyperframes render comp --output film-raw.mp4 --fps 30 --crf 16",
+    "film": "npm run build && npm run render && ffmpeg -y -i film-raw.mp4 -an -c:v copy -map_metadata -1 -movflags +faststart film-silent.mp4"
+  },
+  "dependencies": {
+    "@fontsource-variable/figtree": "6.0.1",
+    "esbuild": "0.28.2",
+    "gsap": "3.15.1",
+    "hyperframes": "0.10.85",
+    "tegaki": "1.2.1"
+  }
+}
