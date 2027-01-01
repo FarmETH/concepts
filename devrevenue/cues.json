@@ -1,0 +1,267 @@
+[
+ {
+  "t": 0.0,
+  "what": "Dark scene opens, icon already falling to the toolbar",
+  "kind": "scene"
+ },
+ {
+  "t": 0.484,
+  "what": "Icon taps the toolbar, empty tag slot blinks",
+  "kind": "hit"
+ },
+ {
+  "t": 0.484,
+  "what": "Charge",
+  "kind": "word"
+ },
+ {
+  "t": 0.968,
+  "what": "Icon taps the toolbar, empty tag slot blinks",
+  "kind": "hit"
+ },
+ {
+  "t": 0.968,
+  "what": "for your",
+  "kind": "word"
+ },
+ {
+  "t": 1.452,
+  "what": "Icon taps the toolbar, empty tag slot blinks",
+  "kind": "hit"
+ },
+ {
+  "t": 1.452,
+  "what": "Chrome",
+  "kind": "word"
+ },
+ {
+  "t": 1.935,
+  "what": "Icon taps the toolbar, empty tag slot blinks",
+  "kind": "hit"
+ },
+ {
+  "t": 1.935,
+  "what": "extension.",
+  "kind": "word"
+ },
+ {
+  "t": 2.419,
+  "what": "Icon taps the toolbar, empty tag slot blinks",
+  "kind": "hit"
+ },
+ {
+  "t": 2.903,
+  "what": "Icon taps the toolbar, empty tag slot blinks",
+  "kind": "hit"
+ },
+ {
+  "t": 3.387,
+  "what": "Icon leans back, waiting",
+  "kind": "move"
+ },
+ {
+  "t": 3.484,
+  "what": "Price tag flies in from the right (whoosh into the snap)",
+  "kind": "whoosh"
+ },
+ {
+  "t": 3.871,
+  "what": "TAG SNAPS ON, green floods out, sparks. Strongest hit",
+  "kind": "impact"
+ },
+ {
+  "t": 3.871,
+  "what": "Green scene",
+  "kind": "scene"
+ },
+ {
+  "t": 4.065,
+  "what": "No",
+  "kind": "word"
+ },
+ {
+  "t": 4.21,
+  "what": "backend",
+  "kind": "word"
+ },
+ {
+  "t": 4.355,
+  "what": "needed.",
+  "kind": "word"
+ },
+ {
+  "t": 4.839,
+  "what": "Icon with tag hops and lands",
+  "kind": "hit"
+ },
+ {
+  "t": 5.323,
+  "what": "Icon with tag hops and lands",
+  "kind": "hit"
+ },
+ {
+  "t": 5.492,
+  "what": "Icon jumps out of the toolbar, white rises from below",
+  "kind": "whoosh"
+ },
+ {
+  "t": 5.806,
+  "what": "White scene, icon lands",
+  "kind": "scene"
+ },
+ {
+  "t": 5.806,
+  "what": "Icon lands",
+  "kind": "landing"
+ },
+ {
+  "t": 5.806,
+  "what": "Three",
+  "kind": "word"
+ },
+ {
+  "t": 5.879,
+  "what": "steps",
+  "kind": "word"
+ },
+ {
+  "t": 5.952,
+  "what": "to your",
+  "kind": "word"
+ },
+ {
+  "t": 6.048,
+  "what": "first sale.",
+  "kind": "word"
+ },
+ {
+  "t": 6.29,
+  "what": "Icon taps once",
+  "kind": "hit"
+ },
+ {
+  "t": 6.532,
+  "what": "Plan card slides in from the left",
+  "kind": "whoosh"
+ },
+ {
+  "t": 6.774,
+  "what": "Plan card lands",
+  "kind": "landing"
+ },
+ {
+  "t": 6.774,
+  "what": "Create",
+  "kind": "word"
+ },
+ {
+  "t": 6.895,
+  "what": "a plan",
+  "kind": "word"
+ },
+ {
+  "t": 7.016,
+  "what": "First tick pops",
+  "kind": "tick"
+ },
+ {
+  "t": 7.258,
+  "what": "Second tick pops",
+  "kind": "tick"
+ },
+ {
+  "t": 7.5,
+  "what": "Create button pops in",
+  "kind": "hit"
+ },
+ {
+  "t": 7.5,
+  "what": "Camera slides right",
+  "kind": "whoosh"
+ },
+ {
+  "t": 7.742,
+  "what": "Code slab lands",
+  "kind": "landing"
+ },
+ {
+  "t": 7.742,
+  "what": "Add",
+  "kind": "word"
+ },
+ {
+  "t": 7.766,
+  "what": "Code line one types (until 8.13 s)",
+  "kind": "typing"
+ },
+ {
+  "t": 7.863,
+  "what": "the SDK",
+  "kind": "word"
+ },
+ {
+  "t": 8.129,
+  "what": "Code line two types (until 8.37 s)",
+  "kind": "typing"
+ },
+ {
+  "t": 8.492,
+  "what": "Code slab flips over",
+  "kind": "whoosh"
+ },
+ {
+  "t": 8.71,
+  "what": "Flip lands, Test and Live switch facing us",
+  "kind": "landing"
+ },
+ {
+  "t": 8.71,
+  "what": "Test,",
+  "kind": "word"
+ },
+ {
+  "t": 9.145,
+  "what": "then go live",
+  "kind": "word"
+ },
+ {
+  "t": 9.194,
+  "what": "Switch clicks to Live, turns green",
+  "kind": "click"
+ },
+ {
+  "t": 9.411,
+  "what": "Icon flies back to the toolbar, dark rises",
+  "kind": "whoosh"
+ },
+ {
+  "t": 9.677,
+  "what": "Dark scene, toolbar and icon land",
+  "kind": "scene"
+ },
+ {
+  "t": 9.677,
+  "what": "Toolbar lands",
+  "kind": "landing"
+ },
+ {
+  "t": 9.881,
+  "what": "Coin marked Test payment falls",
+  "kind": "whoosh"
+ },
+ {
+  "t": 10.161,
+  "what": "TEST PAYMENT LANDS in the icon, green flood",
+  "kind": "impact"
+ },
+ {
+  "t": 10.645,
+  "what": "DevRevenue",
+  "kind": "word"
+ },
+ {
+  "t": 10.645,
+  "what": "End line appears, hold to the end",
+  "kind": "word"
+ }
+]
