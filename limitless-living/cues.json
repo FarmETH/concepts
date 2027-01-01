@@ -1,0 +1,167 @@
+[
+ {
+  "t": 0,
+  "what": "Scene 1: January 1 page fills the frame, stamp starts to fall",
+  "kind": "scene"
+ },
+ {
+  "t": 0.484,
+  "what": "Stamp slams the page, DEADLINE printed",
+  "kind": "hit"
+ },
+ {
+  "t": 0.57,
+  "what": "Stamp lifts off, red DEADLINE visible",
+  "kind": "move"
+ },
+ {
+  "t": 1.58,
+  "what": "Camera starts sliding down the page",
+  "kind": "move"
+ },
+ {
+  "t": 1.935,
+  "what": "Scene 2: camera reaches the lower page",
+  "kind": "scene"
+ },
+ {
+  "t": 1.935,
+  "what": "Word: January 1st",
+  "kind": "word"
+ },
+ {
+  "t": 2.419,
+  "what": "Word: isn’t a",
+  "kind": "word"
+ },
+ {
+  "t": 2.903,
+  "what": "Word: deadline.",
+  "kind": "word"
+ },
+ {
+  "t": 2.903,
+  "what": "First hairline cracks, paper bulges",
+  "kind": "hit"
+ },
+ {
+  "t": 3.387,
+  "what": "Second cracks, mark trembles",
+  "kind": "hit"
+ },
+ {
+  "t": 3.867,
+  "what": "Scene 3: STRONGEST, stamp mark shatters and paper tears open",
+  "kind": "scene"
+ },
+ {
+  "t": 3.867,
+  "what": "Mark cracks, green shoot pushes through",
+  "kind": "hit"
+ },
+ {
+  "t": 3.95,
+  "what": "Shards start to curl and peel away",
+  "kind": "move"
+ },
+ {
+  "t": 4.351,
+  "what": "First two leaves open",
+  "kind": "landing"
+ },
+ {
+  "t": 4.5,
+  "what": "Headline fades into the paper, ink roots start to spread",
+  "kind": "move"
+ },
+ {
+  "t": 4.839,
+  "what": "Word: Rooted.",
+  "kind": "word"
+ },
+ {
+  "t": 4.839,
+  "what": "Roots reach full spread, third and fourth leaves open",
+  "kind": "landing"
+ },
+ {
+  "t": 5.323,
+  "what": "Next leaf pair opens",
+  "kind": "landing"
+ },
+ {
+  "t": 5.8,
+  "what": "Scene 4: cut to low view of the standing plant",
+  "kind": "scene"
+ },
+ {
+  "t": 5.8,
+  "what": "Word: Resilient.",
+  "kind": "word"
+ },
+ {
+  "t": 6.066,
+  "what": "Gust bends the plant",
+  "kind": "move"
+ },
+ {
+  "t": 6.774,
+  "what": "Plant springs back up, new leaves open",
+  "kind": "hit"
+ },
+ {
+  "t": 7.733,
+  "what": "Scene 5: cut, fast pull back to the whole page, vines spread",
+  "kind": "scene"
+ },
+ {
+  "t": 7.733,
+  "what": "Word: Limitless.",
+  "kind": "word"
+ },
+ {
+  "t": 8.226,
+  "what": "Vines pass the page edges, leaves open",
+  "kind": "landing"
+ },
+ {
+  "t": 8.71,
+  "what": "Vines and leaves keep growing",
+  "kind": "landing"
+ },
+ {
+  "t": 9.06,
+  "what": "Camera starts to travel to the next page",
+  "kind": "move"
+ },
+ {
+  "t": 9.677,
+  "what": "Scene 6: camera lands on the next page",
+  "kind": "scene"
+ },
+ {
+  "t": 9.677,
+  "what": "Words: Season Two, 5 January, concept line (readable from about 9.6)",
+  "kind": "word"
+ },
+ {
+  "t": 10.161,
+  "what": "Leaves grow round the page",
+  "kind": "landing"
+ },
+ {
+  "t": 10.645,
+  "what": "Leaves grow round the page",
+  "kind": "landing"
+ },
+ {
+  "t": 11.129,
+  "what": "Last leaves settle",
+  "kind": "landing"
+ },
+ {
+  "t": 11.6,
+  "what": "End",
+  "kind": "end"
+ }
+]
