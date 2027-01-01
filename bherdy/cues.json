@@ -1,0 +1,177 @@
+[
+ {
+  "t": 0,
+  "what": "Film opens, \"TEES.\" rushing in",
+  "kind": "scene"
+ },
+ {
+  "t": 0.484,
+  "what": "TEES. slams",
+  "kind": "hit"
+ },
+ {
+  "t": 0.968,
+  "what": "BALLS. slams from below",
+  "kind": "hit"
+ },
+ {
+  "t": 1.452,
+  "what": "MARKER. slams from below",
+  "kind": "hit"
+ },
+ {
+  "t": 1.635,
+  "what": "Marker grows and swallows the frame",
+  "kind": "whoosh"
+ },
+ {
+  "t": 1.935,
+  "what": "White skort lands on black",
+  "kind": "scene"
+ },
+ {
+  "t": 2.419,
+  "what": "Ball, marker and tee pop out around the skort",
+  "kind": "pop"
+ },
+ {
+  "t": 2.703,
+  "what": "Skort starts spin",
+  "kind": "whoosh"
+ },
+ {
+  "t": 2.903,
+  "what": "Skort flips to pink",
+  "kind": "hit"
+ },
+ {
+  "t": 3.187,
+  "what": "Skort starts spin",
+  "kind": "whoosh"
+ },
+ {
+  "t": 3.387,
+  "what": "Skort flips to white",
+  "kind": "hit"
+ },
+ {
+  "t": 3.671,
+  "what": "Camera dives to the waistband",
+  "kind": "whoosh"
+ },
+ {
+  "t": 3.871,
+  "what": "STRONGEST HIT: punch-in, first tee slams into its loop",
+  "kind": "scene"
+ },
+ {
+  "t": 4.113,
+  "what": "Second tee lands",
+  "kind": "landing"
+ },
+ {
+  "t": 4.355,
+  "what": "Third tee lands",
+  "kind": "landing"
+ },
+ {
+  "t": 4.497,
+  "what": "Callout line draws",
+  "kind": "line"
+ },
+ {
+  "t": 4.597,
+  "what": "Text \"Built-in tee holders\"",
+  "kind": "word"
+ },
+ {
+  "t": 5.586,
+  "what": "Whip across the skort, white to pink",
+  "kind": "whoosh"
+ },
+ {
+  "t": 5.806,
+  "what": "Punch-in on the marker seat",
+  "kind": "scene"
+ },
+ {
+  "t": 6.29,
+  "what": "Marker snaps on magnetically",
+  "kind": "landing"
+ },
+ {
+  "t": 6.432,
+  "what": "Callout line draws",
+  "kind": "line"
+ },
+ {
+  "t": 6.532,
+  "what": "Text \"Magnetic ball marker\"",
+  "kind": "word"
+ },
+ {
+  "t": 7.522,
+  "what": "Whip to the pocket, pink to white",
+  "kind": "whoosh"
+ },
+ {
+  "t": 7.742,
+  "what": "Punch-in, pleats sweep aside and show the pocket",
+  "kind": "scene"
+ },
+ {
+  "t": 8.226,
+  "what": "Ball drops into the pocket",
+  "kind": "landing"
+ },
+ {
+  "t": 8.368,
+  "what": "Callout line draws",
+  "kind": "line"
+ },
+ {
+  "t": 8.468,
+  "what": "Text \"Hidden ball pocket\"",
+  "kind": "word"
+ },
+ {
+  "t": 9.477,
+  "what": "Camera pulls out",
+  "kind": "whoosh"
+ },
+ {
+  "t": 9.677,
+  "what": "Full white skort on pink",
+  "kind": "scene"
+ },
+ {
+  "t": 9.737,
+  "what": "Handwriting \"Golf\" starts (ends 10.263)",
+  "kind": "word"
+ },
+ {
+  "t": 10.292,
+  "what": "Handwriting \"her\" starts (ends 10.671)",
+  "kind": "word"
+ },
+ {
+  "t": 10.701,
+  "what": "Handwriting \"way.\" starts (ends 11.197)",
+  "kind": "word"
+ },
+ {
+  "t": 11.129,
+  "what": "Small concept line fades in",
+  "kind": "word"
+ },
+ {
+  "t": 11.197,
+  "what": "Handwriting finished, hold begins",
+  "kind": "landing"
+ },
+ {
+  "t": 12.833,
+  "what": "End",
+  "kind": "end"
+ }
+]
