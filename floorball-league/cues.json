@@ -1,0 +1,137 @@
+[
+ {
+  "t": 0,
+  "what": "Ball rolling towards the lens, first frame",
+  "kind": "scene"
+ },
+ {
+  "t": 0.5,
+  "what": "\"No\" lands",
+  "kind": "word"
+ },
+ {
+  "t": 0.967,
+  "what": "\"magnet.\" lands",
+  "kind": "word"
+ },
+ {
+  "t": 1.933,
+  "what": "Ball fills the lens; cut to low camera behind the ball",
+  "kind": "scene"
+ },
+ {
+  "t": 2.7,
+  "what": "\"No magnet.\" clears; stick blade swings in from above",
+  "kind": "move"
+ },
+ {
+  "t": 2.9,
+  "what": "Blade lands on the floor, small orange ring",
+  "kind": "landing"
+ },
+ {
+  "t": 3.697,
+  "what": "Blade draws back",
+  "kind": "move"
+ },
+ {
+  "t": 3.867,
+  "what": "BLADE TOUCHES BALL: strongest hit, orange flash, floor ring, sparks; camera starts to follow",
+  "kind": "hit"
+ },
+ {
+  "t": 4.067,
+  "what": "Ball comes down from its first small hop",
+  "kind": "landing"
+ },
+ {
+  "t": 4.367,
+  "what": "\"Every\" lands",
+  "kind": "word"
+ },
+ {
+  "t": 4.6,
+  "what": "\"touch\" lands",
+  "kind": "word"
+ },
+ {
+  "t": 4.833,
+  "what": "Ball hits the boards",
+  "kind": "hit"
+ },
+ {
+  "t": 4.833,
+  "what": "\"is yours.\" lands",
+  "kind": "word"
+ },
+ {
+  "t": 5.8,
+  "what": "Words gone; cut to passing play in front of the goal",
+  "kind": "scene"
+ },
+ {
+  "t": 6.3,
+  "what": "Pass struck, left to right",
+  "kind": "hit"
+ },
+ {
+  "t": 6.767,
+  "what": "Second stick receives the ball",
+  "kind": "hit"
+ },
+ {
+  "t": 7.267,
+  "what": "Shot, orange floor ring",
+  "kind": "hit"
+ },
+ {
+  "t": 7.733,
+  "what": "Cut to behind the net",
+  "kind": "scene"
+ },
+ {
+  "t": 8.233,
+  "what": "Ball hits the net, orange flash, slow motion starts",
+  "kind": "hit"
+ },
+ {
+  "t": 8.7,
+  "what": "Second orange pulse, net still shaking",
+  "kind": "flash"
+ },
+ {
+  "t": 9.133,
+  "what": "Ball reaches the floor inside the goal",
+  "kind": "landing"
+ },
+ {
+  "t": 9.2,
+  "what": "Third orange pulse",
+  "kind": "flash"
+ },
+ {
+  "t": 9.467,
+  "what": "Orange glow rises into the cut",
+  "kind": "move"
+ },
+ {
+  "t": 9.667,
+  "what": "Cut to end card; \"Floorball League 2\" lands, ball starts rolling in",
+  "kind": "scene"
+ },
+ {
+  "t": 10.167,
+  "what": "\"15 January\", \"Early Access on PC\" and the concept note land",
+  "kind": "word"
+ },
+ {
+  "t": 11.6,
+  "what": "Ball comes to rest; everything still",
+  "kind": "landing"
+ },
+ {
+  "t": 12.4,
+  "what": "End",
+  "kind": "end"
+ }
+]
