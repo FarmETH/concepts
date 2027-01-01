@@ -1,0 +1,187 @@
+[
+ {
+  "t": 0,
+  "what": "Open on the bare room, lamp already flickering",
+  "kind": "scene"
+ },
+ {
+  "t": 0.233,
+  "what": "Lamp flicker dip",
+  "kind": "flicker"
+ },
+ {
+  "t": 0.5,
+  "what": "Word: Hello,",
+  "kind": "word"
+ },
+ {
+  "t": 0.733,
+  "what": "Lamp flicker dip",
+  "kind": "flicker"
+ },
+ {
+  "t": 0.967,
+  "what": "Word: Hotelier.",
+  "kind": "word"
+ },
+ {
+  "t": 1.2,
+  "what": "Lamp flicker dip",
+  "kind": "flicker"
+ },
+ {
+  "t": 1.567,
+  "what": "Lamp flicker dip",
+  "kind": "flicker"
+ },
+ {
+  "t": 1.933,
+  "what": "Cut to close on the lamp",
+  "kind": "scene"
+ },
+ {
+  "t": 2.167,
+  "what": "Lamp flicker dip",
+  "kind": "flicker"
+ },
+ {
+  "t": 2.533,
+  "what": "Lamp flicker dip",
+  "kind": "flicker"
+ },
+ {
+  "t": 2.9,
+  "what": "Lamp flicker dip",
+  "kind": "flicker"
+ },
+ {
+  "t": 3.4,
+  "what": "Lamp dies, words go out with it",
+  "kind": "hit"
+ },
+ {
+  "t": 3.867,
+  "what": "LAMP CATCHES, warm light fills the room (strongest moment)",
+  "kind": "hit"
+ },
+ {
+  "t": 3.867,
+  "what": "Cut to wide room",
+  "kind": "scene"
+ },
+ {
+  "t": 4.367,
+  "what": "Wallpaper finishes unrolling",
+  "kind": "landing"
+ },
+ {
+  "t": 4.833,
+  "what": "Floorboards finish landing",
+  "kind": "landing"
+ },
+ {
+  "t": 5.333,
+  "what": "Bed lands",
+  "kind": "landing"
+ },
+ {
+  "t": 5.567,
+  "what": "Pillows and nightstands land",
+  "kind": "landing"
+ },
+ {
+  "t": 5.8,
+  "what": "Cut to closer room view",
+  "kind": "scene"
+ },
+ {
+  "t": 5.8,
+  "what": "Left bedside lamp lands and lights",
+  "kind": "hit"
+ },
+ {
+  "t": 6.033,
+  "what": "Right bedside lamp lands and lights",
+  "kind": "hit"
+ },
+ {
+  "t": 6.3,
+  "what": "Centre picture lands",
+  "kind": "landing"
+ },
+ {
+  "t": 6.4,
+  "what": "Left picture lands",
+  "kind": "landing"
+ },
+ {
+  "t": 6.533,
+  "what": "Right picture lands",
+  "kind": "landing"
+ },
+ {
+  "t": 6.767,
+  "what": "Rug, curtains and chair land",
+  "kind": "landing"
+ },
+ {
+  "t": 7,
+  "what": "Plant lands",
+  "kind": "landing"
+ },
+ {
+  "t": 7.267,
+  "what": "Camera starts pulling out",
+  "kind": "move"
+ },
+ {
+  "t": 7.733,
+  "what": "Roof and front land: whole motel at dusk, first window lit",
+  "kind": "scene"
+ },
+ {
+  "t": 8.233,
+  "what": "Window 2 lights",
+  "kind": "light"
+ },
+ {
+  "t": 8.467,
+  "what": "Window 3 lights",
+  "kind": "light"
+ },
+ {
+  "t": 8.7,
+  "what": "Window 4 lights",
+  "kind": "light"
+ },
+ {
+  "t": 8.967,
+  "what": "Office windows light",
+  "kind": "light"
+ },
+ {
+  "t": 9.2,
+  "what": "Pool glows",
+  "kind": "light"
+ },
+ {
+  "t": 9.667,
+  "what": "Roadside sign switches on: Hotel Simulator",
+  "kind": "hit"
+ },
+ {
+  "t": 10.167,
+  "what": "Word: 2027 lights on the sign",
+  "kind": "word"
+ },
+ {
+  "t": 10.4,
+  "what": "Small line: Concept sample by Tosco. Not an official Hotel Simulator video.",
+  "kind": "word"
+ },
+ {
+  "t": 12.4,
+  "what": "End",
+  "kind": "end"
+ }
+]
