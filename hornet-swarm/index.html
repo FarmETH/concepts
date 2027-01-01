@@ -1,0 +1,72 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="robots" content="noindex"><title>Hornet swarm, hole 13</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Rokkitt:wght@400;500;700;800&display=swap">
+<style>
+@font-face{font-family:Caveat;src:url(../kit/caveat.ttf)}
+:root{--felt:#1c6a36;--felt2:#258044;--deep:#0d3c1d;--cream:#fff3da;--red:#c0241d;--wood:#2b1a10;--brick:38px}
+*{box-sizing:border-box;margin:0}html{background:var(--felt)}
+body{position:relative;color:var(--cream);font:500 21px/1.4 Rokkitt,Rockwell,Georgia,serif;overflow-x:hidden;background:repeating-linear-gradient(0deg,var(--felt) 0 110px,var(--felt2) 110px 220px)}
+.edge{position:absolute;top:0;bottom:0;width:var(--brick);z-index:3;background:#6d2a1d repeating-linear-gradient(0deg,#a8452f 0 92px,#6d2a1d 92px 96px,#9a3b27 96px 188px,#6d2a1d 188px 192px);box-shadow:0 0 22px #06200f99}.edge.r{right:0}.edge.l{left:0}
+#turf{position:absolute;inset:0;width:100%;height:100%;pointer-events:none;z-index:0;overflow:visible}#fly{position:fixed;inset:0;width:100vw;height:100vh;pointer-events:none;z-index:1}
+#ball{position:absolute;left:-20px;top:-20px;width:40px;height:40px;border-radius:50%;z-index:1;overflow:hidden;background:#fffaf0;box-shadow:inset -7px -8px 12px #b9a98a,7px 9px 9px #06200f8c}#ball i{position:absolute;inset:0;background:radial-gradient(circle,#c9bda4 1.3px,transparent 1.8px) 0 0/9px 9px}#ball b{position:absolute;left:-10px;right:-10px;height:7px;top:16px;background:var(--red)}
+main{position:relative;z-index:2;padding:0 calc(var(--brick) + 4vw)}
+.tee{min-height:100svh;padding:5svh 0 4svh;display:grid;justify-items:end;align-content:start;align-items:start}
+.tee video{display:block;width:min(100%,calc(64svh*1.7778));height:auto;background:#000;cursor:pointer;box-shadow:0 18px 40px #06200fb0}
+.sign{position:relative;z-index:2;background:var(--cream);color:var(--wood);border-top:16px solid var(--red);box-shadow:0 14px 28px #06200fa0}
+.tee .sign{justify-self:start;width:min(520px,100%);padding:20px 28px 26px;margin-top:-150px}
+h1,h2{font-weight:800;line-height:.95;letter-spacing:-.015em}h1{font-size:clamp(44px,5vw,74px)}h2{font-size:clamp(40px,4.6vw,68px)}
+.sign p{margin-top:12px}.row{display:flex;flex-wrap:wrap;gap:12px;margin-top:18px}
+button{font:inherit;color:inherit}.go{min-height:50px;padding:8px 24px;border:0;background:var(--red);color:#fff;font-weight:700;cursor:pointer}.go.alt{background:var(--wood);color:var(--cream)}.go:active{transform:translateY(2px)}:focus-visible{outline:4px solid #ffd35c;outline-offset:3px}
+.chalk{font:400 clamp(40px,4.4vw,70px)/1 Caveat,cursive;color:var(--cream);min-height:1.1em}
+.tee .chalk{width:min(620px,54%);margin-top:-150px;padding-left:10px}
+.peel{padding:16svh 0 10svh}.peel .top{display:flex;justify-content:space-between;align-items:end;gap:40px;flex-wrap:wrap;margin-bottom:24px}.peel .top p{max-width:40ch}
+.pic{position:relative;aspect-ratio:16/9;width:min(100%,calc(76svh*1.7778));margin:0 auto;overflow:hidden;box-shadow:0 18px 40px #06200fb0;background:#000}.pic img{position:absolute;inset:0;width:100%;height:100%;clip-path:inset(0 100% 0 0);transition:clip-path .55s cubic-bezier(.3,.7,.2,1)}.pic img.in{clip-path:inset(0)}
+.putt{position:relative;width:min(100%,calc(76svh*1.7778));margin:0 auto;height:150px;touch-action:pan-y}.putt::before{content:"";position:absolute;left:10%;right:10%;top:47px;height:6px;background:#fff3da55;border-radius:3px}
+.cup{position:absolute;top:22px;width:20%;border:0;background:none;padding:0;text-align:center;cursor:pointer;font-weight:700;min-height:100px;display:flex;flex-direction:column;align-items:center;justify-content:flex-start}.cup::before{content:"";display:block;width:56px;height:56px;border-radius:50%;margin:0 auto 10px;background:radial-gradient(circle at 50% 35%,#04150a 40%,#0b2b16);border:4px solid var(--cream)}
+.putt .b{position:absolute;top:30px;width:40px;height:40px;margin-left:-20px;border-radius:50%;background:#fffaf0;box-shadow:inset -7px -8px 12px #b9a98a,5px 7px 8px #06200f8c;transition:left .5s cubic-bezier(.4,1.35,.5,1);pointer-events:none}
+.what{text-align:center;min-height:1.5em}
+.wave{padding:10svh 0;min-height:62svh;display:grid;align-content:center;justify-items:center;text-align:center}.wave .chalk{font-size:clamp(54px,8vw,128px)}
+.end{display:grid;grid-template-columns:minmax(150px,1fr) minmax(0,1.7fr);gap:5vw;align-items:center;padding:6svh 0 14svh}
+.hole{position:relative;width:min(100%,330px);aspect-ratio:1;border-radius:50%;background:radial-gradient(circle at 50% 30%,#020a05 45%,#0b2b16 78%);border:12px solid var(--cream);justify-self:center}
+.end .sign{padding:26px 32px 32px;--ask-ink:var(--wood);--ask-hot:var(--red);--ask-on:#fff;--ask-bg:var(--cream)}.end .ask-h{font-size:clamp(38px,4.2vw,62px)}.end .ask-p{margin-top:12px}.end .ask-opts{margin:22px 0}.end .ask-mail{margin:20px 0 0}.end .ask-send{margin-top:24px;color:#fff;font-weight:700}.end .ask-note{margin:12px 0 0}.end .ask-next{margin-top:12px}.end .ask-o[aria-pressed=true]{background:var(--wood);color:var(--cream)}.end .ask-o,.end .ask-send,.end .ask-next a{border-radius:0}
+footer{position:relative;z-index:2;text-align:center;padding:22px calc(var(--brick) + 4vw);background:var(--deep)}a{color:inherit;text-underline-offset:4px}
+@media(max-width:900px){:root{--brick:16px}body{font-size:19px}main{padding:0 calc(var(--brick) + 14px)}.tee{min-height:0;padding-top:24px}.tee .sign{margin-top:-6px}.tee .chalk{width:100%;margin-top:26px}.cup{font-size:16px;line-height:1.1}.cup::before{width:44px;height:44px}.putt .b{top:28px;width:32px;height:32px;margin-left:-16px}.putt::before{top:42px}.end{grid-template-columns:1fr}.hole{width:180px}.peel{padding:10svh 0 6svh}}
+@media(prefers-reduced-motion:reduce){*{transition:none!important}}
+</style></head><body>
+<div class="edge l" aria-hidden="true"></div><div class="edge r" aria-hidden="true"></div><svg id="turf" aria-hidden="true"><path fill="none" stroke="#fff3da" stroke-opacity=".28" stroke-width="5" stroke-dasharray="2 22" stroke-linecap="round"/></svg><div id="ball" aria-hidden="true"><i></i><b></b></div><canvas id="fly" aria-hidden="true"></canvas>
+<main>
+<section class="tee"><video playsinline muted loop preload="auto" poster="film.jpg" src="film.mp4" width="1920" height="1080" aria-label="Hornets pour out of a mini golf windmill and dive past the lens. One bumps into the camera and looks at us. Then the shot is built up layer by layer."></video>
+<div class="sign"><h1>A swarm at hole 13</h1><p>Three short comedy shots and a layer breakdown. Self-made test, made in Blender. Not client work. The hornets, the windmill and the hole are my own models.</p><div class="row"><button class="go" id="snd">Play with sound</button><button class="go alt" id="pp">Pause</button></div></div><div class="chalk" id="note" aria-hidden="true"></div></section>
+<section class="peel"><div class="top"><h2>Peel the shot</h2><p>Putt the ball into a cup to add a layer. One frame, five steps.</p></div>
+<div class="pic"><img src="l1.jpg" alt="Background plate: the empty mini golf hole" class="in"><img src="l2.jpg" alt="Far swarm added"><img src="l3.jpg" alt="Middle group added"><img src="l4.jpg" alt="Near hornets added"><img src="l5.jpg" alt="Finished shot with focus, motion blur and colour"></div>
+<div class="putt"><button class="cup">Plate</button><button class="cup">Far swarm</button><button class="cup">Middle group</button><button class="cup">Near hornets</button><button class="cup">Finished</button><div class="b"></div></div><p class="what" role="status"></p></section>
+<section class="wave"><div class="chalk" id="wave">Don’t wave at them.</div></section>
+<section class="end"><div class="hole" aria-hidden="true"></div><div class="sign"><div id="ask" data-page="hornet-swarm" data-name="Hornet swarm" data-options="Put one in my own shot|Make them meaner|Make them funnier|Many more hornets"></div></div></section>
+</main><footer>Self-made test, made in Blender. Not client work. Licensed music. More work: <a href="https://farmeth.github.io/">farmeth.github.io</a></footer>
+<script src="../kit/tegaki.js"></script><script src="../kit/ask.js"></script>
+<script>
+(()=>{const $=s=>document.querySelector(s),all=s=>[...document.querySelectorAll(s)],calm=matchMedia('(prefers-reduced-motion:reduce)').matches,v=$('video');
+/* chalk writing */
+const pen=(el,t,sp)=>{el.textContent='';if(!window.Tg||calm){el.textContent=t;return}const d=document.createElement('div');el.append(d);new Tg.TegakiEngine(d,{text:t,font:Tg.font,time:{mode:'uncontrolled',speed:sp||1.6,loop:false}})};
+const N=[[0,'They pour out of the mill'],[2,'Three depths, one shot'],[4.3,'This one likes you'],[8,'Now, layer by layer']];let cur=-1;
+setInterval(()=>{let i=0;N.forEach((n,j)=>{if(v.currentTime>=n[0])i=j});if(i!==cur){cur=i;pen($('#note'),N[i][1])}},120);
+const pp=$('#pp'),sn=$('#snd'),lab=()=>{pp.textContent=v.paused?'Play':'Pause';sn.textContent=v.muted?'Play with sound':'Sound off'};pp.onclick=v.onclick=()=>v.paused?v.play():v.pause();sn.onclick=()=>{v.muted=!v.muted;if(!v.muted){v.currentTime=0;v.play().catch(()=>{})}lab()};['play','pause','volumechange'].forEach(e=>v.addEventListener(e,lab));if(!calm)v.play().catch(()=>{});lab();
+/* putt the layers */
+const im=all('.pic img'),cups=all('.cup'),b=$('.putt .b'),pt=$('.putt'),W=['Lens, light and set. Your footage would go here.','135 small hornets, each on its own path.','34 more that circle, dart and dive, and steer around the windmill.','The big ones, flown by hand close to the lens.','Focus, motion blur and colour.'];let at=0,touched=false;cups.forEach((c,i)=>c.style.left=i*20+'%');
+const go=i=>{at=i;im.forEach((e,j)=>e.classList.toggle('in',j<=i));cups.forEach((c,j)=>c.setAttribute('aria-pressed',j===i));b.style.left=i*20+10+'%';$('.what').textContent=W[i]};cups.forEach((c,i)=>c.onclick=()=>{touched=true;go(i)});go(0);
+let drag=false;const near=e=>{const r=pt.getBoundingClientRect();return Math.max(0,Math.min(4,Math.floor((e.clientX-r.left)/r.width*5)))};pt.addEventListener('pointerdown',e=>{drag=true;touched=true});addEventListener('pointermove',e=>{if(drag){const i=near(e);if(i!==at)go(i)}});addEventListener('pointerup',()=>drag=false);
+new IntersectionObserver((a,o)=>{if(a[0].isIntersecting){o.disconnect();let n=0;const t=setInterval(()=>{if(touched||n>3)return clearInterval(t);go(++n)},950)}},{threshold:.6}).observe($('.pic'));
+new IntersectionObserver((a,o)=>{if(a[0].isIntersecting){o.disconnect();pen($('#wave'),'Don’t wave at them.',1.2)}},{threshold:.5}).observe($('#wave'));
+/* the ball rolls down the hole as you scroll and ends in the cup */
+const path=$('#turf path'),ball=$('#ball'),hole=$('.hole');let L=0;
+const lay=()=>{const w=document.documentElement.clientWidth,q=s=>{const r=$(s).getBoundingClientRect();return{l:r.left,r:r.right,t:r.top+scrollY,b:r.bottom+scrollY,x:(r.left+r.right)/2,y:(r.top+r.bottom)/2+scrollY}},br=w>900?38:16,m=w>900?br+34:br+24,s=q('.tee'),p=q('.pic'),k=q('.wave'),h=q('.hole');
+path.setAttribute('d',`M${w-m} ${s.b-70}C${w-m} ${p.t-60} ${w*.62} ${p.t-200} ${w*.5} ${p.t+60}L${w*.5} ${p.b-60}C${w*.5} ${k.t} ${w-m-40} ${k.t} ${w*.82} ${k.y}C${w*.66} ${k.b+20} ${m+20} ${k.b-120} ${h.x} ${h.y}`);L=path.getTotalLength();roll()};
+const roll=()=>{const H=document.documentElement.scrollHeight-innerHeight,k=H>0?Math.min(1,scrollY/Math.max(1,Math.min(H,hole.getBoundingClientRect().top+scrollY-innerHeight*.45))):0,p=path.getPointAtLength(L*k),s=k>.985?.72:1;ball.style.transform=`translate(${p.x}px,${p.y}px) rotate(${L*k*1.4}deg) scale(${s})`;ball.style.zIndex=k>.9?3:1};
+addEventListener('scroll',roll,{passive:true});addEventListener('resize',lay);addEventListener('load',lay);new ResizeObserver(lay).observe(document.body);lay();
+/* real hornets: top views rendered from the same Blender model */
+const cv=$('#fly'),c=cv.getContext('2d'),S=[new Image,new Image];S[0].src='h1.png';const SH=document.createElement('canvas');SH.width=SH.height=128;S[1].onload=()=>{const g=SH.getContext('2d');g.drawImage(S[1],0,0,128,128);g.globalCompositeOperation='source-in';g.fillStyle='#03160a';g.fillRect(0,0,128,128)};S[1].src='h2.png';if(calm)return;let w,h,D=Math.min(2,devicePixelRatio||1);const fit=()=>{w=innerWidth;h=innerHeight;cv.width=w*D;cv.height=h*D};fit();addEventListener('resize',fit);
+const n=innerWidth<900?6:13,B=[];for(let i=0;i<n;i++)B.push({x:Math.random()*w,y:-80-Math.random()*300,u:0,v:2,a:Math.random()*6.3,k:.6+Math.random()*.8,s:84+Math.random()*84,r:Math.PI,d:1.5+Math.random()*3});
+let mx=w*.5,my=h*.4,wv=0,px=0;addEventListener('pointermove',e=>{const dx=e.clientX-mx;if(Math.sign(dx)!==Math.sign(px)&&Math.abs(dx)>6)wv=Math.min(1.6,wv+.22);px=dx;mx=e.clientX;my=e.clientY},{passive:true});let sc=scrollY,t0=0,fr=0;
+(function f(t){requestAnimationFrame(f);const q=Math.min(3,(t-t0)/16.7||1);t0=t;fr++;if(document.hidden||!S[1].complete)return;wv*=.992;const ds=scrollY-sc;sc=scrollY;c.setTransform(D,0,0,D,0,0);c.clearRect(0,0,w,h);
+for(const o of B){o.y-=ds*.55;o.a+=.022*o.k*q*(1+wv);const R=(150+o.s*1.6)*(1-.45*wv),tx=mx+Math.cos(o.a)*R*1.5+Math.sin(o.a*2.3)*70,ty=my+Math.sin(o.a*1.4)*R,g=.0011*o.k*(1+2.2*wv);o.u+=((tx-o.x)*g+(Math.random()-.5)*(.5+wv))*q;o.v+=((ty-o.y)*g+(Math.random()-.5)*(.5+wv))*q;o.u*=.96;o.v*=.96;o.x+=o.u*q;o.y+=o.v*q;const sp=Math.hypot(o.u,o.v);if(sp>.5){let e=Math.atan2(o.u,-o.v)-o.r;e=Math.atan2(Math.sin(e),Math.cos(e));o.r+=e*.13*q}
+const im=S[(fr>>1)%2];if(!im.naturalWidth)continue;c.save();c.translate(o.x+o.s*.22,o.y+o.s*.3);c.rotate(o.r);c.globalAlpha=.34;c.drawImage(SH,-o.s/2,-o.s/2,o.s,o.s);c.restore();c.save();c.translate(o.x,o.y);c.rotate(o.r);c.drawImage(im,-o.s/2,-o.s/2,o.s,o.s);c.restore()}})(0)})();
+</script></body></html>
