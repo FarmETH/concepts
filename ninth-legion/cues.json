@@ -1,0 +1,97 @@
+[
+ {
+  "t": 0.0,
+  "what": "Night march already moving: standards, torches, marching feet on every beat until 3.39",
+  "kind": "scene"
+ },
+ {
+  "t": 0.484,
+  "what": "Word: IT",
+  "kind": "word"
+ },
+ {
+  "t": 0.968,
+  "what": "Word: MARCHED",
+  "kind": "word"
+ },
+ {
+  "t": 1.935,
+  "what": "Cut to the full column; word NORTH. lands",
+  "kind": "scene"
+ },
+ {
+  "t": 3.387,
+  "what": "Torches die down to near black",
+  "kind": "transition"
+ },
+ {
+  "t": 3.871,
+  "what": "STRONGEST HIT: eagle standard slams into the ground, campfire erupts, sparks",
+  "kind": "hit"
+ },
+ {
+  "t": 4.355,
+  "what": "Word: BETWEEN",
+  "kind": "word"
+ },
+ {
+  "t": 4.839,
+  "what": "Word: BATTLES,",
+  "kind": "word"
+ },
+ {
+  "t": 5.806,
+  "what": "Cut to camp signs; REST lights; words YOU KEEP",
+  "kind": "scene"
+ },
+ {
+  "t": 6.29,
+  "what": "TRAIN lights; words THEM ALIVE.",
+  "kind": "hit"
+ },
+ {
+  "t": 6.774,
+  "what": "PROMOTE lights",
+  "kind": "hit"
+ },
+ {
+  "t": 7.742,
+  "what": "Cut to the roster of centurions",
+  "kind": "scene"
+ },
+ {
+  "t": 8.226,
+  "what": "Red stroke crosses off G. VARRO",
+  "kind": "hit"
+ },
+ {
+  "t": 8.71,
+  "what": "New centurion's first step into frame",
+  "kind": "landing"
+ },
+ {
+  "t": 9.194,
+  "what": "New centurion plants both feet; L. MARCIUS lights gold",
+  "kind": "landing"
+ },
+ {
+  "t": 9.677,
+  "what": "Cut to the marching legion; THE NINTH LEGION. lands",
+  "kind": "scene"
+ },
+ {
+  "t": 10.645,
+  "what": "Word: MARCH. lands, torches flare; small line starts to fade in",
+  "kind": "hit"
+ },
+ {
+  "t": 11.032,
+  "what": "Small concept line fully visible; last text settled",
+  "kind": "word"
+ },
+ {
+  "t": 12.6,
+  "what": "End",
+  "kind": "end"
+ }
+]
