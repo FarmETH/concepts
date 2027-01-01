@@ -1,0 +1,154 @@
+<!doctype html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex">
+<title>Час без звонков: концепт сайта для предпринимателей</title>
+<meta name="description" content="Концепт минималистичного сайта онлайн-проекта для предпринимателей: первый экран, как идёт час, один вопрос.">
+<meta name="theme-color" content="#D5DFE4">
+<meta property="og:type" content="website">
+<meta property="og:locale" content="ru_RU">
+<meta property="og:title" content="Час без звонков">
+<meta property="og:description" content="Концепт минималистичного сайта для онлайн-проекта предпринимателей.">
+<meta property="og:url" content="https://farmeth.github.io/concepts/quiet-studio/">
+<meta property="og:image" content="https://farmeth.github.io/concepts/quiet-studio/film.jpg">
+<meta property="og:image:width" content="1600"><meta property="og:image:height" content="900">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Ccircle cx='16' cy='16' r='16' fill='%2315232B'/%3E%3Cpath d='M16 16V2a14 14 0 0 1 14 14z' fill='%23F2CF63'/%3E%3C/svg%3E">
+<link rel="preload" href="fonts/libertine.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="fonts/golos.woff2" as="font" type="font/woff2" crossorigin>
+<style>
+@font-face{font-family:L;src:url(fonts/libertine.woff2) format('woff2');font-display:swap}
+@font-face{font-family:G;src:url(fonts/golos.woff2) format('woff2');font-weight:400 900;font-display:swap}
+:root{--day:#D5DFE4;--ink:#15232B;--sun:#F2CF63;--face:#F4F7F8;--pad:22px}
+*{box-sizing:border-box;margin:0;padding:0}
+html{-webkit-text-size-adjust:100%}
+body{background:var(--day);color:var(--ink);font:400 18px/1.5 G,system-ui,sans-serif}
+h1,h2{font:400 1em/.92 L,Georgia,serif;letter-spacing:-.025em;text-wrap:balance}
+h1{font-size:min(140px,calc((100vw - 2*var(--pad))/4.7))}h1 span{display:block}
+h2{font-size:clamp(50px,16vw,104px);line-height:.95}
+#q h2{font-size:clamp(34px,11.8vw,104px);line-height:1}
+p{text-wrap:pretty}
+a{color:inherit}
+:focus-visible{outline:2px solid var(--ink);outline-offset:4px;border-radius:4px}
+.btn{display:inline-flex;align-items:center;justify-content:center;min-height:58px;padding:10px 30px;border:0;border-radius:29px;background:var(--ink);color:#fff;font:500 18px/1.2 G,sans-serif;text-decoration:none;cursor:pointer;transition:background .2s;-webkit-tap-highlight-color:transparent}
+.btn:hover{background:#2C4450}.btn:focus-visible{border-radius:29px}
+
+.stick{position:relative;min-height:100svh;overflow:hidden}
+.top{position:absolute;z-index:3;inset:0 0 auto;display:flex;gap:18px;padding:20px var(--pad);font-size:16px}
+.top b{font-weight:600}
+#dial{position:absolute;inset:0;width:100%;height:100%;z-index:0}
+.t{position:relative;z-index:2;padding:84px var(--pad) 0}
+.t p{max-width:25em;margin-top:22px}
+.t .btn{margin-top:26px}
+.t .min{margin:0 0 16px;font-weight:600}
+
+/* с движением: один экран стоит на месте, меняются мысль и время на циферблате */
+.js #hour{height:500svh}
+.js .stick{position:sticky;top:0;height:100svh}
+.js .t{position:absolute;inset:0 0 auto;opacity:0;pointer-events:none;transform:translateY(10px);transition:opacity .35s,transform .5s cubic-bezier(.2,.7,.2,1),visibility 0s .35s}
+.js .first:not(.on){visibility:hidden}
+.js .t.on{opacity:1;pointer-events:auto;transform:none;transition:opacity .5s .18s,transform .7s .18s cubic-bezier(.2,.7,.2,1),visibility 0s}
+
+#q{background:var(--sun);min-height:100svh;display:flex;flex-direction:column;justify-content:center;padding:90px var(--pad) 70px}
+#q .in{width:100%;max-width:1600px;margin:0 auto}
+textarea{display:block;width:100%;margin-top:34px;padding:10px 0 12px;border:0;border-bottom:2px solid var(--ink);border-radius:0;background:none;color:var(--ink);font:400 clamp(28px,4vw,48px)/1.2 L,Georgia,serif;letter-spacing:-.01em;resize:none;overflow:hidden}
+textarea:focus{outline:0;border-bottom-width:4px;padding-bottom:10px}
+textarea::placeholder{color:#5C4E1C;opacity:1}
+.row{display:flex;flex-wrap:wrap;align-items:center;gap:18px 28px;margin-top:28px}
+.row small{font-size:16px;max-width:24em}
+.ans{display:none}.ans:focus{outline:0}
+.ans p{font-size:20px;margin-top:26px;max-width:30em}
+#q .ans h2{overflow-wrap:anywhere;font-size:clamp(34px,5.6vw,88px);line-height:1.04}
+.said form{display:none}.said .ans{display:block}
+.re{background:none;border:0;border-bottom:2px solid;font:500 18px/1.4 G,sans-serif;color:var(--ink);cursor:pointer;padding:8px 0 2px}
+footer{background:var(--sun);padding:0 var(--pad) 26px;font-size:16px}
+footer div{max-width:1600px;margin:0 auto;border-top:1px solid #15232B;padding-top:18px;display:flex;flex-wrap:wrap;gap:6px 30px;justify-content:space-between}
+footer a{display:inline-block;padding:2px 0;text-underline-offset:4px}
+
+@media(min-width:800px){
+ :root{--pad:max(48px,calc((100vw - 1600px)/2))}
+ body{font-size:21px}
+ h1{font-size:min(11vw,27svh,210px)}
+ h2,#q h2{font-size:min(8.6vw,17svh,140px)}
+ .top{padding-block:30px;font-size:17px}
+ .t,.js .t{inset:0 auto 0 0;display:flex;flex-direction:column;justify-content:center;align-items:flex-start;padding-top:40px;width:64%}
+ .js .t:not(.first){width:54%}
+ .t p{margin-top:30px;max-width:21em}.t .btn{margin-top:34px}.t .min{margin-bottom:22px}
+ .ans p{font-size:24px}
+}
+@media(min-width:800px) and (max-height:560px){body{font-size:17px}h1,h2,#q h2{font-size:min(9vw,19svh)}.t p{margin-top:16px}.t .btn{margin-top:18px;min-height:48px}.t .min{margin-bottom:10px}}
+@media(prefers-reduced-motion:reduce){*,.js .t,.js .t.on{transition:none!important}.js .t{transform:none}}
+</style>
+</head>
+<body>
+<script>document.documentElement.classList.add('js')</script>
+<main>
+<div id="hour"><div class="stick">
+ <div class="top"><b>Тихий час</b><span>Пример проекта</span></div>
+ <svg id="dial" aria-hidden="true"><g id="g"><circle r="500" fill="#F4F7F8"/><path id="sec" fill="#F2CF63"/><circle id="full" r="500" fill="#F2CF63" opacity="0"/><g id="ticks" stroke="#15232B"></g><g id="hand"><path d="M0 60V-440" stroke="#15232B" stroke-width="5" stroke-linecap="round"/><circle r="13" fill="#15232B"/></g></g></svg>
+ <header class="t first on"><h1><span>Час</span> <span>без звонков</span></h1><p>Онлайн-встреча предпринимателей. Раз в неделю, с одним решением, которое вы давно откладываете.</p><a class="btn" href="#q" id="go">Назвать решение</a></header>
+ <section class="t"><p class="min">Первые 10 минут</p><h2>Называете решение</h2><p>Одно. Вслух, одним предложением, без предыстории.</p></section>
+ <section class="t"><p class="min">Следующие 40 минут</p><h2>Думаете в тишине</h2><p>Камеры включены, микрофоны выключены. Телефон лежит в другой комнате.</p></section>
+ <section class="t"><p class="min">Последние 10 минут</p><h2>Называете дату</h2><p>День, когда решение станет делом. Через неделю группа о нём спросит.</p></section>
+</div></div>
+
+<section id="q"><div class="in" id="box">
+ <form id="f" novalidate>
+  <h2><label for="a">Какое решение вы откладываете?</label></h2>
+  <textarea id="a" rows="1" maxlength="140" placeholder="Одним предложением" enterkeyhint="done" aria-describedby="nt"></textarea>
+  <div class="row"><button class="btn">Записать</button><small id="nt" role="status">Это пример: текст никуда не отправляется.</small></div>
+ </form>
+ <div class="ans" id="ans" tabindex="-1"><h2 id="said"></h2><p>С этого и начнётся ваш час. Запишите фразу у себя: страница ничего не отправила и не сохранила.</p><div class="row"><button class="re" id="re" type="button">Сказать иначе</button></div></div>
+</div></section>
+</main>
+<footer><div><span>Концепт: Tosco · <a href="https://farmeth.github.io/">https://farmeth.github.io/</a></span><span>Проект «Тихий час» придуман для примера.</span></div></footer>
+
+<script>
+(()=>{
+const $=s=>document.querySelector(s),calm=matchMedia('(prefers-reduced-motion:reduce)').matches;
+const hour=$('#hour'),stick=$('.stick'),T=[...document.querySelectorAll('.t')],g=$('#g'),sec=$('#sec'),full=$('#full'),hand=$('#hand'),ticks=$('#ticks');
+ticks.innerHTML=Array.from({length:60},(_,i)=>`<path d="M0-${i%5?474:446}V-488" stroke-width="${i%5?2:4.500}" transform="rotate(${i*6})"/>`).join('');
+const mix=(a,b,k)=>a+(b-a)*k,cl=x=>Math.max(0,Math.min(1,x)),ease=x=>x*x*(3-2*x),span=(t,a,b)=>cl((t-a)/(b-a));
+let W,H,A,B,cur=null,raf=0;
+function size(){W=stick.clientWidth;H=stick.clientHeight;
+ const wide=W>=800;
+ const pad=parseFloat(getComputedStyle(T[0]).paddingLeft);
+ const low=e=>e.offsetTop+e.offsetHeight,head=low(T[0].querySelector('p')),text=Math.max(...T.slice(1).map(e=>low(e.lastElementChild)));
+ // A: первый экран, циферблат крупный и обрезан краем. B: циферблат целиком. На телефоне он всегда ниже текста
+ A=wide?{x:W*.93,y:H*.56,r:Math.min(H*.57,W*.36)}:{x:W*.86,y:H*.9,r:Math.min(W*.64,H*.9-head-16)};
+ const r=wide?Math.min(H*.39,W*.235):Math.min(W*.41,(H-text-40)/2);
+ B=wide?{x:W-pad-r,y:H*.52,r}:{x:W/2,y:text+18+(H-text-18)/2,r};
+ cur=null;kick()}
+function draw(t){
+ const k=ease(span(t,.1,.75)),f=ease(span(t,3.35,4)),far=Math.hypot(W,H)*1.05;
+ const x=mix(A.x,B.x,k),y=mix(A.y,B.y,k),r=mix(mix(A.r,B.r,k),far,f);
+ const m=mix(0,10,span(t,.7,1.45))+40*span(t,1.55,2.5)+10*span(t,2.65,3.25),a=m*6;
+ g.setAttribute('transform',`translate(${x.toFixed(2)} ${y.toFixed(2)}) scale(${(r/500).toFixed(4)})`);
+ hand.setAttribute('transform',`rotate(${a.toFixed(2)})`);
+ const q=(a-90)*Math.PI/180;full.setAttribute('opacity',a>359.5?1:0);
+ sec.setAttribute('d',a<.2||a>359.5?'':`M0 0V-500A500 500 0 ${a>180?1:0} 1 ${(500*Math.cos(q)).toFixed(1)} ${(500*Math.sin(q)).toFixed(1)}Z`);
+ const o=1-span(t,3.35,3.6);ticks.setAttribute('opacity',o);hand.setAttribute('opacity',o)}
+function tick(){raf=0;const h=stick.offsetHeight,t=Math.max(0,Math.min(4,-hour.getBoundingClientRect().top/h));
+ const n=t<.45?0:t<1.5?1:t<2.58?2:3;T.forEach((e,i)=>e.classList.toggle('on',i===n));
+ let to=t;if(calm)to=[0,1.45,2.5,t>3.9?4:3.3][n];
+ cur=cur===null||calm||Math.abs(to-cur)>1.6?to:cur+(to-cur)*.14;
+ if(Math.abs(to-cur)<.0008)cur=to;draw(cur);if(cur!==to)kick()}
+function kick(){if(!raf)raf=requestAnimationFrame(tick)}
+addEventListener('scroll',kick,{passive:true});addEventListener('resize',size);size();document.fonts&&document.fonts.ready.then(size);
+
+// один вопрос
+const a=$('#a'),box=$('#box'),grow=()=>{a.style.height='auto';a.style.height=a.scrollHeight+2+'px'};
+const note=$('#nt').textContent;
+a.oninput=()=>{grow();$('#nt').textContent=note};
+a.onkeydown=e=>{if(e.key==='Enter'&&!e.isComposing){e.preventDefault();$('#f').requestSubmit()}};
+$('#go').onclick=e=>{e.preventDefault();$('#q').scrollIntoView();a.focus({preventScroll:true})};
+$('#f').onsubmit=e=>{e.preventDefault();const v=a.value.trim().replace(/[«»"]/g,'').replace(/\s+/g,' ').replace(/(^| )([а-яё]{1,2}) /gi,'$1$2\u00a0');
+ if(!v){$('#nt').textContent='Напишите хотя бы пару слов.';a.focus();return}
+ $('#said').textContent='«'+v+'»';box.classList.add('said');$('#ans').focus({preventScroll:true})};
+$('#re').onclick=()=>{box.classList.remove('said');a.focus()};
+})();
+</script>
+</body>
+</html>

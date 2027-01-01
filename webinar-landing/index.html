@@ -1,0 +1,315 @@
+<!doctype html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex">
+<title>Один доклад. Неделя коротких видео: концепт страницы вебинара</title>
+<meta name="description" content="Концепт страницы, которая собирает людей на вебинар: тема, дата, программа, запись и билет с событием для календаря.">
+<meta name="theme-color" content="#B9E6CF">
+<meta property="og:type" content="website">
+<meta property="og:locale" content="ru_RU">
+<meta property="og:title" content="Один доклад. Неделя коротких видео">
+<meta property="og:description" content="Концепт страницы вебинара: одна кнопка, программа на час, билет и событие в календарь.">
+<meta property="og:url" content="https://farmeth.github.io/concepts/webinar-landing/">
+<meta property="og:image" content="https://farmeth.github.io/concepts/webinar-landing/film.jpg">
+<meta property="og:image:width" content="1600"><meta property="og:image:height" content="900">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='13' height='32' rx='3' fill='%230A2A22'/%3E%3Crect x='19' width='13' height='32' rx='3' fill='%23C7361A'/%3E%3C/svg%3E">
+<link rel="preload" href="fonts/golos.woff2" as="font" type="font/woff2" crossorigin>
+<style>
+@font-face{font-family:G;src:url(fonts/golos.woff2) format('woff2');font-weight:400 900;font-display:swap}
+:root{--mint:#B9E6CF;--mint2:#DDF3E7;--ink:#0A2A22;--soft:#2F5147;--cut:#C7361A;--pad:20px;--gap:5px}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth;-webkit-text-size-adjust:100%}
+body{font:400 17px/1.5 G,system-ui,sans-serif;color:var(--ink);background:#fff;overflow-x:hidden}
+.w{max-width:1360px;margin:0 auto;padding-inline:var(--pad)}
+h1,h2{font-weight:900;letter-spacing:-.012em;line-height:1;text-wrap:balance}
+h2{font-size:clamp(38px,5.6vw,80px)}
+h3{font-size:21px;line-height:1.2;font-weight:700;letter-spacing:-.01em}
+.nb{white-space:nowrap}
+a{color:inherit}
+.vh{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}
+[tabindex='-1']:focus{outline:0!important}
+:focus-visible{outline:3px solid var(--ink);outline-offset:3px;border-radius:6px}
+.btn{display:inline-flex;align-items:center;justify-content:center;min-height:58px;padding:10px 30px;border:0;border-radius:10px;background:var(--cut);color:#fff;font:700 19px/1.2 G,sans-serif;text-decoration:none;text-align:center;cursor:pointer;transition:background .15s,transform .1s;-webkit-tap-highlight-color:transparent}
+.btn:hover{background:#A82A11}.btn:active{transform:translateY(2px)}
+
+/* первый экран */
+.hero{background:var(--mint);min-height:100svh;display:flex;flex-direction:column}
+.hero>.w{width:100%;flex:1;display:flex;flex-direction:column}
+.top{display:flex;justify-content:space-between;gap:16px;padding-block:14px;font-size:15px;line-height:1.35}
+.top b{font-weight:700;white-space:nowrap}.top span{text-align:right;max-width:17em}
+h1{font-size:clamp(30px,9.5vw,64px);margin-top:8px;text-wrap:wrap}
+h1 span{display:block}
+.strip{position:relative;display:flex;gap:var(--gap);margin-top:22px;list-style:none}
+.clip{position:relative;flex:1;min-width:0;height:clamp(104px,calc(100svh - 550px),250px);border:0;border-radius:0;background:var(--ink);color:#fff;font:inherit;cursor:pointer;text-align:left;display:flex;flex-direction:column;justify-content:space-between;padding:8px 6px;transition:background .2s,transform .45s cubic-bezier(.2,.8,.2,1),border-radius .3s;-webkit-tap-highlight-color:transparent}
+.clip b{font-size:15px;line-height:1;font-weight:700}
+.clip em{display:none;font-style:normal;font-weight:600;font-size:17px;line-height:1.15}
+.bars{flex:1;display:flex;align-items:center;gap:2px;margin-inline:-6px;padding-inline:1px}
+.bars i{flex:1;background:var(--mint);border-radius:2px}
+.clip:hover{background:#17463A}
+.clip[aria-pressed=true]{background:#fff;color:var(--ink)}.clip[aria-pressed=true] .bars i{background:var(--ink)}
+.js .clip{transform:translateX(var(--dx))}
+.js .clip.cut{transform:none;border-radius:8px}
+.js .clip:focus-visible{outline-offset:2px;z-index:2}
+.knife{position:absolute;top:-12px;bottom:-12px;left:0;width:3px;background:var(--cut);opacity:0;pointer-events:none}
+.knife::before{content:"";position:absolute;top:-2px;left:-6.5px;border:8px solid transparent;border-top:11px solid var(--cut)}
+.say{margin-top:14px;min-height:52px;line-height:1.4}
+.say b{font-weight:700}
+.join{display:grid;gap:14px;margin-top:16px;padding-bottom:26px}
+.join p{max-width:34em;text-wrap:pretty}
+.when strong{display:block;font-size:22px;line-height:1.2;font-weight:800;letter-spacing:-.015em}
+.when small{font-size:15px}
+
+/* для кого */
+.who{padding-block:84px 88px}
+.who p.big{font-size:clamp(30px,4.5vw,64px);line-height:1.1;font-weight:700;letter-spacing:-.03em;max-width:19em;text-wrap:balance}
+.aft{margin-top:44px;font-size:19px}.get{list-style:none;display:grid;gap:22px;margin-top:18px}
+.get li{border-top:3px solid var(--ink);padding-top:14px}
+.get p{margin-top:6px;max-width:28em}
+
+/* программа */
+.prog{background:var(--ink);color:#fff;padding-block:76px 84px}
+.prog :focus-visible{outline-color:#fff}
+.prog .lead{margin-top:16px;max-width:32em;color:#CFE7DC;font-size:18px}
+.track{list-style:none;margin-top:38px;display:grid;gap:6px}
+.track li{position:relative;margin-left:66px;background:var(--mint);color:var(--ink);border-radius:8px;padding:16px 16px 20px;min-height:calc(var(--m)*10px)}
+.track time{position:absolute;left:-66px;top:0;color:#fff;font-weight:700;font-feature-settings:'tnum'}
+.track p{margin-top:6px;line-height:1.42}
+.track .q{background:#fff}.track .bars{display:none}
+.end{margin:6px 0 0;font-weight:700;font-feature-settings:'tnum'}
+
+/* спикер */
+.spk{padding-block:84px;display:grid;gap:34px}
+.frame{border-radius:14px;overflow:hidden}.frame svg{display:block;width:100%;height:auto}
+.spk p{margin-top:18px;max-width:33em;font-size:18px;text-wrap:pretty}
+.spk ul{margin-top:24px;list-style:none;max-width:33em}
+.spk li{padding:13px 0;border-top:1px solid #9DB9AC}.spk li:last-child{border-bottom:1px solid #9DB9AC}
+.spk li b{font-weight:700}
+
+/* вопросы */
+.faq{padding-bottom:92px;display:grid;gap:26px}
+details{border-top:1px solid #9DB9AC}details:last-child{border-bottom:1px solid #9DB9AC}
+summary{list-style:none;cursor:pointer;display:flex;justify-content:space-between;gap:20px;align-items:center;padding:18px 0;font-weight:700;font-size:20px;line-height:1.25}
+summary::-webkit-details-marker{display:none}
+summary::after{content:"";flex:none;width:20px;height:20px;background:linear-gradient(var(--cut) 0 0) center/100% 3px no-repeat,linear-gradient(var(--cut) 0 0) center/3px 100% no-repeat;transition:background-size .2s}
+details[open] summary::after{background-size:100% 3px,3px 0}
+details p{padding:0 40px 20px 0;max-width:38em}
+
+/* запись */
+.sign{background:var(--mint);padding-block:76px 84px}
+.grid{display:grid;gap:34px;margin-top:30px}
+form{display:grid;gap:16px;align-content:start}
+label{font-weight:700}label small{font-weight:400;font-size:15px}
+input{display:block;width:100%;margin-top:6px;height:58px;padding:0 16px;border:2px solid var(--ink);border-radius:10px;background:#fff;color:var(--ink);font:400 18px/1 G,sans-serif}
+input[aria-invalid=true]{border-color:var(--cut)}
+.err{color:#8F230D;font-weight:600;font-size:16px;margin-top:6px}
+.err:empty{display:none}
+.note{font-size:15px;max-width:30em}
+.done{display:none;gap:16px;align-content:start;justify-items:start}
+.done h3{font-size:clamp(28px,3vw,40px);font-weight:800;letter-spacing:-.025em;overflow-wrap:anywhere}
+.done .btn{width:100%}
+.ok form{display:none}.ok .done{display:grid}
+.txt{background:none;border:0;font:600 17px/1.3 G,sans-serif;color:var(--ink);text-decoration:underline;text-underline-offset:4px;cursor:pointer;padding:10px 0}
+.ticket{display:grid;max-width:420px;width:100%}
+.tk{background:#fff;padding:24px 22px 26px;--r:11px;-webkit-mask:radial-gradient(circle at 0 100%,#0000 var(--r),#000 calc(var(--r) + .5px)) left/51% 100% no-repeat,radial-gradient(circle at 100% 100%,#0000 var(--r),#000 calc(var(--r) + .5px)) right/51% 100% no-repeat;mask:radial-gradient(circle at 0 100%,#0000 var(--r),#000 calc(var(--r) + .5px)) left/51% 100% no-repeat,radial-gradient(circle at 100% 100%,#0000 var(--r),#000 calc(var(--r) + .5px)) right/51% 100% no-repeat;border-radius:14px 14px 0 0}
+.tk h3{font-size:27px;font-weight:900;letter-spacing:-.03em;line-height:1.02}
+dl{display:grid;grid-template-columns:1fr 1fr;gap:14px 16px;margin-top:22px}
+dt{font-size:15px;color:var(--soft)}dd{font-weight:700;font-size:19px;line-height:1.2;overflow-wrap:anywhere}
+dl .full{grid-column:1/-1}
+.stub{background:var(--ink);color:#fff;border-radius:0 0 14px 14px;padding:16px 22px;display:flex;align-items:center;gap:16px;position:relative;transition:transform .7s cubic-bezier(.3,1.3,.5,1);--r:11px;-webkit-mask:radial-gradient(circle at 0 0,#0000 var(--r),#000 calc(var(--r) + .5px)) left/51% 100% no-repeat,radial-gradient(circle at 100% 0,#0000 var(--r),#000 calc(var(--r) + .5px)) right/51% 100% no-repeat;mask:radial-gradient(circle at 0 0,#0000 var(--r),#000 calc(var(--r) + .5px)) left/51% 100% no-repeat,radial-gradient(circle at 100% 0,#0000 var(--r),#000 calc(var(--r) + .5px)) right/51% 100% no-repeat}
+.stub::before{content:"";position:absolute;top:-1px;left:16px;right:16px;border-top:2px dashed var(--mint)}
+.stub .bars{height:44px;margin:0;gap:3px}
+.stub b{font-size:17px;line-height:1.2;max-width:7em}
+.ok .stub{transform:translate(8px,16px) rotate(-3deg)}.ok .stub::before{opacity:0}
+
+footer{background:var(--ink);color:#fff;padding-block:26px;font-size:16px}
+footer .w{display:grid;gap:6px}footer a{display:inline-block;padding:3px 0;text-underline-offset:4px}
+footer :focus-visible{outline-color:#fff}
+
+@media(min-width:700px){
+ :root{--pad:40px;--gap:10px}
+ h1{font-size:min(6.95vw,100px)}.top span{max-width:none}
+ .clip{height:auto;aspect-ratio:9/16;padding:12px 10px}
+ .bars{margin-inline:-10px}
+ .clip b{font-size:18px}
+ .say{min-height:30px;font-size:19px}
+ .join{grid-template-columns:1fr auto;align-items:center;column-gap:40px;padding-bottom:36px}
+ .join p{grid-column:1/-1}
+ .get{grid-template-columns:repeat(3,1fr);gap:28px}
+ .spk{grid-template-columns:1fr 1fr;gap:48px;align-items:center}
+ .grid{grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:48px}
+ .ticket{max-width:none}
+ .done .btn{width:auto}
+ footer .w{display:flex;justify-content:space-between}
+}
+@media(min-width:700px) and (max-width:999px){.hero{min-height:0}.join{padding-bottom:64px}.strip{margin-top:32px}}
+@media(min-width:1000px){
+ :root{--gap:14px}
+ .clip{max-height:40svh;min-height:210px;padding:16px 14px}
+ .bars{margin-inline:-14px}.clip b{font-size:20px}.clip em{display:block;min-height:2.3em;display:flex;align-items:flex-end}
+ .join{grid-template-columns:minmax(0,1.3fr) auto auto;column-gap:56px;margin-top:auto;padding-block:24px 44px}.top{padding-block:22px}h1{margin-top:min(3svh,30px)}.strip{margin-top:min(4.5svh,42px)}.say{margin-top:20px}.join p{grid-column:auto;font-size:19px}
+ .track{grid-template-columns:10fr 20fr 20fr 10fr;padding-top:38px}
+ .track li{margin:0;min-height:300px;padding:20px 18px 0;display:flex;flex-direction:column;overflow:visible}
+ .track .bars{display:flex;flex:none;height:84px;margin:auto -18px 14px;gap:3px;padding-inline:3px}.track .bars i{background:var(--ink);flex:1}
+ .track time{left:0;top:-36px;font-size:19px}
+ .end{text-align:right;margin-top:-337px;padding-bottom:308px;font-size:19px}
+ .faq{grid-template-columns:5fr 7fr;gap:60px}
+ .who{padding-block:130px}.prog,.sign{padding-block:110px}.spk{padding-block:130px 110px;gap:80px}
+ .grid{grid-template-columns:5fr 7fr;gap:90px;margin-top:48px}
+ .ticket{grid-template-columns:1fr 176px;align-self:start}
+ .tk{padding:34px 34px 36px;border-radius:16px 0 0 16px;-webkit-mask:radial-gradient(circle at 100% 0,#0000 var(--r),#000 calc(var(--r) + .5px)) top/100% 51% no-repeat,radial-gradient(circle at 100% 100%,#0000 var(--r),#000 calc(var(--r) + .5px)) bottom/100% 51% no-repeat;mask:radial-gradient(circle at 100% 0,#0000 var(--r),#000 calc(var(--r) + .5px)) top/100% 51% no-repeat,radial-gradient(circle at 100% 100%,#0000 var(--r),#000 calc(var(--r) + .5px)) bottom/100% 51% no-repeat}
+ .tk h3{font-size:38px}
+ .stub{border-radius:0 16px 16px 0;flex-direction:column;align-items:stretch;justify-content:space-between;padding:30px 22px;-webkit-mask:radial-gradient(circle at 0 0,#0000 var(--r),#000 calc(var(--r) + .5px)) top/100% 51% no-repeat,radial-gradient(circle at 0 100%,#0000 var(--r),#000 calc(var(--r) + .5px)) bottom/100% 51% no-repeat;mask:radial-gradient(circle at 0 0,#0000 var(--r),#000 calc(var(--r) + .5px)) top/100% 51% no-repeat,radial-gradient(circle at 0 100%,#0000 var(--r),#000 calc(var(--r) + .5px)) bottom/100% 51% no-repeat}
+ .stub::before{top:16px;bottom:16px;left:-1px;right:auto;border:0;border-left:2px dashed var(--mint)}
+ .stub .bars{height:auto;max-height:130px;flex:1}
+ .ok .stub{transform:translate(20px,8px) rotate(4deg)}
+}
+@media(min-width:1000px) and (max-height:760px){h1{font-size:min(6vw,78px)}.clip{min-height:170px}}
+@media(prefers-reduced-motion:reduce){*,*::before,*::after{transition:none!important;animation:none!important}html{scroll-behavior:auto}}
+</style>
+</head>
+<body>
+<script>document.documentElement.classList.add('js')</script>
+<header class="hero"><div class="w">
+ <div class="top"><b>Онлайн-вебинар</b><span>Пример: вебинар и дата условные</span></div>
+ <h1><span>Один доклад.</span> <span>Неделя коротких видео.</span></h1>
+ <div class="strip" id="strip" role="group" aria-label="Семь частей одного доклада, по одной на день недели"></div>
+ <p class="say" id="say" aria-live="polite"></p>
+ <div class="join">
+  <p>За час покажем, как найти в записи сильные места и собрать из них вертикальные ролики с субтитрами.</p>
+  <div class="when"><strong data-date>Четверг</strong><small><span data-time>19:00 по Москве</span>, 60 минут</small></div>
+  <a class="btn" href="#sign">Занять место</a>
+ </div>
+</div></header>
+
+<main>
+<section class="who w" aria-label="Для кого">
+ <p class="big">Для тех, у кого есть запись выступления, но нет сил пересматривать её целиком.</p>
+ <p class="aft">После вебинара у вас останется:</p>
+ <ul class="get">
+  <li><h3>Список фрагментов</h3><p>Отметите в своей записи места, которые можно смотреть отдельно.</p></li>
+  <li><h3>Таблица разметки</h3><p>Минута, фраза, тип фрагмента. Её можно отдать монтажёру.</p></li>
+  <li><h3>Порядок сборки</h3><p>Кадр, первая фраза, субтитры, обложка. Одинаковый для каждого ролика.</p></li>
+ </ul>
+</section>
+
+<section class="prog"><div class="w">
+ <h2>Час по минутам</h2>
+ <p class="lead">Чем больше блок, тем больше на него времени.</p>
+ <ol class="track">
+  <li style="--m:10"><time>19:00</time><h3>Что искать</h3><p>Семь типов фрагментов: от ошибки до вывода.</p></li>
+  <li style="--m:20"><time>19:10</time><h3>Разметка</h3><p>Читаем расшифровку вместо просмотра. Ставим метки и оставляем только то, что понятно без остального доклада.</p></li>
+  <li style="--m:20"><time>19:30</time><h3>Монтаж</h3><p>Ставим спикера в кадр 9:16, начинаем с сильной фразы, добавляем субтитры для тех, кто смотрит без звука.</p></li>
+  <li style="--m:10" class="q"><time>19:50</time><h3>Вопросы</h3><p>Разбираем запись одного из участников.</p></li>
+ </ol>
+ <p class="end">20:00</p>
+</div></section>
+
+<section class="spk w">
+ <div class="frame" aria-hidden="true"><svg viewBox="0 0 320 200"><rect width="320" height="200" fill="#B9E6CF"/><path d="M0 168h320v32H0z" fill="#9DD3B9"/><rect x="26" y="30" width="112" height="70" rx="3" fill="#DDF3E7"/><path d="M40 50h62M40 64h80M40 78h44" stroke="#9DD3B9" stroke-width="6" stroke-linecap="round"/><circle cx="222" cy="66" r="16" fill="#0A2A22"/><path d="M190 168v-46c0-20 13-33 32-33s32 13 32 33v46z" fill="#0A2A22"/><path d="M184 118h76l-7 62h-62z" fill="#2F6B59"/><path fill-rule="evenodd" d="M0 0h320v200H0zM176 18v164h92V18z" fill="#0A2A22" fill-opacity=".34"/><rect x="176" y="18" width="92" height="164" rx="3" fill="none" stroke="#C7361A" stroke-width="3"/><rect x="186" y="144" width="72" height="9" rx="2" fill="#fff"/><rect x="198" y="156" width="48" height="9" rx="2" fill="#fff"/></svg></div>
+ <div><h2>Здесь будет ваш спикер</h2>
+ <p>Человека для примера мы не придумывали. Чтобы гость поверил спикеру, хватит трёх вещей:</p>
+ <ul><li><b>Имя и фото.</b> Живой кадр с выступления лучше студийного.</li><li><b>Одна строка о деле.</b> Чем человек занят сейчас.</li><li><b>Одна работа.</b> Ссылка, которую можно открыть и посмотреть.</li></ul></div>
+</section>
+
+<section class="faq w">
+ <h2>Вопросы</h2>
+ <div>
+  <details open><summary>Будет ли запись?</summary><p>Да. Ссылка придёт всем, кто занял место.</p></details>
+  <details><summary>Нужен ли опыт монтажа?</summary><p>Нет. Начинаем с расшифровки речи, монтаж показываем с первого шага.</p></details>
+  <details><summary>Что подготовить?</summary><p>Запись любого своего выступления. Подойдёт и видеозвонок, на котором вы объясняете тему.</p></details>
+  <details><summary>Сколько стоит участие?</summary><p>Нисколько, вебинар бесплатный. Нужно только занять место.</p></details>
+ </div>
+</section>
+
+<section class="sign" id="sign"><div class="w" id="box">
+ <h2 id="sh">Займите место</h2>
+ <div class="grid">
+  <div>
+   <form id="f" novalidate>
+    <label>Имя<input id="n" name="name" autocomplete="given-name" maxlength="40" aria-describedby="e"></label>
+    <p class="err" id="e" role="alert"></p>
+    <label>Почта <small>(в примере можно не заполнять)</small><input name="email" type="email" autocomplete="email" inputmode="email"></label>
+    <button class="btn">Занять место</button>
+    <p class="note">Это пример: форма ничего не отправляет и не сохраняет.</p>
+   </form>
+   <div class="done" id="done" tabindex="-1">
+    <h3 id="hi"></h3>
+    <p>Добавьте вебинар в календарь. За час до начала придёт напоминание.</p>
+    <button class="btn" id="ics" type="button">Добавить в календарь</button>
+    <a class="txt" id="gc" target="_blank" rel="noopener noreferrer" href="#">Открыть в Google Календаре</a>
+    <p class="note">Это пример: данные никуда не ушли, а событие в календаре можно удалить.</p>
+    <button class="txt" id="again" type="button">Заполнить ещё раз</button>
+   </div>
+  </div>
+  <div class="ticket" aria-label="Билет" role="group">
+   <div class="tk"><h3>Один доклад. Неделя коротких видео.</h3>
+    <dl><div class="full"><dt>Гость</dt><dd id="tn">Ваше имя</dd></div><div><dt>Дата</dt><dd data-short>четверг</dd></div><div><dt>Начало</dt><dd data-time>19:00 по Москве</dd></div><div><dt>Место</dt><dd>у вашего экрана</dd></div><div><dt>Осталось</dt><dd id="left">меньше двух недель</dd></div></dl></div>
+   <div class="stub"><div class="bars" id="sb" aria-hidden="true"></div><b id="st">Вход онлайн</b></div>
+  </div>
+ </div>
+</div></section>
+</main>
+
+<footer><div class="w"><span>Концепт: Tosco · <a href="https://farmeth.github.io/">https://farmeth.github.io/</a></span><span>Вебинар, дата и программа придуманы для примера.</span></div></footer>
+
+<script>
+(()=>{
+const $=s=>document.querySelector(s),all=s=>document.querySelectorAll(s),calm=matchMedia('(prefers-reduced-motion:reduce)').matches;
+const N='\u00a0';
+// семь типов фрагментов
+const P=[['Пн','Ошибка','Мы читали слайды вслух, и зал уснул.'],['Вт','Вопрос из'+N+'зала','А если времени всего пять минут?'],['Ср','История','Накануне у'+N+'меня пропал голос.'],['Чт','Спорная мысль','Хороший доклад можно не'+N+'досматривать.'],['Пт','Совет','Скажите вывод первым, потом объясните.'],['Сб','Сравнение','Доклад как суп: всё решает первая ложка.'],['Вс','Вывод','Одна мысль, одно видео.']];
+const WHEN=['В'+N+'понедельник','Во'+N+'вторник','В'+N+'среду','В'+N+'четверг','В'+N+'пятницу','В'+N+'субботу','В'+N+'воскресенье'];
+const DAY=['Понедельник','Вторник','Среда','Четверг','Пятница','Суббота','Воскресенье'];
+const amp=i=>{const a=Math.abs(Math.sin(i*.37)*Math.sin(i*.113+1)),b=Math.abs(Math.sin(i*2.9));return Math.round(10+78*(.25+.75*a)*(.35+.65*b))};
+const bars=(n,o=0)=>Array.from({length:n},(_,i)=>`<i style="height:${amp(i+o)}%"></i>`).join('');
+const strip=$('#strip'),per=innerWidth<700?7:13;
+strip.innerHTML=P.map((p,i)=>`<button type="button" class="clip" aria-pressed="false" aria-label="${DAY[i]}: ${p[1].toLowerCase()}"><b>${p[0]}</b><span class="bars" aria-hidden="true">${bars(per,i*per)}</span><em>${p[1]}</em></button>`).join('')+'<span class="knife"></span>';
+$('#sb').innerHTML=bars(13,40);
+let o=0;all('.track li').forEach((l,i)=>{const k=[13,27,27,13][i];l.insertAdjacentHTML('beforeend','<div class="bars" aria-hidden="true">'+bars(k,o)+'</div>');o+=k});
+const C=[...all('.clip')],knife=$('.knife');
+const pick=i=>{C.forEach((c,k)=>c.setAttribute('aria-pressed',k===i));$('#say').innerHTML=`<b>${WHEN[i]} выходит ${P[i][1].toLowerCase()}:</b> «${P[i][2].replace(/\.$/,'')}»`+(/\?$/.test(P[i][2])?'':'.')};
+C.forEach((c,i)=>c.onclick=()=>pick(i));pick(0);
+// линия реза идёт по дорожке
+const gap=parseFloat(getComputedStyle(strip).columnGap)||5;
+C.forEach((c,i)=>c.style.setProperty('--dx',(3-i)*gap+'px'));
+const cutAll=()=>C.forEach(c=>c.classList.add('cut'));
+if(calm||!knife.animate)cutAll();else{
+ const W=strip.offsetWidth,T=1700,wait=450;
+ knife.animate([{transform:`translateX(${3*gap}px)`,opacity:1},{transform:`translateX(${W-3*gap}px)`,opacity:1,offset:.96},{transform:`translateX(${W}px)`,opacity:0}],{duration:T,delay:wait,easing:'cubic-bezier(.45,.05,.55,.95)',fill:'backwards'});
+ C.forEach((c,i)=>setTimeout(()=>c.classList.add('cut'),wait+T*(.14+i*.115)));
+}
+// дата: четверг, не раньше чем через неделю, 19:00 по Москве
+const now=new Date(),d=new Date(Date.UTC(now.getUTCFullYear(),now.getUTCMonth(),now.getUTCDate()+7,16));
+while(d.getUTCDay()!==4)d.setUTCDate(d.getUTCDate()+1);
+const end=new Date(+d+36e5),f=o=>new Intl.DateTimeFormat('ru-RU',{timeZone:'Europe/Moscow',...o}).format(d);
+const wd=f({weekday:'long'}),dm=f({day:'numeric',month:'long'}).replace(' ',N);
+all('[data-date]').forEach(e=>e.textContent=wd[0].toUpperCase()+wd.slice(1)+', '+dm);
+all('[data-short]').forEach(e=>e.textContent=dm);
+const loc=d.toLocaleTimeString('ru-RU',{hour:'2-digit',minute:'2-digit'});
+all('[data-time]').forEach(e=>e.textContent='19:00 по'+N+'Москве'+(loc!=='19:00'?', у'+N+'вас '+loc:''));
+const n=Math.ceil((d-now)/864e5),pl=(n%10===1&&n%100!==11)?'день':(n%10>1&&n%10<5&&(n%100<12||n%100>14))?'дня':'дней';
+$('#left').textContent=n+N+pl;
+// билет
+const name=$('#n'),box=$('#box');
+name.oninput=()=>{$('#tn').textContent=name.value.trim()||'Ваше имя';if(name.value.trim()){$('#e').textContent='';name.removeAttribute('aria-invalid')}};
+$('#f').onsubmit=e=>{e.preventDefault();const v=name.value.trim();
+ if(!v){$('#e').textContent='Напишите имя: оно появится на билете.';name.setAttribute('aria-invalid','true');name.focus();return}
+ $('#hi').textContent=v+', билет готов.';$('#st').textContent='Место занято';$('#sh').textContent='Место занято';box.classList.add('ok');
+ $('#done').focus({preventScroll:true});box.scrollIntoView({behavior:calm?'auto':'smooth',block:'start'})};
+$('#again').onclick=()=>{box.classList.remove('ok');$('#st').textContent='Вход онлайн';$('#sh').textContent='Займите место';name.focus()};
+// календарь
+const z=x=>x.toISOString().replace(/[-:]|\.\d+/g,''),title='Вебинар (пример): Один доклад. Неделя коротких видео',
+ about='Событие из концепта страницы. Настоящего вебинара нет, событие можно удалить.',url='https://farmeth.github.io/concepts/webinar-landing/';
+$('#gc').href='https://calendar.google.com/calendar/render?'+new URLSearchParams({action:'TEMPLATE',text:title,dates:z(d)+'/'+z(end),details:about+'\n'+url});
+const fold=l=>{const enc=new TextEncoder();let out='',len=0;for(const ch of l){const b=enc.encode(ch).length;if(len+b>73){out+='\r\n ';len=1}out+=ch;len+=b}return out};
+$('#ics').onclick=()=>{
+ const esc=s=>s.replace(/([,;\\])/g,'\\$1');
+ const t=['BEGIN:VCALENDAR','VERSION:2.0','PRODID:-//Tosco//Webinar concept//RU','CALSCALE:GREGORIAN','METHOD:PUBLISH','BEGIN:VEVENT','UID:'+z(d)+'-webinar-concept@farmeth.github.io','DTSTAMP:'+z(new Date()),'DTSTART:'+z(d),'DTEND:'+z(end),'SUMMARY:'+esc(title),'DESCRIPTION:'+esc(about),'URL:'+url,'BEGIN:VALARM','ACTION:DISPLAY','DESCRIPTION:'+esc(title),'TRIGGER:-PT1H','END:VALARM','END:VEVENT','END:VCALENDAR',''].map(fold).join('\r\n');
+ const a=document.createElement('a');a.href=URL.createObjectURL(new Blob([t],{type:'text/calendar;charset=utf-8'}));a.download='vebinar.ics';document.body.append(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(a.href),9e3)};
+})();
+</script>
+</body>
+</html>
