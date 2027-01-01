@@ -1,0 +1,2 @@
+// unpacks the OFL font Berkshire Swash to TTF so the sign letters can be extruded
+import { createRequire } from 'module'; import fs from 'fs'; const rq = createRequire((process.env.NM || process.cwd() + '/node_modules') + '/'); const b = await rq('wawoff2').decompress(fs.readFileSync(rq.resolve('@fontsource/berkshire-swash/files/berkshire-swash-latin-400-normal.woff2'))); fs.writeFileSync('font.gen.js', `export const FONT_TTF="${Buffer.from(b).toString('base64')}";`);
