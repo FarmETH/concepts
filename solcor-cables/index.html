@@ -1,0 +1,121 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="robots" content="noindex"><title>No cable, no sound: a film for Solcor Cables | concept by Tosco</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@600;800&family=Barlow:wght@400;600&display=swap">
+<style>
+@font-face{font-family:Caveat;src:url(../kit/caveat.ttf);font-display:swap}
+:root{--bg:#e6c46a;--ink:#2b1009;--cab:#d62828;--ask-ink:var(--ink);--ask-hot:var(--ink);--ask-on:var(--bg)}
+:where(*){box-sizing:border-box}:where(body,h1,h2,p,input,button){margin:0}
+html{background:var(--bg);transition:background .5s}
+body{color:var(--ink);font:400 18px/1.5 Barlow,system-ui,sans-serif;transition:color .5s;overflow-x:hidden}
+:where(button,input){font:inherit;color:inherit}
+:focus-visible{outline:3px solid var(--ink);outline-offset:4px}
+.stage{position:relative;display:grid;grid-template-columns:minmax(0,1fr) clamp(360px,31vw,520px);min-height:max(100svh,700px)}
+.left{padding:clamp(18px,3.4vh,40px) clamp(20px,3.2vw,56px) 34px;display:flex;flex-direction:column;justify-content:center;gap:clamp(12px,2vh,22px)}
+h1{font:800 clamp(70px,min(9.2vw,16vh),168px)/.84 'Barlow Condensed',sans-serif;letter-spacing:-.025em}
+.say{max-width:74ch;font-size:clamp(17px,1.3vw,20px);text-wrap:balance}
+.amp{--w:min(100%,calc((100svh - 466px)*1.7778 + 44px));width:max(var(--w),min(100%,560px));background:#3a1533;border-radius:26px 26px 18px 18px;padding:0 0 16px;margin-top:16px;position:relative;box-shadow:inset 0 0 0 4px #fff3c4,inset 0 0 0 9px #3a1533,0 18px 0 -6px rgba(30,5,20,.28)}
+.amp:before{content:"";position:absolute;left:50%;top:-17px;width:190px;height:26px;translate:-50% 0;border:9px solid #3a1533;border-bottom:0;border-radius:18px 18px 0 0;filter:drop-shadow(0 -2px 0 #fff3c4) drop-shadow(2px 0 0 #fff3c4) drop-shadow(-2px 0 0 #fff3c4);z-index:-1}.amp{isolation:isolate}
+.panel{margin:0 9px;padding:12px 22px 10px;display:flex;align-items:center;gap:clamp(12px,2vw,30px);background:#ffd98a;color:#2b1009;border-radius:17px 17px 0 0;border-bottom:5px solid #1f0a1b}
+.ctl{display:grid;justify-items:center;gap:3px;font:600 16px/1.1 'Barlow Condensed',sans-serif}
+.knob{width:50px;height:50px;border-radius:50%;background:#2b1009;position:relative;cursor:ns-resize;touch-action:none;rotate:var(--a,0deg);box-shadow:0 0 0 4px #b9853a}
+.knob:after{content:"";position:absolute;left:50%;top:5px;width:5px;height:17px;border-radius:3px;background:#fff3c4;translate:-50% 0}
+.sw{border:0;background:#2b1009;width:36px;height:50px;border-radius:9px;position:relative;cursor:pointer}
+.sw:after{content:"";position:absolute;left:5px;right:5px;height:21px;top:24px;border-radius:5px;background:#fff3c4;transition:top .12s}
+.sw[aria-pressed=true]:after{top:5px}
+.vu{width:104px;height:54px;background:#fff6dd;border:4px solid #2b1009;border-radius:9px;overflow:hidden}
+.vu svg{display:block;width:100%;height:100%}
+.in{margin-left:auto}
+.jack{width:50px;height:50px;border-radius:50%;background:radial-gradient(circle,#0d0408 0 11px,#e9e4da 12px 17px,#8d8578 18px 20px,#d9d2c4 21px);transition:box-shadow .2s}
+.near .jack{box-shadow:0 0 0 9px var(--cab)}
+.cloth{margin:0 9px;padding:14px 14px 0;background:#8a4a3a;background-image:repeating-linear-gradient(45deg,#0002 0 3px,#0000 3px 7px),repeating-linear-gradient(-45deg,#fff2 0 2px,#0000 2px 7px)}
+video{display:block;width:100%;height:auto;aspect-ratio:16/9;border-radius:10px;background:#f1e7cf;cursor:pointer;box-shadow:0 0 0 5px #1f0a1b}
+.wave{position:relative;height:50px;margin:0 9px;padding:6px 14px;background:#8a4a3a;background-image:repeating-linear-gradient(45deg,#0002 0 3px,#0000 3px 7px),repeating-linear-gradient(-45deg,#fff2 0 2px,#0000 2px 7px);border-radius:0 0 11px 11px}
+.wave canvas{display:block;width:100%;height:100%;background:#1f0a1b;border-radius:8px}
+.wave input{position:absolute;inset:6px 14px;width:calc(100% - 28px);height:38px;opacity:0;cursor:ew-resize;margin:0}
+.wave:focus-within canvas{outline:3px solid #fff3c4}
+.wall{position:relative;background:#f7ecff;background-image:radial-gradient(circle,#c9addb 0 3.4px,#0000 3.8px);background-size:30px 30px;background-position:15px 15px;border-left:10px solid #3a1533;color:#3a1533}
+.rail{position:absolute;left:5%;right:5%;top:88px;height:14px;border-radius:7px;background:#3a1533}
+.tag{position:absolute;top:72px;translate:-50% 0;font:600 19px/1 'Barlow Condensed',sans-serif;width:min-content;min-width:58px;text-align:center;background:#fff;border-radius:5px;padding:5px 8px 6px;translate:-50% -100%}
+.note{position:absolute;left:7%;right:5%;bottom:5%;height:84px}
+.hand{font:400 clamp(46px,4.2vw,66px)/1 Caveat,cursive;color:#3a1533}
+#cv{position:absolute;inset:0;width:100%;height:100%;pointer-events:none;z-index:3}
+.plug{position:absolute;left:0;top:0;width:64px;height:84px;margin:-42px 0 0 -32px;padding:0;z-index:4;border:0;background:none;border-radius:16px;cursor:grab;touch-action:none}
+.plug:active{cursor:grabbing}
+.more{padding:clamp(40px,7vh,84px) clamp(20px,3.2vw,56px) 60px;display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.3fr);gap:40px 6vw;border-top:10px solid #3a1533}
+.more h2{font:800 clamp(40px,4.4vw,72px)/.92 'Barlow Condensed',sans-serif;letter-spacing:-.015em;margin:0 0 16px;text-wrap:balance}
+.more p{max-width:52ch;text-wrap:pretty}
+footer{padding:0 clamp(20px,3.2vw,56px) 34px;font-size:16px}a{color:inherit;text-underline-offset:4px}
+@media(max-width:900px){
+.stage{grid-template-columns:minmax(0,1fr);min-height:0}.left{padding:20px 14px 24px;justify-content:start;gap:14px}
+h1{font-size:clamp(70px,22vw,150px)}.say{font-size:17px}.amp{width:100%;margin-top:14px;border-radius:20px 20px 14px 14px}.panel{padding:10px 12px 8px;gap:13px;border-radius:12px 12px 0 0}.cloth{padding:10px 10px 0}.wave{padding:6px 10px}.wave input{inset:6px 10px;width:calc(100% - 20px)}.vu{width:84px;height:46px}.knob,.jack{width:44px;height:44px}.sw{height:44px}
+.wall{height:452px;border-left:0;border-top:10px solid #3a1533}.rail{top:76px}.tag{top:64px;font-size:16px;padding:4px 5px;min-width:50px}.amp{display:flex;flex-direction:column;padding:10px 0 0}.panel{order:3;border-radius:0 0 11px 11px;border-bottom:0;border-top:5px solid #1f0a1b;margin-bottom:9px}.cloth{border-radius:11px 11px 0 0}.wave{border-radius:0}.in{flex-direction:column-reverse;display:flex;align-items:center}.note{bottom:10px;height:52px}.hand{font-size:40px}
+.more{grid-template-columns:minmax(0,1fr);padding:40px 18px}footer{padding:0 18px 30px}}
+@media(prefers-reduced-motion:reduce){*{transition:none!important}}
+#ask{scroll-margin-top:30px}#ask .ask-opts{margin:24px 0 26px}#ask .ask-own,#ask .ask-mail{margin-top:22px}#ask .ask-send{margin-top:28px;color:var(--ask-on)}#ask .ask-o[aria-pressed=true]{color:var(--ask-on)}#ask .ask-note{margin-top:14px}#ask .ask-next{margin-top:14px}#ask .ask-o,#ask .ask-send,#ask .ask-next a{border-radius:10px;font-weight:600}#ask .ask-send{font-size:20px;padding:13px 26px}#ask input:focus-visible{outline-offset:2px}
+</style></head><body>
+<main><section class="stage" id="stage">
+<div class="left"><h1>No cable, no&nbsp;sound.</h1>
+<p class="say">A 14 second film for the Solcor booth at The 2027 NAMM Show. It plays silent until you plug in. Drag a cable from the wall to the input, or just click one.</p>
+<div class="amp"><div class="panel">
+<div class="ctl"><button class="sw" id="play" aria-pressed="false" aria-label="Play the film"></button><span>Play</span></div>
+<div class="ctl"><div class="knob" id="vol" role="slider" tabindex="0" aria-label="Volume" aria-valuemin="0" aria-valuemax="10" aria-valuenow="8"></div><span>Volume</span></div>
+<div class="ctl"><div class="vu" aria-hidden="true"><svg viewBox="0 0 100 50"><path d="M12 40A46 46 0 0 1 72 15" fill="none" stroke="#2b1009" stroke-width="3"/><path d="M72 15A46 46 0 0 1 88 40" fill="none" stroke="#d62828" stroke-width="6"/><path id="nd" d="M50 62V18" stroke="#2b1009" stroke-width="2.6" stroke-linecap="round"/></svg></div><span>Level</span></div>
+<div class="ctl in" id="in"><div class="jack" id="jack"></div><span>Input</span></div></div>
+<div class="cloth"><video id="v" playsinline muted loop preload="auto" poster="film.jpg" src="film.mp4" aria-label="Film: a red coiled guitar cable stretches across the screen and snaps back on the beat, then red, orange, teal, purple and pink cables do the same one after another"></video></div>
+<div class="wave"><canvas id="wv"></canvas><input type="range" id="pos" min="0" max="13.9" step="0.05" value="0" aria-label="Position in the film, in seconds"></div></div></div>
+<div class="wall" id="wall"><div class="rail"></div><div class="note hand" id="hand" aria-live="polite"></div></div>
+<canvas id="cv" aria-hidden="true"></canvas></section>
+<section class="more"><div><h2>Stretch it.<br>It&nbsp;comes&nbsp;back.</h2><p>Your own line is the whole film. A Fire Red coil gets pulled across the screen, snaps back on the drop, and then five of your colors do it like a strum. The cables are drawn in 3D from scratch, so the plugs differ from your real ones.</p></div>
+<div id="ask" data-page="solcor" data-name="Solcor" data-options="Show a guitar plugged in|Match your real plugs|Make it loop for the booth screen|Cut a vertical one for Reels"></div></section></main>
+<footer>Concept sample by Tosco. Not an official Solcor Cables video. More work: <a href="https://farmeth.github.io/">https://farmeth.github.io/</a></footer>
+<script src="../kit/tegaki.js"></script>
+<script>
+(()=>{const $=i=>document.getElementById(i),v=$('v'),stage=$('stage'),wall=$('wall'),cv=$('cv'),c=cv.getContext('2d'),root=document.documentElement,calm=matchMedia('(prefers-reduced-motion:reduce)').matches,D=13.9333;
+const ENV=[...'KEEEKFICP<B>FAEB?AABB@=<:1Q532M8JDCDUJGHR59ECC?BB@A@C@A=@;OBAAFCVXLENPGIRGEEPJJIGDEDC>71>CQC?6VFRLHD[OFISG:JLKIJOFJKROE8FBTOLFJBROKINPKNSNFJMKHNG@@?A<45F;LKA;MQOQJCXWKJQN9HFQHGGB>@NQD@E@HSJFC@JQB?>C=;CC5635210'].map(k=>(k.charCodeAt(0)-48)/43),env=t=>ENV[Math.min(ENV.length-1,Math.floor(t*15))]||0;
+// name, cable, its dark side, page colour and ink while it is plugged in
+const SET=[['Fire Red','#d62828','#8c1220','#ffb3c7','#4a0a12'],['Orange','#f77f00','#a84a00','#0f5f66','#fff0d6'],['Sky Teal','#2ec4b6','#137a78','#ffd84d','#0b3638'],['Prince’s Purple','#7b2cbf','#471380','#ffa94d','#2f0a4d'],['Pink Glam','#ff5fa2','#b82a68','#3b1466','#ffe6f1']];
+let W,H,jack={x:0,y:0},inn=-1,drag=-1,off={x:0,y:0},small=false,moved=0;
+const K=SET.map((s,i)=>{const t=document.createElement('span');t.className='tag';t.textContent=s[0];wall.append(t);const b=document.createElement('button');b.className='plug';b.setAttribute('aria-pressed','false');b.setAttribute('aria-label','Plug in the '+s[0]+' cable');stage.append(b);return{i,s,t,b,px:0,py:0,x:0,y:0,vx:0,vy:0,cx:0,cy:0,ux:0,uy:0,len:0}});
+function lay(first){const r=stage.getBoundingClientRect(),w=wall.getBoundingClientRect(),j=$('jack').getBoundingClientRect();W=r.width;H=r.height;small=innerWidth<=900;const q=Math.min(2,devicePixelRatio||1);cv.width=W*q;cv.height=H*q;c.setTransform(q,0,0,q,0,0);jack={x:j.left+j.width/2-r.left,y:j.top+j.height/2-r.top};
+K.forEach((k,i)=>{k.px=w.left-r.left+w.width*(.115+i*.1925);k.py=w.top-r.top+(small?83:95);k.len=small?[196,222,186,232,204][i]:H*[.5,.58,.44,.62,.53][i];k.t.style.left=(k.px-(w.left-r.left)-(small?0:10))+'px';
+if(first||calm){const e=goal(k);k.x=e.x;k.y=e.y;const m=mid(k);k.cx=m.x;k.cy=m.y;k.vx=k.vy=k.ux=k.uy=0}});wave();draw()}
+const goal=k=>k.i===inn?{x:jack.x,y:jack.y}:{x:k.px,y:k.py+k.len};
+function mid(k){const d=Math.hypot(k.x-k.px,k.y-k.py),sag=k.i===inn?Math.max(26,(small?70:150)-d*.09):0;return{x:(k.x+k.px)/2,y:(k.y+k.py)/2+sag}}
+// the coil: a helix seen from the side, laid along a curve between peg and plug
+function cable(k){const a={x:k.px,y:k.py},m={x:2*k.cx-(k.px+k.x)/2,y:2*k.cy-(k.py+k.y)/2};let ang=Math.atan2(k.y-m.y,k.x-m.x);if(k.i===inn)ang=-Math.PI/2*0+Math.PI*(small?-.5:1)*1;const pl=small?46:60,e={x:k.x-Math.cos(ang)*pl*(k.i===inn?.62:.5),y:k.y-Math.sin(ang)*pl*(k.i===inn?.62:.5)};
+const P=u=>{const q=1-u;return[q*q*a.x+2*q*u*m.x+u*u*e.x,q*q*a.y+2*q*u*m.y+u*u*e.y]},T=u=>{const x=2*(1-u)*(m.x-a.x)+2*u*(e.x-m.x),y=2*(1-u)*(m.y-a.y)+2*u*(e.y-m.y),l=Math.hypot(x,y)||1;return[x/l,y/l]};
+const N=small?13:22,L=Math.hypot(e.x-a.x,e.y-a.y),R=(small?14:19)*Math.max(.62,Math.min(1,1.12-L/2600)),th=small?6.4:8.4,A=.1,B=.9,pt=h=>{const u=A+(B-A)*h/(2*Math.PI*N),p=P(u),t=T(u),s=Math.min(1,h/2,(2*Math.PI*N-h)/2);const co=-Math.cos(h)*R*s,si=Math.sin(h)*R*.34*s;return[p[0]-t[1]*co+t[0]*si,p[1]+t[0]*co+t[1]*si]};
+const st=(pts,w,col)=>{c.beginPath();pts.forEach((p,i)=>i?c.lineTo(p[0],p[1]):c.moveTo(p[0],p[1]));c.lineWidth=w;c.strokeStyle=col;c.stroke()};
+const seg=(f,t,n)=>Array.from({length:n+1},(_,i)=>pt(f+(t-f)*i/n)),lead=(f,t)=>Array.from({length:7},(_,i)=>P(f+(t-f)*i/6)),ink='#2b0a1c';c.lineCap='round';c.lineJoin='round';
+for(const l of[lead(0,A),lead(B,1)]){st(l,th+4,ink);st(l,th,k.s[1])}
+for(let n=0;n<N;n++){const b=seg(2*Math.PI*n+Math.PI,2*Math.PI*(n+1),9);st(b,th+4,ink);st(b,th,k.s[2])}
+for(let n=0;n<N;n++){const f=seg(2*Math.PI*n,2*Math.PI*n+Math.PI,10);st(f,th+4,ink);st(f,th,k.s[1]);st(f.slice(3,7).map(p=>[p[0]-1.4,p[1]-1.4]),th*.24,'#ffffffb0')}
+// peg and plug
+c.fillStyle=ink;c.beginPath();c.arc(a.x,a.y,small?8:10,0,7);c.fill();c.fillStyle='#fff3c4';c.beginPath();c.arc(a.x,a.y,small?4:5,0,7);c.fill();
+c.save();c.translate(e.x,e.y);c.rotate(ang);const z=small?.78:1,box=(x,w,h,f,r)=>{c.beginPath();c.roundRect(x*z,-h*z/2,w*z,h*z,r);c.fillStyle=f;c.fill();c.lineWidth=2.4;c.strokeStyle=ink;c.stroke()};if(k.i!==inn){box(44,34,8,'#f2c14e',3);c.fillStyle=ink;c.fillRect(66*z,-4*z,3*z,8*z)}box(-6,16,15,'#2b0a1c',4);box(6,40,22,'#e8e6e3',5);c.fillStyle='#9a96a0';for(let i=0;i<4;i++)c.fillRect((17+i*6)*z,-7*z,2.4*z,14*z);c.restore()}
+function draw(){c.clearRect(0,0,W,H);K.forEach(k=>{if(k.i!==drag&&k.i!==inn)cable(k)});[inn,drag].forEach((n,i)=>{if(n>=0&&!(i&&n===inn))cable(K[n])});K.forEach(k=>{k.b.style.transform=`translate(${k.x}px,${k.y}px)`})}
+let last=performance.now(),acc=0,needle=-44;
+function step(h){K.forEach(k=>{if(k.i!==drag){const g=goal(k),s=k.i===inn?900:240,d=k.i===inn?48:9;k.vx+=((g.x-k.x)*s-k.vx*d)*h;k.vy+=((g.y-k.y)*s-k.vy*d)*h;k.x+=k.vx*h;k.y+=k.vy*h}
+const m=mid(k),push=k.i===inn&&!v.paused?env(v.currentTime)*-2600*(Math.sin(v.currentTime*Math.PI*2*112/60)>.55?1:0):0;k.ux+=((m.x-k.cx)*210-k.ux*6.5)*h;k.uy+=((m.y-k.cy)*210+push-k.uy*6.5)*h;k.cx+=k.ux*h;k.cy+=k.uy*h})}
+let vis=true;new IntersectionObserver(a=>{vis=a[0].isIntersecting}).observe(stage);
+function loop(now){acc+=Math.min(.05,(now-last)/1000);last=now;if(vis){if(calm)K.forEach(k=>{if(k.i!==drag){const g=goal(k);k.x=g.x;k.y=g.y}const m=mid(k);k.cx=m.x;k.cy=m.y});else while(acc>1/240){step(1/240);acc-=1/240}draw();const lv=inn>=0&&!v.paused?env(v.currentTime)*v.volume:0;needle+=((-44+lv*84)-needle)*.28;$('nd').setAttribute('transform',`rotate(${needle.toFixed(1)} 50 62)`);if(!v.paused)wave()}else acc=0;requestAnimationFrame(loop)}
+const wv=$('wv'),g=wv.getContext('2d');function wave(){const q=Math.min(2,devicePixelRatio||1),w=wv.clientWidth,h=wv.clientHeight;if(wv.width!==Math.round(w*q)){wv.width=Math.round(w*q);wv.height=Math.round(h*q)}g.setTransform(q,0,0,q,0,0);g.clearRect(0,0,w,h);const n=Math.floor(w/6),k=v.currentTime/D;for(let i=0;i<n;i++){const e=env(i/n*D),y=Math.max(3,e*(h-10));g.fillStyle=i/n<=k?(inn>=0?SET[inn][1]:'#fff3c4'):'#7d5470';g.fillRect(8+i*(w-16)/n,(h-y)/2,3.4,y)}$('pos').value=v.currentTime}
+// handwriting
+let pen=0;function say(t){const el=$('hand'),id=++pen;el.textContent='';if(!window.Tg||calm){el.textContent=t;return}const b=document.createElement('div');el.append(b);const U=x=>({mode:'controlled',value:x,unit:'progress'}),e=new Tg.TegakiEngine(b,{text:t,font:Tg.font,time:U(0)}),t0=performance.now(),l=t.length*42;(function f(){if(id!==pen){try{e.destroy()}catch(x){}return}const p=Math.min(1,(performance.now()-t0)/l);e.update({time:U(p)});if(p<1)requestAnimationFrame(f)})()}
+// small plug click, made here
+let ac;function pop(up){try{ac=ac||new(window.AudioContext||webkitAudioContext)();ac.resume();const t=ac.currentTime,o=ac.createOscillator(),a=ac.createGain();o.type='triangle';o.frequency.setValueAtTime(up?170:110,t);o.frequency.exponentialRampToValueAtTime(up?60:190,t+.07);a.gain.setValueAtTime(.35,t);a.gain.exponentialRampToValueAtTime(.001,t+.13);o.connect(a).connect(ac.destination);o.start(t);o.stop(t+.14)}catch(e){}}
+function paint(){const s=inn>=0?SET[inn]:null;root.style.setProperty('--bg',s?s[3]:'#e6c46a');root.style.setProperty('--ink',s?s[4]:'#2b1009');root.style.setProperty('--cab',s?s[1]:'#d62828');K.forEach(k=>{k.b.setAttribute('aria-pressed',k.i===inn);k.b.setAttribute('aria-label',(k.i===inn?'Unplug the ':'Plug in the ')+k.s[0]+' cable')})}
+function plug(i){inn=i;pop(1);v.muted=false;v.currentTime=0;v.play().catch(()=>{v.muted=true;v.play().catch(()=>{})});paint();say(['Now you hear it.','Loud and orange.','Teal it is.','Good pick.','Pink wins.'][i]);}
+function pull(){const k=K[inn];inn=-1;if(k){k.ux+=500;k.uy+=300}pop(0);v.muted=true;paint();say('And it comes back.')}
+K.forEach(k=>{const b=k.b,at=e=>{const r=stage.getBoundingClientRect();return{x:e.clientX-r.left,y:e.clientY-r.top}};
+b.addEventListener('pointerdown',e=>{if(e.button)return;const p=at(e);b.setPointerCapture(e.pointerId);moved=0;k.sx=p.x;k.sy=p.y;off={x:k.x-p.x,y:k.y-p.y};k.was=k.i===inn;drag=k.i});
+b.addEventListener('pointermove',e=>{if(drag!==k.i)return;const p=at(e);moved=Math.max(moved,Math.hypot(p.x-k.sx,p.y-k.sy));if(moved<6)return;k.x=p.x+off.x;k.y=p.y+off.y;k.vx=k.vy=0;const d=Math.hypot(k.x-jack.x,k.y-jack.y);if(k.was&&inn===k.i&&d>70)pull();$('in').classList.toggle('near',d<110)});
+const up=()=>{if(drag!==k.i)return;drag=-1;$('in').classList.remove('near');if(moved<6)return;const d=Math.hypot(k.x-jack.x,k.y-jack.y);if(d<110){if(inn!==k.i)plug(k.i)}else if(!k.was)say('Almost. Aim for the input.')};
+b.addEventListener('pointerup',up);b.addEventListener('pointercancel',up);b.addEventListener('click',()=>{if(moved>=6){moved=0;return}inn===k.i?pull():plug(k.i)})});
+const lab=()=>{$('play').setAttribute('aria-pressed',!v.paused)};$('play').onclick=v.onclick=()=>v.paused?v.play():v.pause();['play','pause'].forEach(n=>v.addEventListener(n,lab));v.addEventListener('seeked',wave);
+$('pos').oninput=e=>{v.currentTime=+e.target.value;wave()};
+const kn=$('vol');let vol=8;const setv=n=>{vol=Math.max(0,Math.min(10,n));v.volume=vol/10;kn.style.setProperty('--a',(-140+vol*28)+'deg');kn.setAttribute('aria-valuenow',Math.round(vol))};setv(8);let ky=null;
+kn.addEventListener('pointerdown',e=>{ky=[e.clientY-e.clientX,vol];kn.setPointerCapture(e.pointerId)});kn.addEventListener('pointermove',e=>{if(ky)setv(ky[1]+(ky[0]-(e.clientY-e.clientX))/14)});['pointerup','pointercancel'].forEach(n=>kn.addEventListener(n,()=>ky=null));
+kn.addEventListener('keydown',e=>{const s={ArrowUp:1,ArrowRight:1,ArrowDown:-1,ArrowLeft:-1}[e.key];if(s){e.preventDefault();setv(vol+s)}});
+window.SOL={plug,pull,K,set drag(i){drag=i},jack:()=>jack};
+if(!calm)v.play().catch(()=>{});lab();lay(true);addEventListener('resize',()=>lay(true));if(document.fonts)document.fonts.ready.then(()=>lay(true));addEventListener('load',()=>lay(true));new ResizeObserver(()=>lay(false)).observe(stage);say('Pull one over.');requestAnimationFrame(loop)})();
+</script><script src="../kit/ask.js"></script></body></html>
