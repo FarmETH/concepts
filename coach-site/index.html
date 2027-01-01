@@ -1,0 +1,433 @@
+<!doctype html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex">
+<title>Тихие вопросы: психологические консультации и коучинг | концепт Tosco</title>
+<meta name="description" content="Концепт одностраничного сайта для вымышленной психологической практики. Запутанная нить распрямляется, пока вы читаете.">
+<meta name="theme-color" content="#DCE6F0">
+<meta property="og:image" content="film.jpg">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Cpath d='M3 24h9c12 0 11-17 3-17s-8 17 5 17h9' fill='none' stroke='%23DB4325' stroke-width='3.4' stroke-linecap='round'/%3E%3C/svg%3E">
+<link rel="preload" href="fonts/literata-cyrillic-opsz-normal.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="fonts/golos-text-cyrillic-wght-normal.woff2" as="font" type="font/woff2" crossorigin>
+<style>
+@font-face{font-family:Literata;src:url(fonts/literata-cyrillic-opsz-normal.woff2) format("woff2");font-weight:200 900;font-display:swap;unicode-range:U+0301,U+0400-045F,U+0490-0491,U+04B0-04B1,U+2116}
+@font-face{font-family:Literata;src:url(fonts/literata-latin-opsz-normal.woff2) format("woff2");font-weight:200 900;font-display:swap;unicode-range:U+0000-00FF,U+2000-206F}
+@font-face{font-family:Golos;src:url(fonts/golos-text-cyrillic-wght-normal.woff2) format("woff2");font-weight:400 900;font-display:swap;unicode-range:U+0301,U+0400-045F,U+0490-0491,U+04B0-04B1,U+2116}
+@font-face{font-family:Golos;src:url(fonts/golos-text-latin-wght-normal.woff2) format("woff2");font-weight:400 900;font-display:swap;unicode-range:U+0000-00FF,U+2000-206F}
+
+:root{
+  --ground:#dce6f0; --ink:#20233f; --soft:#4b4f6e; --thread:#db4325; --error:#a92a12;
+  --edge:clamp(24px,6vw,104px);
+  --gutter:30vw;              /* полоса справа, которая принадлежит нити */
+  --serif:Literata,Georgia,"Times New Roman",serif;
+  --sans:Golos,system-ui,-apple-system,"Segoe UI",sans-serif;
+}
+*{box-sizing:border-box;margin:0}
+html{background:var(--ground);color:var(--ink);scroll-behavior:smooth;-webkit-text-size-adjust:100%}
+body{font:400 18px/1.6 var(--sans);overflow-x:clip;-webkit-font-smoothing:antialiased}
+h1,h2,h3,.big{font-family:var(--serif);font-optical-sizing:auto;font-weight:380;text-wrap:balance}
+p{text-wrap:pretty}
+a{color:inherit;text-underline-offset:.28em;text-decoration-thickness:1px}
+a:hover{text-decoration-thickness:2px}
+:focus-visible{outline:3px solid var(--ink);outline-offset:6px;border-radius:3px}
+#thread{position:fixed;inset:0;width:100%;height:100vh;height:100lvh;pointer-events:none;z-index:0}
+header,main,footer{position:relative;z-index:1}
+.skip{position:absolute;left:var(--edge);top:-80px;background:var(--ink);color:#fff;padding:10px 18px;z-index:3}
+.skip:focus{top:12px}
+
+header{position:absolute;inset:0 0 auto;display:flex;align-items:baseline;gap:clamp(28px,4vw,64px);padding:30px calc(var(--gutter) + 12px) 0 var(--edge)}
+.name{font:500 22px/1.2 var(--serif);text-decoration:none;white-space:nowrap}
+nav{display:flex;gap:clamp(20px,2.2vw,34px);font-size:16px;white-space:nowrap}
+nav a{text-decoration-color:transparent}
+nav a:hover{text-decoration-color:currentColor}
+
+.hero{min-height:100svh;display:flex;flex-direction:column;justify-content:center;padding:112px var(--edge) 64px}
+h1{font-size:clamp(42px,6.1vw,104px);line-height:1.04;letter-spacing:-.025em;width:min(56vw,10.2em)}
+.hero p{margin-top:clamp(22px,2.6vw,36px);max-width:31em;width:46vw;font-size:clamp(18px,1.35vw,21px);color:var(--soft)}
+.hero .go{margin-top:clamp(26px,2.6vw,38px);align-self:flex-start;font-weight:560;font-size:19px;padding:6px 0}
+
+section{padding:clamp(88px,10vw,156px) calc(var(--gutter) + 12px) 0 var(--edge)}
+h2{font-size:clamp(34px,4vw,62px);line-height:1.1;letter-spacing:-.02em}
+
+.knots{list-style:none;padding:0;margin-top:clamp(40px,4.6vw,72px);display:grid;gap:clamp(40px,4.4vw,68px)}
+.knots li{transform-origin:0 60%}
+.knots .big{font-size:clamp(25px,2.5vw,38px);line-height:1.22;letter-spacing:-.012em}
+.knots p:last-child{margin-top:12px;color:var(--soft);max-width:33em}
+
+#s1{padding-top:clamp(32px,4vw,60px)}
+.steps{margin-top:clamp(36px,4vw,60px)}
+.steps div{display:grid;grid-template-columns:minmax(8.5em,1fr) 2.3fr;gap:12px clamp(24px,3vw,48px);padding:28px 0;border-top:1px solid color-mix(in srgb,var(--ink) 26%,transparent)}
+.steps dt{font:420 25px/1.3 var(--serif)}
+.steps dd{margin:0;max-width:34em}
+.care{margin-top:14px;padding-top:28px;border-top:1px solid color-mix(in srgb,var(--ink) 26%,transparent);color:var(--soft);max-width:none;font-size:17px}
+
+.price .big{margin-top:clamp(18px,2vw,30px);font-size:clamp(46px,7.6vw,128px);line-height:1;letter-spacing:-.035em;font-weight:330}
+.price h2{font-size:clamp(26px,2.2vw,34px);letter-spacing:-.01em}
+.price p:last-child{margin-top:clamp(26px,2.8vw,40px);max-width:33em;font-size:clamp(18px,1.35vw,20px)}
+
+.book{padding-bottom:clamp(90px,9vw,130px)}
+.book .lead{margin-top:18px;color:var(--soft);max-width:33em}
+form{margin-top:clamp(34px,3.4vw,52px);max-width:720px;display:grid;grid-template-columns:1fr 1fr;gap:28px clamp(28px,3vw,44px)}
+.f{display:flex;flex-direction:column}
+.wide{grid-column:1/-1}
+label{font-size:16px;font-weight:540}
+label span{font-weight:400;color:var(--soft)}
+input,textarea{font:400 21px/1.4 var(--serif);color:var(--ink);background:none;border:0;border-bottom:1.5px solid color-mix(in srgb,var(--ink) 62%,transparent);border-radius:0;padding:8px 0 9px;margin-top:10px;width:100%;transition:border-color .2s}
+textarea{resize:vertical;min-height:84px;field-sizing:content;max-height:300px}
+input:hover,textarea:hover{border-color:var(--ink)}
+input:focus-visible,textarea:focus-visible{outline-offset:5px}
+[aria-invalid=true]{border-color:var(--error);border-bottom-width:2px}
+.err{color:var(--error);font-size:16px;line-height:1.4;margin-top:8px}
+.err:empty{display:none}
+.act{margin-top:8px}
+.send{font:400 clamp(38px,4.2vw,62px)/1.1 var(--serif);letter-spacing:-.02em;color:var(--ink);background:none;border:0;padding:6px 0 16px;cursor:pointer;display:inline-block;position:relative}
+.send span{display:inline-block;transition:transform .35s cubic-bezier(.2,.8,.2,1)}
+.send:hover span{transform:translateY(-4px)}
+.send:active span{transform:translateY(3px)}
+html:not(.js) .send{border-bottom:3px solid var(--thread)}
+.note{margin-top:20px;font-size:16px;color:var(--soft)}
+.thanks{margin-top:clamp(40px,4vw,60px);min-height:44vh;outline:0}
+.thanks .big{display:inline-block;font-size:clamp(32px,4.2vw,62px);line-height:1.12;letter-spacing:-.02em;padding-bottom:18px;overflow-wrap:anywhere}
+.thanks p+p{margin-top:24px;max-width:32em}
+[hidden]{display:none!important}
+
+footer{padding:26px var(--edge) 34px;font-size:16px;display:flex;flex-wrap:wrap;gap:6px 36px;justify-content:space-between;color:var(--soft)}
+footer a{color:var(--ink);padding:4px 0}
+
+.js .rise{opacity:0;transform:translateY(26px)}
+.js .rise.in{opacity:1;transform:none;transition:opacity .8s ease,transform 1s cubic-bezier(.16,.8,.24,1)}
+
+@media (min-width:1061px){
+  .book{display:grid;grid-template-columns:5fr 7fr;gap:0 124px;padding:210px var(--edge) 84px}
+  form,.thanks{margin-top:10px}
+}
+@media (max-width:1060px){
+  :root{--gutter:20vw}
+  nav{display:none}
+  .hero{justify-content:flex-start;padding-top:clamp(104px,15svh,190px);padding-bottom:min(80vw,440px)}
+  h1{width:auto;font-size:clamp(42px,9.2vw,84px);max-width:9.6em}
+  .hero p{width:auto;max-width:27em}
+}
+@media (max-width:620px){
+  :root{--gutter:60px;--edge:22px}
+  body{font-size:17px}
+  header{padding-top:22px}
+  .hero{padding-top:88px;padding-right:56px}
+  h1{font-size:clamp(38px,11.4vw,50px);line-height:1.06}
+  .hero p{margin-top:18px;font-size:17px;line-height:1.5}
+  .hero .go{margin-top:14px}
+  .steps div{grid-template-columns:1fr;padding:22px 0}
+  form{grid-template-columns:1fr}
+  .price .big{font-size:clamp(52px,16vw,70px)}
+}
+@media (prefers-reduced-motion:reduce){
+  html{scroll-behavior:auto}
+  .js .rise{opacity:1;transform:none}
+  .js .rise.in,.send span{transition:none}
+}
+</style>
+<script>document.documentElement.classList.add('js')</script>
+</head>
+<body>
+<canvas id="thread" aria-hidden="true"></canvas>
+<a class="skip" href="#main">К содержанию</a>
+<header>
+  <a class="name" href="#top">Тихие вопросы</a>
+  <nav aria-label="Разделы">
+    <a href="#s1">С чем приходят</a>
+    <a href="#s2">Как проходит встреча</a>
+    <a href="#s3">Сколько это стоит</a>
+  </nav>
+</header>
+<main id="main" tabindex="-1" style="outline:0">
+  <div class="hero" id="top">
+    <h1>Что сейчас мешает вам спать спокойно?</h1>
+    <p>Психологические консультации и коучинг для взрослых. Приходите с тем, что есть, даже если пока не получается это объяснить.</p>
+    <a class="go" href="#book">Записаться на встречу</a>
+  </div>
+
+  <section id="s1" aria-labelledby="h-1">
+    <h2 id="h-1" class="rise">С чем приходят</h2>
+    <ul class="knots">
+      <li><p class="big">Голова не выключается вечером</p><p>День закончился, а разговоры из него всё ещё продолжаются. Чаще всего те, где хотелось ответить иначе.</p></li>
+      <li><p class="big">Решение давно пора принять</p><p>Уйти или остаться, согласиться или отказать. Всё взвешено много раз, а шага так и нет.</p></li>
+      <li><p class="big">Говорю «да», когда хочу сказать «нет»</p><p>Сначала проще уступить, потом копится злость. Чаще на себя, чем на других.</p></li>
+      <li><p class="big">Всё идёт по плану, только план уже не мой</p><p>Работа, дом, дела на месте. Хочется понять, что из этого вы выбираете сами.</p></li>
+    </ul>
+  </section>
+
+  <section id="s2" aria-labelledby="h-2">
+    <h2 id="h-2" class="rise">Как проходит встреча</h2>
+    <dl class="steps">
+      <div class="rise"><dt>Сначала</dt><dd>Вы рассказываете, что занимает больше всего места. Можно сбивчиво, можно с конца. Готовиться не нужно.</dd></div>
+      <div class="rise"><dt>Потом</dt><dd>Вместе выбираем один узел и разбираем его вопросами. Советов, как вам жить, не будет: вы проверяете, что здесь правда про вас.</dd></div>
+      <div class="rise"><dt>В конце</dt><dd>Договариваемся об одном небольшом шаге и о том, нужна ли следующая встреча. Иногда хватает и одной.</dd></div>
+    </dl>
+    <p class="care rise">Наши встречи не заменяют лечение и срочную помощь. Если понадобится врач, мы скажем об этом прямо.</p>
+  </section>
+
+  <section id="s3" class="price" aria-labelledby="h-3">
+    <h2 id="h-3" class="rise">Сколько это стоит</h2>
+    <p class="big rise">Цена по&nbsp;запросу</p>
+    <p class="rise">Она зависит от формата и от того, как часто вы хотите встречаться. Мы назовём её в ответ на заявку, до первой встречи, и вы спокойно решите, подходит ли вам.</p>
+  </section>
+
+  <section id="book" class="book" aria-labelledby="h-4">
+    <div class="intro">
+      <h2 id="h-4" class="rise">Записаться на встречу</h2>
+      <p class="lead rise">Хватит имени и способа связи. Остальное можно рассказать потом.</p>
+    </div>
+    <div class="desk">
+    <form id="form" novalidate autocomplete="on">
+      <div class="f"><label for="n">Как к вам обращаться</label><input id="n" name="name" type="text" autocomplete="given-name" maxlength="40" required aria-describedby="n-e"><p class="err" id="n-e"></p></div>
+      <div class="f"><label for="c">Телефон или почта</label><input id="c" name="contact" type="text" maxlength="80" required aria-describedby="c-e"><p class="err" id="c-e"></p></div>
+      <div class="f wide"><label for="m">Что сейчас мешает <span>(по желанию)</span></label><textarea id="m" name="message" rows="2" maxlength="600"></textarea></div>
+      <div class="wide act">
+        <button class="send" type="submit"><span>Записаться</span></button>
+        <p class="note">Это концепт: форма ничего не отправляет и не сохраняет.</p>
+      </div>
+    </form>
+    <div class="thanks" id="thanks" tabindex="-1" role="status" hidden>
+      <p class="big" id="thx"></p>
+      <p>На настоящем сайте мы бы ответили и предложили время. А пока можно выдохнуть: первый вопрос вы уже себе задали.</p>
+      <p class="note">Это концепт: форма ничего не отправила и не сохранила.</p>
+    </div>
+    </div>
+  </section>
+</main>
+<footer>
+  <p>Практика «Тихие вопросы» вымышленная</p>
+  <p><a href="https://farmeth.github.io/">Концепт сайта. Автор: Tosco</a></p>
+</footer>
+
+<script>
+(() => {
+  'use strict';
+  const $ = s => document.querySelector(s), root = document.documentElement;
+  const cv = $('#thread'), g = cv.getContext('2d');
+  const calmMq = matchMedia('(prefers-reduced-motion:reduce)');
+  let calm = calmMq.matches;
+  const clamp = (v, a = 0, b = 1) => v < a ? a : v > b ? b : v;
+  const mix = (a, b, t) => a + (b - a) * t;
+  const sm = (a, b, v) => { const t = clamp((v - a) / (b - a)); return t * t * (3 - 2 * t); };
+  const hex = h => [1, 3, 5].map(i => parseInt(h.slice(i, i + 2), 16));
+  const SKY = ['#dce6f0', '#e9eef2', '#f7efe8', '#ffe6cf'].map(hex), INK = '#db4325';
+
+  /* ---------- замеры ---------- */
+  let W, H, VH, M = {}, line = $('.send'), sent = false, lineFrom = null, lineT = 1;
+  const rectOf = el => { const r = el.getBoundingClientRect(); return { l: r.left, r: r.right, y: r.bottom + scrollY - 5 }; };
+  function measure() {
+    VH = innerHeight; W = root.clientWidth; H = Math.max(cv.clientHeight, VH);
+    const d = Math.min(devicePixelRatio || 1, 2);
+    if (cv.width !== Math.round(W * d) || cv.height !== Math.round(H * d)) { cv.width = Math.round(W * d); cv.height = Math.round(H * d); }
+    g.setTransform(d, 0, 0, d, 0, 0); g.lineCap = g.lineJoin = 'round';
+    const small = W <= 620, mid = W <= 1060;
+    const heroEnd = $('.hero').offsetHeight, go = $('.go').getBoundingClientRect().bottom + scrollY;
+    M.small = small;
+    M.gx = small ? W - 27 : mid ? W * .895 : W * .845;            // где нить идёт вниз
+    M.r1 = small ? 21 : mid ? W * .072 : Math.min(W * .105, 210);  // размер узла рядом с текстом
+    M.h1 = small ? 150 : mid ? 190 : 230;
+    if (mid) {                                                    // узел под вопросом
+      const room = heroEnd - go;
+      M.cy = go + room * .48;
+      M.r0 = clamp(room * .395, 84, W * (small ? .41 : .36));
+      M.rx = Math.min(W * (small ? .42 : .38), M.r0 * 1.5);
+      M.cx = W * .5;
+    } else {
+      M.r0 = Math.min(W * .19, VH * .4, 400); M.rx = M.r0;
+      M.cx = W * .782; M.cy = heroEnd * .5;
+    }
+    const max = Math.max(1, root.scrollHeight - VH), u = rectOf(line);
+    M.line = u; M.gx2 = M.gx; M.gy1 = 0;
+    if (!mid) {                                                   // перед формой нить уходит в просвет между колонками
+      const book = $('#book'), top = book.getBoundingClientRect().top + scrollY;
+      M.gx2 = book.querySelector('.desk').getBoundingClientRect().left - 62;
+      M.gy0 = top - 50; M.gy1 = top + parseFloat(getComputedStyle(book).paddingTop) - 6;
+    }
+    M.end = Math.min(max - 4, Math.max(1, u.y - VH * .66));
+    M.pull = M.end - VH * .34;
+    M.flat = Math.max(VH, M.pull - VH * .1);                      // к этой точке узла уже нет
+    if (M.gy1) M.flat = Math.max(VH, Math.min(M.flat, M.gy0 - VH * .5 - M.h1 * .6));
+  }
+
+  /* ---------- узел: нить ходит по орбите; витки убывают, потом петли становятся волной, волна ложится ---------- */
+  const N = 2000, px = new Float32Array(N + 520), py = new Float32Array(N + 520), pw = new Float32Array(N + 520);
+  let count = 0, intro = 0, sp = 0, sy = 0, sq = 0, t0 = 0;
+  const mouse = { x: -999, y: -999, k: 0, on: 0 };
+  const put = (x, y, w) => { px[count] = x; py[count] = y; pw[count++] = w; };
+
+  function shape(time, S) {
+    count = 0;
+    const p = calm ? 0 : sp, scr = calm ? S : sy;
+    const h = calm ? 0 : scr / (VH * .8);
+    const go = sm(.12, .95, h), stay = sm(.3, 1.05, h);
+    const cx = mix(M.cx, M.gx, go), cy = mix(M.cy - scr, VH * .5, stay);
+    const rx = mix(M.rx, M.r1, go), ry = mix(M.r0, M.h1, go), ay = 1 - sm(.1, .66, p);
+    const limit = (M.gy1 ? M.gy0 : M.line.y - 46) - S - cy;
+    const half = Math.min(mix(M.r0 * .5, M.h1, go) * (1 + .62 * (1 - ay)), Math.max(40, limit));
+    const far = mix(M.r0 * .8, M.h1, go);
+    const lane = y => { const d = (y - cy) / (far * 1.5); return M.gx + (cx - M.gx) * Math.exp(-d * d); };
+    const sway = 1 - sm(.5, 1, p);
+    const wob = y => (Math.sin((y + scr) * .0061) * 7 + Math.sin((y + scr) * .0157 + 2) * 3) * sway * (M.small ? .5 : 1);
+    const L = lineNow(), ly = L.y - S, dir = M.gx2 < L.l ? 1 : -1, rad = 46;
+    const wMain = M.small ? 2.5 : 3.1;
+    // сверху до узла
+    const top = cy - half, y0 = Math.min(-20, top - 10);
+    const stopY = ly - rad;                                        // дальше нить поворачивает к кнопке
+    for (let i = 0; i < 80; i++) { const y = mix(y0, top, i / 80); if (y > stopY) break; put(lane(y) + wob(y), y, wMain); }
+    // сам узел
+    const turns = mix(M.small ? 9.8 : 11.6, 1.15, sm(0, .92, p) ** .8) * Math.PI;   // витков в каждую сторону
+    const ax = (1 - .52 * sm(.2, .6, p)) * (1 - sm(.5, 1, p)), soft = mix(.4, 1, Math.max(go * .45, sm(0, .6, p)));
+    const b1 = calm ? 0 : Math.sin(time * .41) * .16, b2 = calm ? 0 : Math.sin(time * .29 + 2) * .12;
+    if (ax > .001 && top < H + 300 && cy + half > -300) for (let i = 0; i <= N; i++) {
+      const t = i / N * 2 - 1, e = sm(0, soft, 1 - Math.abs(t));
+      const f = turns * t + .9 + .7 * Math.sin(t * 5.1 + 1 + b1) + b2;
+      const size = .66 + .2 * Math.sin(f * .31 + 1.3 + b1) + .14 * Math.sin(f * .73 + .4);
+      const turn = (1.9 * t + .5 * Math.sin(t * 7 + b2) + .35) * ay;                // ось витка медленно поворачивается
+      const c = Math.cos(f) * size, d0 = Math.sin(f) * size * .74, ct = Math.cos(turn), st = Math.sin(turn);
+      const ox = ax * (c * ct - d0 * st + .2 * ay * Math.sin(t * 6.3 + 2));
+      const oy = ay * (c * st + d0 * ct + .16 * Math.cos(t * 8.1));
+      const yb = cy + t * half;
+      let x = lane(yb) + wob(yb) + ox * rx * e, y = yb + oy * ry * e * mix(1, M.small ? .34 : .5, go);
+      if (mouse.k > .01) {
+        const dx = x - mouse.x, dy = y - mouse.y, d = Math.hypot(dx, dy) || 1, R = 130;
+        if (d < R) { const f = (1 - d / R) ** 2 * 34 * mouse.k; x += dx / d * f; y += dy / d * f; }
+      }
+      if (yb > stopY) break;
+      put(x, y, wMain * (1 + .26 * Math.sin(t * 17 + 1) * e + .14 * Math.sin(t * 41) * e));
+    }
+    // от узла до поворота, поворот и линия под кнопкой
+    const from = py[count - 1] ?? 0, bend = M.gy1 ? M.gy0 - S : stopY;
+    const last = Math.min(bend, H + 60);
+    for (let i = 1; i <= 160 && from < last; i++) { const y = mix(from, last, i / 160); put(lane(y) + wob(y) * sm(0, 200, bend - y), y, wMain); }
+    if (M.gy1 && bend < H + 60) {
+      const y1 = M.gy1 - S, k = (y1 - bend) * 1.05;
+      for (let i = 1; i <= 120; i++) { const t = i / 120, v = 1 - t, a = v * v * v, b = 3 * v * v * t, c = 3 * v * t * t, d = t * t * t;
+        put((a + b) * M.gx + (c + d) * M.gx2, a * bend + b * (bend + k) + c * (y1 - k) + d * y1, wMain); }
+      for (let i = 1; i <= 40; i++) put(M.gx2, mix(y1, stopY, i / 40), wMain);
+    }
+    if (stopY < H + 60) {
+      for (let i = 1; i <= 20; i++) { const a = i / 20 * Math.PI / 2; put(M.gx2 + dir * rad * (1 - Math.cos(a)), stopY + Math.sin(a) * rad, wMain); }
+      const x0 = M.gx2 + dir * rad, x1 = dir > 0 ? L.r : L.l;
+      for (let i = 1; i <= 90; i++) { const x = mix(x0, x1, i / 90); put(x, ly + Math.sin(x * .021) * .9, wMain * (1 + .1 * Math.sin(x * .013))); }
+    }
+    // хвост втягивается, остаётся подчёркивание
+    let start = 0;
+    const q = calm ? 1 : sq;
+    if (q > 0 && stopY < H + 60) {
+      let keep = L.r - L.l, full = 0;
+      for (let i = 1; i < count; i++) full += Math.hypot(px[i] - px[i - 1], py[i] - py[i - 1]);
+      if (calm) start = 0; else {
+        const cut = (full - keep) * q; let acc = 0;
+        while (start < count - 2 && acc < cut) { start++; acc += Math.hypot(px[start] - px[start - 1], py[start] - py[start - 1]); }
+        if (start > 0 && acc > cut) { const s = acc - cut, d = Math.hypot(px[start] - px[start - 1], py[start] - py[start - 1]) || 1;
+          px[start - 1] = mix(px[start], px[start - 1], s / d); py[start - 1] = mix(py[start], py[start - 1], s / d); start--; }
+      }
+    }
+    return start;
+  }
+  function lineNow() {
+    if (!lineFrom || lineT >= 1) return M.line;
+    const e = 1 - (1 - lineT) ** 3;
+    return { l: mix(lineFrom.l, M.line.l, e), r: mix(lineFrom.r, M.line.r, e), y: mix(lineFrom.y, M.line.y, e) };
+  }
+
+  /* ---------- рисунок: светлая кромка даёт «сверху» и «снизу» ---------- */
+  function paint(start, ground) {
+    g.clearRect(0, 0, W, H);
+    const end = Math.floor(mix(start + 1, count - 1, intro)), step = 6;
+    for (let i = start; i < end; i += step) {
+      const b = Math.min(i + step, end);
+      let vis = false;
+      for (let j = i; j <= b; j += 3) if (py[j] > -30 && py[j] < H + 30) { vis = true; break; }
+      if (!vis) continue;
+      if (b - i > 2) {
+        g.beginPath(); g.moveTo(px[i], py[i]); for (let j = i + 1; j <= b; j++) g.lineTo(px[j], py[j]);
+        g.lineCap = 'butt'; g.strokeStyle = ground; g.lineWidth = pw[i] + (M.small ? 4 : 6.5); g.stroke();
+      }
+      const a = Math.max(start, i - 3);
+      g.beginPath(); g.moveTo(px[a], py[a]); for (let j = a + 1; j <= b; j++) g.lineTo(px[j], py[j]);
+      g.lineCap = 'round'; g.strokeStyle = INK; g.lineWidth = pw[i]; g.stroke();
+    }
+  }
+  const tilt = [...document.querySelectorAll('.knots li')].map((el, i) => ({ el, a: [3.1, -2.3, 1.5, -.8][i], x: [34, 12, 22, 6][i], now: 1 }));
+
+  function frame(ts) {
+    raf = 0;
+    const dt = Math.min(.05, (ts - (t0 || ts)) / 1000); t0 = ts;
+    const S = clamp(scrollY, 0, 1e6), ease = calm ? 1 : 1 - Math.exp(-dt * 7.5);
+    const P = clamp(S / M.flat), Q = sent ? 1 : clamp((S - M.pull) / (M.end - M.pull));
+    sy += (S - sy) * ease; sp += (P - sp) * ease; sq += (Q - sq) * ease;
+    if (Math.abs(S - sy) < .2) sy = S; if (Math.abs(P - sp) < .0004) sp = P; if (Math.abs(Q - sq) < .0008) sq = Q;
+    intro = calm ? 1 : Math.min(1, intro + dt / (S > VH * .25 ? .5 : 2.8));
+    if (lineT < 1) lineT = calm ? 1 : Math.min(1, lineT + dt / .9);
+    mouse.k += (mouse.on - mouse.k) * (1 - Math.exp(-dt * 6));
+    // небо: от вечера к утру
+    const c = clamp(S / M.end) * 3, i = Math.min(2, Math.floor(c)), rgb = SKY[i].map((v, k) => Math.round(mix(v, SKY[i + 1][k], c - i)));
+    const ground = `rgb(${rgb})`;
+    root.style.setProperty('--ground', ground);
+    const keep = intro; intro = ease3(intro);
+    paint(shape(ts / 1000, S), ground);
+    intro = keep;
+    if (!calm) for (const o of tilt) {
+      const r = o.el.parentNode.offsetTop + o.el.offsetTop, k = 1 - sm(.06, .52, (sy + VH - r) / VH);
+      if (k !== o.now) { o.now = k; o.el.style.transform = k ? `translateX(${o.x * k * (M.small ? .4 : 1)}px) rotate(${o.a * k}deg)` : 'none'; }
+    }
+    const moving = !calm && (sp < 1 || sq !== Q || sy !== S || intro < 1 || lineT < 1);
+    if (moving) kick();
+  }
+  const ease3 = t => t < .5 ? 2 * t * t : 1 - (-2 * t + 2) ** 2 / 2;
+  let raf = 0;
+  const kick = () => { if (!raf && !document.hidden) raf = requestAnimationFrame(frame); };
+  const redo = () => { measure(); kick(); };
+
+  addEventListener('scroll', kick, { passive: true });
+  addEventListener('resize', redo);
+  document.addEventListener('visibilitychange', () => { t0 = 0; kick(); });
+  calmMq.addEventListener('change', e => { calm = e.matches; tilt.forEach(o => { o.el.style.transform = ''; o.now = -1; }); redo(); });
+  if (matchMedia('(hover:hover) and (pointer:fine)').matches) {
+    addEventListener('pointermove', e => { mouse.x = e.clientX; mouse.y = e.clientY; mouse.on = 1; }, { passive: true });
+    document.addEventListener('pointerleave', () => { mouse.on = 0; });
+  }
+  new ResizeObserver(redo).observe(document.body);
+  measure(); sy = scrollY; sp = clamp(sy / M.flat); sq = clamp((sy - M.pull) / (M.end - M.pull));
+  if (sy > 40) intro = 1;
+  kick();
+  document.fonts && document.fonts.ready.then(redo);
+
+  const io = new IntersectionObserver(es => es.forEach(e => { if (e.isIntersecting) { e.target.classList.add('in'); io.unobserve(e.target); } }), { rootMargin: '0px 0px -9% 0px' });
+  document.querySelectorAll('.rise').forEach(el => io.observe(el));
+
+  /* ---------- форма: всё остаётся на странице ---------- */
+  const form = $('#form'), nm = $('#n'), ct = $('#c');
+  const rules = [
+    [nm, v => v ? '' : 'Напишите имя или как вам удобно представиться.'],
+    [ct, v => !v ? 'Оставьте телефон или почту, чтобы мы могли ответить.'
+      : /^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(v) || (/^[+\d\s().-]+$/.test(v) && v.replace(/\D/g, '').length >= 7) ? '' : 'Похоже, здесь опечатка. Проверьте телефон или почту.']
+  ];
+  const check = ([el, rule]) => {
+    const msg = rule(el.value.trim());
+    $('#' + el.id + '-e').textContent = msg;
+    msg ? el.setAttribute('aria-invalid', 'true') : el.removeAttribute('aria-invalid');
+    return !msg;
+  };
+  rules.forEach(r => r[0].addEventListener('input', () => r[0].hasAttribute('aria-invalid') && check(r)));
+  form.addEventListener('submit', e => {
+    e.preventDefault();
+    const bad = rules.filter(r => !check(r));
+    if (bad.length) { bad[0][0].focus(); return; }
+    lineFrom = rectOf(line);
+    $('#thx').textContent = `Спасибо, ${nm.value.trim()}.`;
+    form.reset(); form.hidden = true;
+    const box = $('#thanks'); box.hidden = false;
+    line = $('#thx'); sent = true; lineT = 0;
+    measure(); box.focus({ preventScroll: true });
+    $('#book').scrollIntoView({ block: 'start', behavior: calm ? 'auto' : 'smooth' });
+    kick();
+  });
+})();
+</script>
+</body>
+</html>
