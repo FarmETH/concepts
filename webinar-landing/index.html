@@ -17,6 +17,8 @@
 <meta name="twitter:card" content="summary_large_image">
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='13' height='32' rx='3' fill='%230A2A22'/%3E%3Crect x='19' width='13' height='32' rx='3' fill='%23C7361A'/%3E%3C/svg%3E">
 <link rel="preload" href="fonts/golos.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Caveat:wght@700&display=swap" media="print" onload="this.media='all'">
 <style>
 @font-face{font-family:G;src:url(fonts/golos.woff2) format('woff2');font-weight:400 900;font-display:swap}
 :root{--mint:#B9E6CF;--mint2:#DDF3E7;--ink:#0A2A22;--soft:#2F5147;--cut:#C7361A;--pad:20px;--gap:5px}
@@ -124,6 +126,24 @@ dl .full{grid-column:1/-1}
 .stub b{font-size:17px;line-height:1.2;max-width:7em}
 .ok .stub{transform:translate(8px,16px) rotate(-3deg)}.ok .stub::before{opacity:0}
 
+/* имя от руки: каждая буква появляется слева направо, пока гость печатает */
+#tn{font:700 42px/1 Caveat,G,cursive;letter-spacing:0;min-height:1.12em;padding-top:4px;white-space:pre-wrap}
+#tn.no{opacity:.45}
+#tn i{font-style:normal;display:inline-block;white-space:pre;margin:-.3em -.25em;padding:.3em .25em;animation:wr .26s cubic-bezier(.35,.1,.5,1) backwards}
+@keyframes wr{from{clip-path:inset(0 100% 0 0)}to{clip-path:inset(0 -10% 0 0)}}
+
+/* стеклянная кнопка записи поверх страницы */
+.cap{position:fixed;z-index:5;left:50%;bottom:max(14px,env(safe-area-inset-bottom));width:min(430px,calc(100vw - 24px));height:72px;border-radius:36px;display:flex;align-items:center;justify-content:space-between;gap:12px;padding:0 9px 0 26px;color:var(--ink);transform:translate(-50%,130px);visibility:hidden;transition:transform .55s cubic-bezier(.2,1.25,.4,1),visibility 0s .55s,color .25s}
+.cap.on{transform:translate(-50%,0);visibility:visible;transition:transform .55s cubic-bezier(.2,1.25,.4,1),visibility 0s,color .25s}
+.cap::before{content:"";position:absolute;inset:0;z-index:-1;border-radius:inherit;background:rgba(255,255,255,.6);-webkit-backdrop-filter:blur(9px) saturate(1.7);backdrop-filter:blur(9px) saturate(1.7);box-shadow:inset 0 0 0 1px rgba(255,255,255,.55),inset 1.5px 2px 1px -1px #fff,inset -1.5px -2px 1px -1px rgba(255,255,255,.9),inset 0 -10px 18px -12px rgba(255,255,255,.8),0 10px 30px -8px rgba(10,42,34,.35);transition:background .25s}
+.lens .cap::before{backdrop-filter:url(#lens) blur(5px) saturate(1.8)}
+.cap.dk{color:#fff}.cap.dk::before{background:rgba(10,42,34,.68);box-shadow:inset 0 0 0 1px rgba(255,255,255,.28),inset 1.5px 2px 1px -1px rgba(255,255,255,.95),inset -1.5px -2px 1px -1px rgba(255,255,255,.7),0 10px 30px -8px rgba(0,0,0,.5)}
+.cap span{font-weight:700;font-size:17px;line-height:1.2}.cap small{display:block;font-weight:500;font-size:14px}
+.cap .btn{min-height:54px;border-radius:27px;padding:8px 24px;font-size:17px;white-space:nowrap}
+.cap.dk :focus-visible{outline-color:#fff}
+@media(max-width:380px){.cap{padding-left:18px}.cap .btn{padding-inline:17px}}
+@media(prefers-reduced-transparency:reduce){.cap::before{background:#fff!important;backdrop-filter:none!important;-webkit-backdrop-filter:none!important}.cap.dk::before{background:var(--ink)!important}}
+
 footer{background:var(--ink);color:#fff;padding-block:26px;font-size:16px}
 footer .w{display:grid;gap:6px}footer a{display:inline-block;padding:3px 0;text-underline-offset:4px}
 footer :focus-visible{outline-color:#fff}
@@ -147,7 +167,7 @@ footer :focus-visible{outline-color:#fff}
 @media(min-width:700px) and (max-width:999px){.hero{min-height:0}.join{padding-bottom:64px}.strip{margin-top:32px}}
 @media(min-width:1000px){
  :root{--gap:14px}
- .clip{max-height:40svh;min-height:210px;padding:16px 14px}
+ .clip{aspect-ratio:auto;height:clamp(210px,44svh,520px);padding:16px 14px}
  .bars{margin-inline:-14px}.clip b{font-size:20px}.clip em{display:block;min-height:2.3em;display:flex;align-items:flex-end}
  .join{grid-template-columns:minmax(0,1.3fr) auto auto;column-gap:56px;margin-top:auto;padding-block:24px 44px}.top{padding-block:22px}h1{margin-top:min(3svh,30px)}.strip{margin-top:min(4.5svh,42px)}.say{margin-top:20px}.join p{grid-column:auto;font-size:19px}
  .track{grid-template-columns:10fr 20fr 20fr 10fr;padding-top:38px}
@@ -252,6 +272,8 @@ footer :focus-visible{outline-color:#fff}
  </div>
 </div></section>
 </main>
+<aside class="cap" id="cap" aria-label="Запись на вебинар"><span><b data-short>четверг</b><small>19:00 по Москве</small></span><a class="btn" href="#sign">Занять место</a></aside>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true"><filter id="lens" x="0" y="0" width="100%" height="100%" color-interpolation-filters="sRGB"><feImage id="lm" result="m" x="0" y="0" preserveAspectRatio="none"/><feDisplacementMap in="SourceGraphic" in2="m" scale="46" xChannelSelector="R" yChannelSelector="G"/></filter></svg>
 
 <footer><div class="w"><span>Концепт: Tosco · <a href="https://farmeth.github.io/">https://farmeth.github.io/</a></span><span>Вебинар, дата и программа придуманы для примера.</span></div></footer>
 
@@ -294,12 +316,24 @@ const n=Math.ceil((d-now)/864e5),pl=(n%10===1&&n%100!==11)?'день':(n%10>1&&n
 $('#left').textContent=n+N+pl;
 // билет
 const name=$('#n'),box=$('#box');
-name.oninput=()=>{$('#tn').textContent=name.value.trim()||'Ваше имя';if(name.value.trim()){$('#e').textContent='';name.removeAttribute('aria-invalid')}};
+let was='';const tn=$('#tn');tn.classList.add('no');
+const write=(v,all)=>{let k=0;if(!all)while(k<v.length&&v[k]===was[k])k++;const ch=[...v];tn.classList.toggle('no',!v);tn.setAttribute('aria-label',v||'Ваше имя');
+ if(!v)tn.textContent='Ваше имя';else tn.replaceChildren(...ch.map((c,i)=>{const e=document.createElement('i');e.textContent=c;e.setAttribute('aria-hidden','true');if(i<k||calm)e.style.animation='none';else e.style.animationDelay=(i-k)*(all?110:60)+'ms';return e}));was=v};
+name.oninput=()=>{write(name.value.trimStart());if(name.value.trim()){$('#e').textContent='';name.removeAttribute('aria-invalid')}};
 $('#f').onsubmit=e=>{e.preventDefault();const v=name.value.trim();
  if(!v){$('#e').textContent='Напишите имя: оно появится на билете.';name.setAttribute('aria-invalid','true');name.focus();return}
- $('#hi').textContent=v+', билет готов.';$('#st').textContent='Место занято';$('#sh').textContent='Место занято';box.classList.add('ok');
+ $('#hi').textContent=v+', билет готов.';$('#st').textContent='Место занято';$('#sh').textContent='Место занято';box.classList.add('ok');setTimeout(()=>write(v,1),calm?0:650);
  $('#done').focus({preventScroll:true});box.scrollIntoView({behavior:calm?'auto':'smooth',block:'start'})};
 $('#again').onclick=()=>{box.classList.remove('ok');$('#st').textContent='Вход онлайн';$('#sh').textContent='Займите место';name.focus()};
+// стеклянная кнопка: видна между первым экраном и записью, меняет цвет над тёмным блоком
+const cap=$('#cap'),hero=$('.hero'),sign=$('#sign'),dark=$('.prog');
+const see=()=>{const y=innerHeight-50;cap.classList.toggle('on',hero.getBoundingClientRect().bottom<innerHeight*.45&&sign.getBoundingClientRect().top>innerHeight*.8);const b=dark.getBoundingClientRect();cap.classList.toggle('dk',b.top<y&&b.bottom>y)};
+addEventListener('scroll',see,{passive:true});addEventListener('resize',see);see();
+// линза по краю стекла: карта смещений для Chrome, в других браузерах остаётся размытие
+const lens=()=>{const w=cap.offsetWidth,h=cap.offsetHeight,c=document.createElement('canvas');c.width=w;c.height=h;const x=c.getContext('2d'),im=x.createImageData(w,h),R=h/2,E=20;
+ for(let j=0;j<h;j++)for(let i=0;i<w;i++){const px=Math.min(Math.max(i,R),w-R),dx=i-px,dy=j-R,l=Math.hypot(dx,dy)||1,t=Math.max(0,1-(R-l)/E),k=l>R?1:t*t,q=(j*w+i)*4;im.data[q]=128-127*k*dx/l;im.data[q+1]=128-127*k*dy/l;im.data[q+2]=128;im.data[q+3]=255}
+ x.putImageData(im,0,0);const m=$('#lm');m.setAttribute('href',c.toDataURL());m.setAttribute('width',w);m.setAttribute('height',h)};
+if(/Chrome\//.test(navigator.userAgent)&&CSS.supports('backdrop-filter','url(#a)')){lens();document.documentElement.classList.add('lens');addEventListener('resize',lens)}
 // календарь
 const z=x=>x.toISOString().replace(/[-:]|\.\d+/g,''),title='Вебинар (пример): Один доклад. Неделя коротких видео',
  about='Событие из концепта страницы. Настоящего вебинара нет, событие можно удалить.',url='https://farmeth.github.io/concepts/webinar-landing/';
