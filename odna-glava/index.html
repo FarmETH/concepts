@@ -1,0 +1,252 @@
+<!doctype html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="robots" content="noindex">
+<title>Одна глава: рилс о вечере с книгой</title>
+<meta name="description" content="Спокойный рилс на 19 секунд: обещала себе одну главу, а на часах уже 03:12. Весь вечер по кадрам.">
+<meta property="og:type" content="website">
+<meta property="og:locale" content="ru_RU">
+<meta property="og:url" content="https://farmeth.github.io/concepts/odna-glava/">
+<meta property="og:title" content="Одна глава">
+<meta property="og:description" content="Обещала себе одну главу, а на часах уже 03:12. Рилс на 19 секунд и весь вечер по кадрам.">
+<meta property="og:image" content="https://farmeth.github.io/concepts/odna-glava/film.jpg">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="theme-color" content="#ece4d5">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='7' fill='%2321402f'/%3E%3Cpath d='M12 8v16l12-8z' fill='%23fbf5e8'/%3E%3C/svg%3E">
+<link rel="preload" href="fonts/corm-cyr.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="fonts/wix-cyr.woff2" as="font" type="font/woff2" crossorigin>
+<style>
+/* Cormorant, Wix Madefor Text: SIL Open Font License 1.1 */
+@font-face{font-family:Corm;src:url(fonts/corm-cyr.woff2) format("woff2");font-weight:300 500;font-display:swap;unicode-range:U+0301,U+0400-045F,U+0490-0491,U+04B0-04B1,U+2116}
+@font-face{font-family:Corm;src:url(fonts/corm-lat.woff2) format("woff2");font-weight:300 500;font-display:swap;unicode-range:U+0000-00FF,U+2000-206F,U+2212}
+@font-face{font-family:Corm;font-style:italic;src:url(fonts/cormi-cyr.woff2) format("woff2");font-weight:300 500;font-display:swap;unicode-range:U+0301,U+0400-045F,U+0490-0491,U+04B0-04B1,U+2116}
+@font-face{font-family:Corm;font-style:italic;src:url(fonts/cormi-lat.woff2) format("woff2");font-weight:300 500;font-display:swap;unicode-range:U+0000-00FF,U+2000-206F,U+2212}
+@font-face{font-family:Wix;src:url(fonts/wix-cyr.woff2) format("woff2");font-weight:400 800;font-display:swap;unicode-range:U+0301,U+0400-045F,U+0490-0491,U+04B0-04B1,U+2116}
+@font-face{font-family:Wix;src:url(fonts/wix-lat.woff2) format("woff2");font-weight:400 800;font-display:swap;unicode-range:U+0000-00FF,U+2000-206F,U+2212}
+:root{--wall:#ece4d5;--sun:#fbf5e8;--black:#171512;--green:#21402f;--sage:#a8b096;--sand:#d8c8ac;--line:#17151233;--soft:#4d473d;--gut:24px;--p:0}
+*{box-sizing:border-box}
+html{-webkit-text-size-adjust:100%;background:var(--wall)}
+body{margin:0;color:var(--black);font:400 17px/1.55 Wix,system-ui,sans-serif}
+h1,h2,h3,p,ol,ul{margin:0;padding:0}ol,ul{list-style:none}
+h1,h2,.num,.what strong,#ask .ask-h{font-family:Corm,Georgia,serif;font-weight:300;font-variant-numeric:lining-nums;text-wrap:balance}
+h1{font-size:clamp(42px,13.4vw,118px);line-height:.94;letter-spacing:-.025em}
+h2{font-size:clamp(38px,5.4vw,76px);line-height:1;letter-spacing:-.02em}
+button,input{font:inherit;color:inherit}
+button{cursor:pointer;touch-action:manipulation;-webkit-tap-highlight-color:transparent}
+:focus-visible{outline:2px solid var(--green);outline-offset:4px}
+a{color:var(--green);text-underline-offset:.25em;text-decoration-thickness:1px}
+.wrap{width:min(100% - var(--gut)*2,1180px);margin-inline:auto}
+.b,.g{min-height:50px;padding:0 24px;border-radius:999px;font-weight:500;border:1px solid var(--black);display:inline-flex;align-items:center;gap:10px;white-space:nowrap;transition:background .25s,color .25s}
+.b{background:var(--black);color:var(--sun)}.b:hover{background:var(--green);border-color:var(--green)}
+.g{background:none}.g:hover{background:var(--black);color:var(--sun)}
+.b svg{width:21px;height:21px;flex:none}
+@media(min-width:900px){:root{--gut:56px}body{font-size:18px}}
+
+/* Свет из окна идёт по стене вместе с прокруткой: утро, день, вечер */
+.room{position:fixed;inset:0;z-index:-1;overflow:hidden;pointer-events:none;background:var(--wall)}
+.pane{position:absolute;top:-14%;left:8%;width:max(62vw,420px);height:118%;will-change:transform;transform:translate3d(calc(var(--p)*52vw - 34vw),0,0) skewX(-17deg);filter:blur(5px);display:grid;grid-template:repeat(4,1fr)/1fr 1fr;gap:16px 18px}
+.pane i{background:var(--sun)}
+.leaf{position:absolute;right:-6%;top:-6%;width:min(70vw,620px);will-change:transform;transform-origin:100% 0;filter:blur(7px);opacity:.1;animation:sway 11s ease-in-out infinite alternate}
+.dusk{position:absolute;inset:0;background:linear-gradient(200deg,#e7b98400 30%,#dfa873);opacity:calc(var(--p)*.34)}
+@keyframes sway{from{transform:rotate(-2deg)}to{transform:rotate(3.5deg)}}
+
+/* Первый экран */
+.hero{padding:30px 0 0;display:grid;gap:20px}
+.hero .in{max-width:36ch;margin-top:14px}
+.phone{position:relative;width:max(190px,min(70vw,290px,(100vh - 320px)*.5625 + 14px));width:max(190px,min(70vw,290px,(100svh - 320px)*.5625 + 14px));margin-inline:auto;background:var(--black);border-radius:36px;padding:7px;box-shadow:0 30px 50px -26px #171512a6}
+.phone .scr{position:relative;aspect-ratio:9/16;border-radius:30px;overflow:hidden;background:var(--sand)}
+.phone video{display:block;width:100%;height:100%;object-fit:cover}
+.tap{position:absolute;inset:0;width:100%;height:100%;border:0;background:none;padding:0;display:grid;place-items:center;border-radius:30px}
+.tap svg{width:68px;transition:opacity .3s}
+.on .tap svg{opacity:0}
+.miss{position:absolute;inset:auto 12px 12px;background:var(--sun);border-radius:10px;padding:10px 14px;font-size:15px}
+.acts{display:flex;justify-content:center}
+@media(min-width:900px){
+ .hero{grid-template-columns:1fr 330px;gap:26px 60px;padding-top:50px;align-items:center;min-height:min(100vh,860px)}
+ .hero .txt{grid-column:1;align-self:end}.hero .in{font-size:20px;margin-top:26px}
+ h1{font-size:clamp(66px,8.1vw,118px)}
+ .hero .acts{grid-column:1;grid-row:2;align-self:start;justify-content:flex-start}
+ .hero .phone{grid-column:2;grid-row:1/3;width:330px}
+}
+
+/* Вечер по кадрам */
+.night{padding-top:clamp(70px,9vw,120px)}
+.night .lead{max-width:44ch;margin-top:12px}
+.strip{display:flex;gap:14px;overflow-x:auto;scroll-snap-type:x proximity;scrollbar-width:none;padding:26px max(var(--gut),(100vw - 1180px)/2) 10px;scroll-padding-inline:max(var(--gut),(100vw - 1180px)/2)}
+.strip::-webkit-scrollbar{display:none}
+.fr{flex:0 0 min(44vw,190px);scroll-snap-align:start;border:0;background:none;padding:0;text-align:left;display:grid;gap:12px;align-content:start}
+.fr img{display:block;width:100%;height:auto;aspect-ratio:9/16;object-fit:cover;border-radius:3px;background:var(--black);transition:transform .5s cubic-bezier(.2,.7,.2,1)}
+.fr:hover img{transform:translateY(-5px)}
+.fr .num{font-size:34px;line-height:1;font-style:italic;color:var(--green)}
+.fr[aria-pressed=true] img{outline:1px solid var(--black);outline-offset:5px}
+.fr:focus-visible{outline-offset:8px}
+.why{min-height:6.2em;padding-top:16px;max-width:46ch}
+.why strong{display:block;font:300 32px/1.12 Corm,serif;margin-bottom:5px}
+.why .b{margin-top:14px}
+@media(max-width:350px){h2{font-size:32px}}
+@media(min-width:900px){.fr{flex:1 1 0;min-width:0}.strip{gap:16px;padding-top:36px}.fr .num{font-size:30px}.why{font-size:20px}.why strong{font-size:42px}}
+
+/* Сырое и готовое */
+.sec{padding-top:clamp(84px,11vw,150px)}
+.ba{display:grid;gap:26px;margin-top:26px}
+.cmp{position:relative;width:min(78vw,320px);aspect-ratio:9/16;margin-inline:auto;border-radius:3px;overflow:hidden;touch-action:pan-y;cursor:ew-resize;user-select:none;-webkit-user-select:none;box-shadow:0 30px 50px -30px #17151299}
+.cmp>img{position:absolute;inset:0;width:100%;height:100%;display:block;object-fit:cover;pointer-events:none}
+.cmp .ed{clip-path:inset(0 0 0 var(--x,50%))}
+.cmp .bar{position:absolute;top:0;bottom:0;left:var(--x,50%);width:2px;margin-left:-1px;background:var(--sun);pointer-events:none}
+.cmp .bar::after{content:"";position:absolute;top:50%;left:50%;width:44px;height:44px;margin:-22px;border-radius:50%;background:var(--sun) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 44 44' fill='none' stroke='%23171512' stroke-width='1.6' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M18 15l-7 7 7 7M26 15l7 7-7 7'/%3E%3C/svg%3E")}
+.names{display:flex;justify-content:space-between;width:min(78vw,320px);margin:12px auto 0}
+.rng{display:block;width:min(78vw,320px);height:44px;margin:0 auto}
+input[type=range]{appearance:none;-webkit-appearance:none;background:none;height:44px;cursor:pointer}
+input[type=range]::-webkit-slider-runnable-track{height:1px;background:var(--black)}
+input[type=range]::-moz-range-track{height:1px;background:var(--black)}
+input[type=range]::-webkit-slider-thumb{-webkit-appearance:none;width:24px;height:24px;margin-top:-12px;border-radius:50%;background:var(--green);border:0}
+input[type=range]::-moz-range-thumb{width:24px;height:24px;border-radius:50%;background:var(--green);border:0}
+.ba li{padding:16px 0;border-top:1px solid var(--line)}
+.ba li b{display:block;font:300 30px/1.15 Corm,serif;margin-bottom:3px}
+@media(min-width:900px){.ba{grid-template-columns:320px 1fr;gap:20px 90px;align-items:center;margin-top:40px}.cmp,.names,.rng{width:320px;margin-inline:0}}
+
+/* Работа */
+.work{margin-top:22px;max-width:760px}
+.work li{display:grid;grid-template-columns:104px 1fr;gap:14px;padding:14px 0;border-top:1px solid var(--line)}
+.work b{font-weight:500;color:var(--green)}
+.small h2{font-size:clamp(32px,3.4vw,46px)}
+
+/* Правка */
+.sheet{background:var(--green);color:var(--sun);padding:clamp(28px,5vw,68px) clamp(22px,5vw,68px);--ask-ink:#fbf5e8;--ask-hot:#fbf5e8;--ask-on:#21402f}
+.sheet :focus-visible{outline-color:var(--sun)}
+#ask .ask-h{font-size:clamp(38px,5.4vw,76px);line-height:1;letter-spacing:-.02em}
+#ask .ask-p{margin-top:14px;max-width:50ch}
+#ask .ask-o,#ask .ask-send,#ask .ask-next a{border-width:1px;font-weight:500;text-align:left}
+#ask .ask-note{margin-top:14px}#ask .ask-next a{color:var(--ask-ink)}
+#ask .ask-send,#ask .ask-o[aria-pressed=true]{color:var(--ask-on)}
+#ask .ask-own,#ask .ask-mail{max-width:620px}
+#ask .ask-own>span,#ask .ask-mail>span{font-weight:400}
+#ask input{border-bottom-width:1px}
+
+.cred{padding-bottom:70px;display:grid;gap:22px}
+.cred h2{font-size:clamp(32px,3.4vw,46px)}
+.cols{display:grid;gap:22px}.cols:empty{display:none}.cols h3{font-size:17px;font-weight:600;margin-bottom:4px}
+.cols li{padding:6px 0;line-height:1.45;overflow-wrap:anywhere}
+.cred p{max-width:62ch}
+.links{display:flex;flex-wrap:wrap;gap:6px 30px}.links a{min-height:44px;display:inline-flex;align-items:center}
+@media(min-width:760px){.cols{grid-template-columns:1fr 1fr}}
+@media(prefers-reduced-motion:reduce){*{transition-duration:.01ms!important;animation:none!important}}
+</style>
+</head>
+<body>
+<div class="room" aria-hidden="true"><div class="pane"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div><svg class="leaf" viewBox="-60 0 660 420"><path d="M600 0C470 60 300 110 60 260" fill="none" stroke="#171512" stroke-width="7"/><g fill="#171512"><path transform="translate(470 40) rotate(150) scale(1.3)" d="M0 0C22-34 74-40 118 0C74 34 22 30 0 0z"/><path transform="translate(420 80) rotate(120) scale(1.5)" d="M0 0C22-34 74-40 118 0C74 34 22 30 0 0z"/><path transform="translate(360 95) rotate(165) scale(1.5)" d="M0 0C22-34 74-40 118 0C74 34 22 30 0 0z"/><path transform="translate(300 130) rotate(112) scale(1.5)" d="M0 0C22-34 74-40 118 0C74 34 22 30 0 0z"/><path transform="translate(250 140) rotate(172) scale(1.45)" d="M0 0C22-34 74-40 118 0C74 34 22 30 0 0z"/><path transform="translate(190 185) rotate(118) scale(1.3)" d="M0 0C22-34 74-40 118 0C74 34 22 30 0 0z"/><path transform="translate(150 190) rotate(178) scale(1.2)" d="M0 0C22-34 74-40 118 0C74 34 22 30 0 0z"/><path transform="translate(90 235) rotate(140) scale(1.1)" d="M0 0C22-34 74-40 118 0C74 34 22 30 0 0z"/></g></svg><div class="dusk"></div></div>
+<main>
+<section class="hero wrap">
+  <div class="txt">
+    <h1>Одна глава.</h1>
+    <p class="in">Рилс на 19 секунд. Обещала себе одну главу, а на часах уже 03:12.</p>
+  </div>
+  <div class="phone" id="box">
+    <div class="scr"><video id="v" playsinline loop muted preload="metadata" poster="film.jpg" src="film.mp4" aria-label="Рилс: вечер с книгой, который заканчивается в 03:12"></video>
+    <button class="tap" aria-label="Смотреть или поставить на паузу"><svg viewBox="0 0 74 74" aria-hidden="true"><circle cx="37" cy="37" r="36" fill="#fbf5e8"/><path d="M31 25v24l19-12z" fill="#171512"/></svg></button></div>
+  </div>
+  <div class="acts">
+    <button class="b" id="snd"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 9v6h4l6 5V4L7 9zM17 8c2 2 2 6 0 8M20 5c4 4 4 10 0 14"/></svg><span>Включить звук</span></button>
+  </div>
+</section>
+
+<section class="night">
+  <div class="wrap"><h2>Вечер по&nbsp;кадрам</h2><p class="lead">Нажмите на кадр, и рилс включится с этого места.</p></div>
+  <div class="strip" id="strip" role="group" aria-label="Кадры рилса"></div>
+  <div class="wrap"><p class="why" id="why" aria-live="polite"></p></div>
+</section>
+
+<section class="sec wrap">
+  <h2>Одна страница вечером и&nbsp;ночью</h2>
+  <div class="ba">
+    <div>
+      <div class="cmp" id="cmp">
+        <img src="day.jpg" alt="Книга на коленях, вечерний свет из окна" draggable="false">
+        <img class="ed" src="night.jpg" alt="Та же книга ночью, свет свечи" draggable="false">
+        <span class="bar"></span>
+      </div>
+      <div class="names" aria-hidden="true"><span>20:40</span><span>03:12</span></div>
+      <input class="rng" id="rng" type="range" min="0" max="100" value="50" aria-label="Сдвинуть границу между вечером и ночью">
+    </div>
+    <ul id="did"></ul>
+  </div>
+</section>
+
+<section class="sec wrap" id="fix"><div class="sheet"><div id="ask" data-page="odna-glava" data-name="рилс «Одна глава»" data-options="Спокойнее темп|Живее темп|Другие титры|Другая музыка|Взять мою съёмку"></div></div></section>
+
+<section class="sec wrap small">
+  <h2>Если нужно много рилсов</h2>
+  <ul class="work"><li><b>24 часа</b><span>Столько проходит от ваших исходников до первой версии.</span></li><li><b>До часа</b><span>Столько занимает одна правка.</span></li><li><b>Неделя</b><span>С понедельника по пятницу по два рилса в день, всего десять. У каждого своя история, как здесь.</span></li></ul>
+</section>
+
+<section class="sec wrap cred">
+  <h2>Из чего сделано</h2>
+  <p>Рилс собрал Tosco из видео со свободной лицензией. Это не съёмка клиента. Свет из окна, ночной цвет и остывший кофе сделаны на монтаже.</p>
+  <div class="cols" id="cols"></div>
+  <p class="links"><a href="https://farmeth.github.io/reels/">Другие рилсы</a><a href="https://farmeth.github.io/portfolio/">Всё портфолио</a></p>
+</section>
+</main>
+<script>
+/* ====== ПРАВИТЬ ЗДЕСЬ: титры ======
+   [что и кто, ссылка, лицензия]. Пустая группа не показывается. */
+const CREDITS={
+ 'Видео':[
+  ['Mixkit, книга и рука на странице','https://mixkit.co/free-stock-video/woman-sitting-reading-in-pajamas-4950/','лицензия Mixkit'],
+  ['Mixkit, страницы крупно','https://mixkit.co/free-stock-video/blonde-woman-reading-a-book-4948/','лицензия Mixkit'],
+  ['Mixkit, чашка кофе','https://mixkit.co/free-stock-video/demonstration-video-of-a-steaming-cup-of-coffee-43935/','лицензия Mixkit'],
+  ['Mixkit, закатный свет','https://mixkit.co/free-stock-video/view-of-a-window-with-a-curtain-3977/','лицензия Mixkit'],
+  ['Mixkit, свод и люстра','https://mixkit.co/free-stock-video/gothic-church-inside-with-colorful-stained-glass-windows-and-a-22712/','лицензия Mixkit'],
+  ['Mixkit, свеча на карте','https://mixkit.co/free-stock-video/ancient-map-of-the-world-in-the-dark-lit-by-21612/','лицензия Mixkit'],
+  ['Kauko Helavuo, замок Азе-ле-Ридо','https://commons.wikimedia.org/wiki/File:Loire,_France-_Chateau_de_AZAY-LE-RIDEAU_(HD).webm','CC BY 3.0, изменены кадр и цвет'],
+  ['Kauko Helavuo, замок Шенонсо','https://commons.wikimedia.org/wiki/File:Loire,_France-_CHATEAU_DE_CHENONCEAU_(HD).webm','CC BY 3.0, изменены кадр и цвет']
+ ],
+ 'Музыка и звуки':[
+  ['Eugenio Mininni, Possible Dreams','https://mixkit.co/free-stock-music/classical/','лицензия Mixkit'],
+  ['Звуковые эффекты Mixkit','https://mixkit.co/free-sound-effects/','лицензия Mixkit'],
+ ]
+};
+const $=s=>document.querySelector(s),$$=s=>[...document.querySelectorAll(s)];
+const el=(t,c,x)=>{const e=document.createElement(t);if(c)e.className=c;if(x!=null)e.textContent=x;return e};
+const calm=matchMedia('(prefers-reduced-motion:reduce)');
+for(const [h,rows] of Object.entries(CREDITS)){if(!rows.length){console.warn('Титры: пустая группа «'+h+'»');continue}
+ const d=el('div'),u=el('ul');d.append(el('h3','',h),u);rows.forEach(([who,url,lic])=>{const li=el('li');if(url){const a=el('a','',who);a.href=url;a.target='_blank';a.rel='noopener';li.append(a)}else li.append(who);if(lic)li.append(', '+lic);u.append(li)});$('#cols').append(d)}
+
+/* рилс */
+(()=>{const v=$('#v'),box=$('#box'),b=$('#snd'),lab=b.querySelector('span');let held=false,heard=false;const play=()=>v.play().catch(()=>{});
+ v.onplay=()=>box.classList.add('on');v.onpause=()=>box.classList.remove('on');
+ v.onerror=()=>{if(!$('.miss'))$('.scr').append(el('p','miss','Видео не загрузилось. Обновите страницу.'))};
+ $('.tap').onclick=()=>{held=!v.paused;held?v.pause():play()};
+ window.from=s=>{v.currentTime=s;held=false;play();const r=box.getBoundingClientRect();if(r.top<0||r.bottom>innerHeight)box.scrollIntoView({block:'center',behavior:calm.matches?'auto':'smooth'})};
+ b.onclick=()=>{const on=v.muted;v.muted=!on;lab.textContent=on?'Выключить звук':'Включить звук';if(on){if(!heard)v.currentTime=0;heard=true;held=false;play();const r=box.getBoundingClientRect();if(r.top<0)box.scrollIntoView({block:'center',behavior:calm.matches?'auto':'smooth'})}};
+ new IntersectionObserver(([e])=>{if(!e.isIntersecting)v.pause();else if(!held&&(!calm.matches||heard))play()},{threshold:.3}).observe(box)})();
+
+/* вечер по кадрам: [время, секунда, файл, заголовок, зачем] */
+const F=[['20:40',0,1,'Обещание','Понятно с первой секунды: книга, рука на странице и слова, в которые уже не веришь.'],
+ ['20:45',2.76,2,'Кофе горячий','Пар даёт движение, поэтому камера может стоять спокойно.'],
+ ['21:30',4.14,3,'Солнце садится','Почти без слов. Пауза, чтобы вечер успел пройти.'],
+ ['22:50',5.52,4,'До конца сцены','Страница переворачивается, и в этот момент раскрывается музыка.'],
+ ['Замок',8.28,5,'Внутри книги','Четыре коротких кадра из настоящих старинных зданий. Времени на экране нет, потому что она про него забыла.'],
+ ['01:30',13.79,6,'Кофе остыл','Та же чашка, тот же ракурс, но пара уже нет. Сколько прошло времени, видно без слов.'],
+ ['02:20',15.17,7,'Свеча догорает','Музыка отходит назад, и слышно комнату: часы и тихий треск огня.'],
+ ['03:12',16.55,8,'Ещё одну','Страница перевернулась, снова вечер. Последний кадр переходит в первый, и рилс идёт по кругу.']];
+F.forEach(([h,s,i,a,b])=>{const c=el('button','fr');c.type='button';c.setAttribute('aria-pressed','false');const m=el('img');m.src=`f${i}.jpg`;m.alt='';m.loading='lazy';m.width=360;m.height=640;c.append(m,el('span','num',h));c.setAttribute('aria-label',h+', '+a);
+ c.onclick=()=>{show(i-1);from(s)};$('#strip').append(c)});
+function show(k){$$('.fr').forEach((x,i)=>x.setAttribute('aria-pressed',i===k));const w=$('#why');w.textContent='';w.append(el('strong','',F[k][3]),F[k][4])}
+show(0);
+/* свет в комнате */
+let lt=0;const sun=()=>{lt=0;const m=document.documentElement.scrollHeight-innerHeight;document.documentElement.style.setProperty('--p',(m>0?Math.min(1,scrollY/m):0).toFixed(3))};addEventListener('scroll',()=>{lt||=requestAnimationFrame(sun)},{passive:true});sun();
+
+/* вечер и ночь */
+[['Свет','Вечером на странице лежит окно, ночью остаётся только свеча.'],['Слова','Мелкие и белые, две строки. Картинка остаётся главной.'],['Музыка','Каждая склейка стоит на доле, но темп спокойный.']].forEach(([a,b])=>{const li=el('li');const d=el('div');d.append(el('b','',a),b);li.append(d);$('#did').append(li)});
+const cmp=$('#cmp'),rng=$('#rng');const setX=p=>{p=Math.max(0,Math.min(100,p));cmp.style.setProperty('--x',p+'%');rng.value=p};
+const at=e=>{const r=cmp.getBoundingClientRect();setX((e.clientX-r.left)/r.width*100)};
+cmp.addEventListener('pointerdown',e=>{cmp.setPointerCapture(e.pointerId);at(e)});cmp.addEventListener('pointermove',e=>{if(cmp.hasPointerCapture(e.pointerId))at(e)});rng.oninput=()=>{auto=0;setX(+rng.value)};
+let auto=1;cmp.addEventListener('pointerdown',()=>auto=0);
+if(calm.matches)setX(50);else{setX(88);const io=new IntersectionObserver(([e])=>{if(!e.isIntersecting)return;io.disconnect();const s=performance.now()+500;(function f(t){if(!auto)return;const k=Math.max(0,Math.min(1,(t-s)/1700)),q=k<.5?4*k*k*k:1-(2-2*k)**3/2;setX(88-74*q);if(k<1)requestAnimationFrame(f)})(performance.now())},{threshold:.6});io.observe(cmp)}
+
+</script>
+<script src="../kit/ask.js"></script>
+</body>
+</html>
